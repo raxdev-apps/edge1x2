@@ -120,23 +120,99 @@ export const BackgroundFx: React.FC = () => {
   );
 };
 
-export const EdgeLogo: React.FC<{ size?: number }> = ({ size = 40 }) => (
-  <span
-    className="inline-flex shrink-0 items-center justify-center rounded-xl shadow-md"
-    style={{
-      width: size,
-      height: size,
-      background: 'var(--grad)',
-      boxShadow: '0 8px 18px -8px rgba(255,122,26,0.55), inset 0 1px 0 rgba(255,255,255,0.25)',
-    }}
-  >
-    <svg viewBox="0 0 32 32" width={size * 0.62} height={size * 0.62} fill="none" aria-hidden="true">
-      <path d="M16 3L5 7.5v8.8c0 6.4 4.7 11.4 11 12.7 6.3-1.3 11-6.3 11-12.7V7.5L16 3z" stroke="#170A00" strokeWidth="2.2" fill="rgba(23,10,0,0.12)" />
-      <path d="M9.5 18.5l4.2-4.5 3.3 2.8 5.5-6.3" stroke="#170A00" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
-      <circle cx="22.5" cy="10.5" r="1.8" fill="#170A00" />
-    </svg>
-  </span>
-);
+export const EdgeLogo: React.FC<{ size?: number }> = ({ size = 40 }) => {
+  const uid = React.useId().replace(/:/g, '');
+  return (
+    <span
+      className="inline-flex shrink-0 items-center justify-center overflow-hidden"
+      style={{
+        width: size,
+        height: size,
+        borderRadius: Math.round(size * 0.25),
+        boxShadow: '0 8px 20px -8px rgba(255,122,26,0.45), 0 2px 6px rgba(0,0,0,0.45)',
+      }}
+    >
+      <svg viewBox="0 0 64 64" width={size} height={size} fill="none" aria-hidden="true">
+        <defs>
+          <linearGradient id={`${uid}-bg`} x1="8" y1="4" x2="56" y2="60" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stopColor="#231812" />
+            <stop offset="0.5" stopColor="#141518" />
+            <stop offset="1" stopColor="#0B0C0E" />
+          </linearGradient>
+          <radialGradient id={`${uid}-glow`} cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(42 20) rotate(130) scale(36)">
+            <stop offset="0" stopColor="#FF8A2E" stopOpacity="0.48" />
+            <stop offset="0.6" stopColor="#E05A00" stopOpacity="0.14" />
+            <stop offset="1" stopColor="#0E0F11" stopOpacity="0" />
+          </radialGradient>
+          <linearGradient id={`${uid}-stroke`} x1="16" y1="10" x2="48" y2="54" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stopColor="#FFC078" />
+            <stop offset="0.45" stopColor="#FF7A1A" />
+            <stop offset="1" stopColor="#C94B00" />
+          </linearGradient>
+          <linearGradient id={`${uid}-fillL`} x1="16" y1="12" x2="32" y2="50" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stopColor="#FF9642" stopOpacity="0.34" />
+            <stop offset="1" stopColor="#E05A00" stopOpacity="0.14" />
+          </linearGradient>
+          <linearGradient id={`${uid}-fillR`} x1="32" y1="12" x2="48" y2="52" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stopColor="#FF7A1A" stopOpacity="0.16" />
+            <stop offset="1" stopColor="#9C3800" stopOpacity="0.28" />
+          </linearGradient>
+          <linearGradient id={`${uid}-arrow`} x1="20" y1="40" x2="44" y2="22" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stopColor="#FF8A2E" />
+            <stop offset="1" stopColor="#FFD29D" />
+          </linearGradient>
+        </defs>
+
+        <rect width="64" height="64" rx="16" fill={`url(#${uid}-bg)`} />
+        <rect width="64" height="64" rx="16" fill={`url(#${uid}-glow)`} />
+        <rect x="0.75" y="0.75" width="62.5" height="62.5" rx="15.25" stroke="#FF8A2E" strokeOpacity="0.26" strokeWidth="1.5" />
+
+        {/* Faceted 3D Signal Orange Shield */}
+        <path
+          d="M32 10.5L14.5 17.8V32.4C14.5 42.6 22 50.4 32 54V10.5Z"
+          fill={`url(#${uid}-fillL)`}
+        />
+        <path
+          d="M32 10.5L49.5 17.8V32.4C49.5 42.6 42 50.4 32 54V10.5Z"
+          fill={`url(#${uid}-fillR)`}
+        />
+        <path
+          d="M32 10.5L49.5 17.8V32.4C49.5 42.6 42 50.4 32 54C22 50.4 14.5 42.6 14.5 32.4V17.8L32 10.5Z"
+          stroke={`url(#${uid}-stroke)`}
+          strokeWidth="2.4"
+          strokeLinejoin="round"
+        />
+        <path
+          d="M32 15L45 20.5V32C45 39.8 39.4 45.9 32 48.9C24.6 45.9 19 39.8 19 32V20.5L32 15Z"
+          stroke="#FFC078"
+          strokeOpacity="0.18"
+          strokeWidth="1"
+          strokeLinejoin="round"
+        />
+
+        {/* Rising Edge Bars & Compounding Arrow inside Shield */}
+        <rect x="22" y="34.5" width="3.5" height="6.5" rx="1.4" fill="#FF7A1A" fillOpacity="0.55" />
+        <rect x="27.5" y="31" width="3.5" height="10" rx="1.4" fill="#FF8A2E" fillOpacity="0.78" />
+        <rect x="33" y="27" width="3.5" height="14" rx="1.4" fill="#FFA24C" fillOpacity="0.92" />
+        <rect x="38.5" y="29" width="3.5" height="12" rx="1.4" fill="#FF7A1A" fillOpacity="0.65" />
+
+        <path
+          d="M21 37.5C26.5 35.8 32 31.2 38.8 22.8"
+          stroke={`url(#${uid}-arrow)`}
+          strokeWidth="2.8"
+          strokeLinecap="round"
+        />
+        <path
+          d="M33.8 22.2L40.2 21.4L39.6 27.8"
+          stroke={`url(#${uid}-arrow)`}
+          strokeWidth="2.8"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </svg>
+    </span>
+  );
+};
 
 export const ClubCrest: React.FC<{
   name: string;
