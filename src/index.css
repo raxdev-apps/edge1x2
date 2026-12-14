@@ -184,3 +184,43 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+/* RAXDEV Cloud – Signal Orange alignment & responsive popover */
+.rxc {
+  --acc: #D95A00;
+}
+
+.dark .rxc,
+[data-mode="dark"] .rxc {
+  --acc: #FF7A1A;
+}
+
+.rxc .rxc-btn.pri,
+.rxc .rxc-av {
+  color: var(--onacc);
+}
+
+.rxlogin {
+  display: flex;
+  align-items: center;
+}
+
+@media (max-width: 520px) {
+  .rxlogin .rxc-pop {
+    right: -48px;
+  }
+}
+
+@media (max-width: 400px) {
+  .rxlogin .rxc {
+    --rxc-s: 34px !important;
+  }
+}
+
+@media (min-width: 521px) {
+  [data-authcard] .rxc-pop {
+    top: auto !important;
+    bottom: calc(100% + 8px);
+  }
+}
+

@@ -24,6 +24,7 @@ import {
   simulateGrowth,
 } from '../lib/edgeEngine';
 import { ClubCrest, EdgeLogo, GrowthChart, ProbRing, Sparkline } from './Visuals';
+import { RxLoginSlot } from './RxAuthCard';
 import { TickerBand } from './TickerBand';
 
 interface LandingViewProps {
@@ -133,6 +134,7 @@ export const LandingView: React.FC<LandingViewProps> = ({
           >
             {mode === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
           </button>
+          <RxLoginSlot />
           <button
             type="button"
             onClick={() => onEnterApp('home')}

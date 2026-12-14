@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#191B1E"/>
+      <stop offset="1" stop-color="#0E0F11"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="10" y1="8" x2="54" y2="56" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FF9D47"/>
+      <stop offset="1" stop-color="#E05A00"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#bg)"/>
+  <rect x="1.5" y="1.5" width="61" height="61" rx="14.5" stroke="#FF7A1A" stroke-opacity="0.4" stroke-width="1.5"/>
+  <path d="M32 10L50 18.5V33C50 43.2 42.2 50.6 32 54C21.8 50.6 14 43.2 14 33V18.5L32 10Z" fill="url(#accent)" fill-opacity="0.16" stroke="url(#accent)" stroke-width="2.4" stroke-linejoin="round"/>
+  <text x="32" y="37" text-anchor="middle" fill="#F4F4F5" font-family="system-ui,-apple-system,sans-serif" font-weight="800" font-size="14" letter-spacing="-0.4">1X2</text>
+</svg>
