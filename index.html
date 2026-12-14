@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="sl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Edge 1X2</title>
+    <meta name="description" content="Nogometni 1X2 in dvojna priložnost value bet skener, analizator forme, dnevnik stav z 1R mesečnim rebalansom in kalibracijo modela." />
+    <meta property="og:title" content="Edge 1X2" />
+    <meta property="og:description" content="Disciplinirane single stave 1, 2, 1X in X2 z Edge Score ocenjevanjem, 1R mesečnim rebalansom in kalibracijo." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#0E0F11" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+    <script>
+      try {
+        var u = JSON.parse(localStorage.getItem('edge1x2.ui.v1') || '{}');
+        var m = u.mode || 'dark';
+        var resolved = m === 'auto' ? (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark') : m;
+        document.documentElement.dataset.mode = resolved;
+        if (resolved === 'dark') document.documentElement.classList.add('dark');
+      } catch (e) {
+        document.documentElement.dataset.mode = 'dark';
+        document.documentElement.classList.add('dark');
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+

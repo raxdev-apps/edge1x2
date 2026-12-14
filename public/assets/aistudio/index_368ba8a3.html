@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="sl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Edge 1X2</title>
+<meta name="claude:search" content="Edge 1X2 je nogometni value bet skener in dnevnik stav v slovenščini. Vnašaš formo in kvote, aplikacija izračuna verjetnost, EV, Edge Score in vložek v R. Temna športna analitična tema.">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.383.0/dist/umd/lucide.min.js"></script>
+<style type="text/tailwindcss">
+:root{box-sizing:border-box;color-scheme:dark;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{@apply bg-[#0e1b18] text-[#eaf3ec] text-[15px] m-0;font-family:Barlow,system-ui,sans-serif}
+h1,h2,h3,.num{font-family:'Barlow Condensed','Arial Narrow',sans-serif;@apply font-bold}
+button,.btn{@apply rounded-md border border-[#35524a] px-3 py-2 font-semibold cursor-pointer inline-flex items-center gap-1}
+button:focus-visible,input:focus-visible,select:focus-visible{@apply outline outline-2 outline-[#ffc247]}
+.on,.go{@apply bg-[#ffc247] text-[#1b1604] border-[#ffc247]}
+input,select,textarea{@apply bg-[#0b1513] border border-[#35524a] rounded-md px-2 py-2 w-full min-w-0}
+label{@apply text-sm text-[#9db8ad] block}
+.box{@apply bg-[#162823] rounded-lg p-4}
+.f{@apply w-7 h-7 p-0 justify-center border-0 rounded text-sm text-black}
+.W{@apply bg-[#3ecf74]}.D{@apply bg-[#ffc247]}.L{@apply bg-[#f26464]}
+.pos{@apply text-[#3ecf74]}.neg{@apply text-[#f26464]}
+.tag{@apply text-xs border border-[#35524a] rounded px-1.5 py-0.5}
+svg.lucide{@apply w-4 h-4}
+</style></head><body>
+<main class="max-w-5xl mx-auto p-3">
+<header class="flex flex-wrap justify-between items-center gap-2 mb-3">
+<h1 class="text-4xl m-0">Edge 1X2</h1><nav id="nav" class="flex gap-1"></nav></header>
+<div id="app"></div></main>
+<script>
+const KEY='edge1x2-v1',MK=['1','2','1X','X2'],TAGS=['AWAY_DOMINANCE','HOME_FORTRESS','UNBEATEN_VALUE','OPPONENT_SLUMP'];
+const ST={pending:'V teku',won:'Dobljena',lost:'Izgubljena',void:'Stornirana'};
+const F=[['h','Domači, splošno'],['hs','Domači, doma'],['a','Gostje, splošno'],['as','Gostje, v gosteh']];
+const $=s=>document.querySelector(s),num=v=>parseFloat(String(v).replace(',','.'))||0;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const sign=(v,d=2)=>(v>0?'+':'')+v.toFixed(d),col=v=>v>0?'pos':v<0?'neg':'';
+const icon=n=>`<i data-lucide="${n}"></i>`;
+
+function seed(){
+ const r=[['Prva liga','Jezero','Sokol',['LDWLLD','DLWLDL','DWDWWD','WDWDDW'],[1.62,3.6,4.9,'',2.05],-4,6],
+ ['Premier liga','Northbridge','Harbour City',['LWLDLL','WLDLLD','WWDWLW','WWWDWL'],[2.75,3.3,2.4],-5,8],
+ ['La Liga','Río Alto','Monteverde',['WWDWWL','WWWDWW','LDLLWD','LLDLDL'],[2.15,3.3,3.4],9,-6],
+ ['Serie A','Porto Lume','Valdoro',['DLLDWL','LDLWDL','WDWWDW','WWDWWL'],[2.9,3.2,2.55],-3,7],
+ ['Bundesliga','Eisenfeld','Waldhof',['LLDWLL','LDLLWD','WDDWWL','DWWDLW'],[2.5,3.4,2.6],-7,4],
+ ['Ligue 1','Saint-Clair','Beaumont',['WWWWDW','WWWWWD','LDWLDL','LLDLWL'],[1.45,4.5,6.5],12,-4],
+ ['Eredivisie','Veldhaven','Oosterpoort',['WLDWLD','WDLWLD','DWLDWL','LWDLDW'],[2.3,3.4,2.9],1,0],
+ ['2. SNL','Gorica Vas','Dolina',['DWLLDL','WLLDLD','WDWWDL','DWDWLD'],[2.35,3.1,2.85],-5,3]];
+ return {start:1000,unit:1,bets:[],matches:r.map((x,i)=>{const d=new Date(Date.now()+(i+1)*864e5);d.setHours(18,0,0,0);
+  return {id:'s'+i,lg:x[0],home:x[1],away:x[2],t:new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,16),
+  h:x[3][0],hs:x[3][1],a:x[3][2],as:x[3][3],o:{'1':x[4][0],X:x[4][1],'2':x[4][2],'1X':x[4][3]||'','X2':x[4][4]||''},gh:x[5],ga:x[6]}})}
+}
+let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!S||!S.matches)S=seed();
+const save=()=>{if(LIVE)return;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+let V='scan',fl={m:'Vsi',min:2,tag:'Vsi',q:true,sc:68},draft=null,msg='';
+
+const ppg=s=>[...s].reduce((t,c)=>t+(c=='W'?3:c=='D'?1:0),0)/(s.length||1);
+const wins=s=>[...s].filter(c=>c=='W').length/s.length;
+function odds(m,k){const o=m.o;if(num(o[k]))return num(o[k]);
+ const a=num(o[k=='1X'?'1':'2']),x=num(o.X);
+ return (k=='1X'||k=='X2')&&a&&x?+(1/(1/a+1/x)).toFixed(2):0}
+function calc(m,k){
+ const home=k=='1'||k=='1X',dc=k.length==2,o=odds(m,k);
+ const g=home?m.h:m.a,sp=home?m.hs:m.as,og=home?m.a:m.h,os=home?m.as:m.hs;
+ const diff=.4*ppg(g)/3+.6*ppg(sp)/3-.4*ppg(og)/3-.6*ppg(os)/3;
+ const p=Math.min(.78,Math.max(.25,dc?.6+.3*diff:.36+.35*diff));
+ const pb=o?1/o:0,edge=(p-pb)*100,ev=(p*o-1)*100;
+ const sc=Math.round(ppg(g)/3*20+(g.slice(0,3).includes('L')?0:5)+(num(home?m.gh:m.ga)>0?5:0)
+  +ppg(sp)/3*25+(ppg(sp)-ppg(os)>=.4?10:0)+(ppg(og)<=1?12:0)+(ppg(os)<1.2?8:0)
+  +(ev>=15?15:ev>=10?11:ev>=5?7:ev>0?4:0));
+ const why=[];
+ if(o<2)why.push('kvota pod 2.00');
+ if(Math.max(ppg(g),ppg(sp))<1.83)why.push('PPG pod 1.83');
+ if([...g.slice(0,5)].filter(c=>c=='L').length>1)why.push('več kot 1 poraz v zadnjih 5');
+ if(edge<3)why.push('rob pod +3 %');
+ if(sc<68)why.push('score pod 68');
+ const tags=[];
+ if(!home&&o>=2&&(wins(sp)>=.65||ppg(sp)>=2.1))tags.push(TAGS[0]);
+ if(k=='1'&&o>=2&&(wins(sp)>=.7||ppg(sp)>=2.2))tags.push(TAGS[1]);
+ if(dc&&o>=2&&!g.includes('L'))tags.push(TAGS[2]);
+ if(!og.slice(0,4).includes('W'))tags.push(TAGS[3]);
+ const ok=!why.length;
+ const R=!ok?0:sc>=86?1.25+.25*Math.min(1,(sc-86)/14):sc>=77?1+.25*(sc-77)/8:.75+.25*(sc-68)/8;
+ return {k,o,p,pb,edge,ev,sc,why,tags,ok,R:Math.round(R*100)/100}
+}
+function fair(m,k){let p=m.pm;if(!p){const i=['1','X','2'].map(x=>num(m.o[x])?1/num(m.o[x]):0),t=i[0]+i[1]+i[2];if(!i.every(Boolean))return 0;p={'1':i[0]/t,X:i[1]/t,'2':i[2]/t}}
+ return k=='1X'?p['1']+p.X:k=='X2'?p['2']+p.X:p[k]}
+function pick(ms,max){return ms.map(m=>MK.map(k=>{const c=calc(m,k),f=fair(m,k),v=(.4*c.p+.6*f)*c.o-1;return c.ok&&f&&v>=.02?{m,c,v}:null}).filter(Boolean).sort((a,b)=>b.v-a.v)[0]).filter(Boolean).sort((a,b)=>b.v-a.v).slice(0,max)}
+let LIVE=null;
+const today=()=>{const l=LIVE?S.bets.filter(b=>b.at.slice(0,10)==LIVE.updated.slice(0,10)).map(b=>[b.name,b.k,b.odds,b.R,ST[b.res]]):pick(S.matches,5).map(x=>[x.m.home+' : '+x.m.away,x.c.k,x.c.o,x.c.R,'prilagojen EV +'+(x.v*100).toFixed(1)+' %']);
+ return `<div class="box my-3"><h2 class="text-2xl m-0">Današnji izbor (največ 5)</h2><p class="text-xs">${LIVE?'V ŽIVO, posodobljeno '+esc(new Date(LIVE.updated).toLocaleString('sl-SI')):'DEMO z izmišljenimi tekmami'}</p>${l.map(x=>`<div class="flex flex-wrap justify-between gap-2 border-t border-[#35524a] py-1"><span>${esc(x[0])}</span><b class="text-[#ffc247]">${esc(x[1])} @ ${x[2]}</b><span>${x[3]} R, ${esc(x[4])}</span></div>`).join('')||'<p>Danes ni stave z dovolj prednosti.</p>'}</div>`};
+function stats(){
+ let pr=0,pe=0,st=0,w=0,l=0,od=0,n=0;
+ S.bets.forEach(b=>{if(b.res=='void')return;n++;od+=b.odds;
+  if(b.res=='pending')return;const u=b.res=='won'?b.R*(b.odds-1):-b.R;
+  b.res=='won'?w++:l++;pr+=u;pe+=u*b.ur;st+=b.R*b.ur});
+ return {pr,pe,bank:S.start+pe,roi:st?pe/st*100:0,wr:w+l?w/(w+l)*100:0,od:n?od/n:0,n:w+l}
+}
+const chips=(s,id,key)=>`<span class="inline-flex gap-1">${[...s].map((c,i)=>key?`<button class="f ${c}" data-a="cyc" data-v="${key},${i}" aria-label="${key} ${i+1}: ${c}">${c}</button>`:`<span class="f ${c} inline-flex items-center">${c}</span>`).join('')}</span>`;
+function result(m,c,card){
+ return `<div class="flex justify-between items-end gap-2 border-t border-dashed border-[#35524a] pt-2 mt-2">
+ <div class="num text-4xl text-[#ffc247]">${c.k} @ ${c.o?c.o.toFixed(2):'?'}</div>
+ <div class="text-right"><span class="num text-4xl ${c.ok?'pos':''}">${c.sc}</span><small> / 100</small><div class="text-xs">Edge Score</div></div></div>
+ <div class="grid grid-cols-2 gap-x-3 text-sm my-2">
+ <span>Model ${(c.p*100).toFixed(1)} %</span><span>Stavnica ${(c.pb*100).toFixed(1)} %</span>
+ <span class="${col(c.ev)}">EV ${c.o?sign(c.ev,1):0} %</span><span class="${col(c.edge)}">Rob ${c.o?sign(c.edge,1):0} %</span>
+ <span>Vložek ${c.R.toFixed(2)} R</span><span>${(c.R*stats().bank*S.unit/100).toFixed(2)} €</span></div>
+ <div class="flex flex-wrap gap-1 mb-2">${c.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
+ <div class="text-sm font-semibold ${c.ok?'pos':'neg'}">${c.ok?'QUALIFIED SIGNAL':'Zavrnjeno: '+c.why.join(', ')}</div>`
+}
+function scan(){
+ const s=stats();
+ const cards=S.matches.map(m=>{
+  let list=MK.filter(k=>fl.m=='Vsi'||fl.m==k).map(k=>calc(m,k)).filter(c=>c.o&&(!fl.q||c.ok&&c.sc>=fl.sc&&c.o>=fl.min)&&(fl.tag=='Vsi'||c.tags.includes(fl.tag)));
+  const c=list.sort((a,b)=>b.ok-a.ok||(b.o>=fl.min)-(a.o>=fl.min)||b.sc-a.sc)[0];if(!c)return '';
+  const done=S.bets.some(b=>b.mid==m.id&&b.k==c.k);
+  return `<article class="box ${c.ok?'':'opacity-70'}"><div class="text-sm text-[#9db8ad]">${esc(m.lg)}, ${esc(new Date(m.t).toLocaleString('sl-SI',{dateStyle:'medium',timeStyle:'short'}))}</div>
+  <h3 class="text-2xl my-1">${esc(m.home)} : ${esc(m.away)}</h3>
+  ${F.map(([k,n])=>`<div class="flex justify-between items-center text-xs my-1">${n}${chips(m[k])}</div>`).join('')}
+  ${result(m,c)}<div class="flex gap-2 mt-3">
+  ${c.ok?`<button class="go" data-a="bet" data-v="${esc(m.id)},${c.k}" ${done?'disabled':''}>${icon(done?'check':'plus')}${done?'V dnevniku':'Dodaj v dnevnik stav'}</button>`:''}
+  <button data-a="edit" data-v="${esc(m.id)}" aria-label="Uredi tekmo">${icon('pencil')}Uredi</button></div></article>`}).join('');
+ const sel=(k,a)=>`<select data-f="${k}">${a.map(v=>`<option ${fl[k]==v?'selected':''}>${v}</option>`).join('')}</select>`;
+ return kpi(s)+today()+`<div class="grid grid-cols-2 sm:grid-cols-5 gap-2 my-3 items-end">
+ <label>Trg${sel('m',['Vsi',...MK])}</label><label>Signal${sel('tag',['Vsi',...TAGS])}</label>
+ <label>Min. kvota<input data-f="min" type="number" step="0.05" min="2" value="${fl.min}"></label>
+ <label>Min. score<input data-f="sc" type="number" min="68" max="100" value="${fl.sc}"></label>
+ <label class="flex gap-2 items-center"><input class="!w-4" type="checkbox" data-f="q" ${fl.q?'checked':''}>Samo kvalificirane</label></div>
+ <div class="grid md:grid-cols-2 gap-3">${cards||'<p>Nobena tekma ne ustreza filtrom. Zrahljaj filtre ali dodaj tekmo.</p>'}</div>`
+}
+const kpi=s=>`<div class="grid grid-cols-2 sm:grid-cols-5 gap-2">${[['Bankroll',s.bank.toFixed(2)+' €'],['Profit',sign(s.pr)+' R',s.pr],['ROI',sign(s.roi,1)+' %',s.roi],['Zadetost',s.wr.toFixed(1)+' %'],['Povpr. kvota',s.od.toFixed(2)]].map(x=>`<div class="box !p-3"><label>${x[0]}</label><div class="num text-2xl ${x[2]?col(x[2]):''}">${x[1]}</div></div>`).join('')}</div>`;
+const blank=()=>({id:'',lg:'',home:'',away:'',t:'',h:'DDDDDD',hs:'DDDDDD',a:'DDDDDD',as:'DDDDDD',o:{'1':'',X:'',2:'','1X':'',X2:''},gh:0,ga:0});
+const live=()=>MK.map(k=>{const c=calc(draft,k);return `<div class="box">${result(draft,c)}</div>`}).join('');
+function form(){
+ draft=draft||blank();
+ const inp=(k,n,t='text')=>`<label>${n}<input type="${t}" data-d="${k}" value="${esc(draft[k])}"></label>`;
+ return `<div class="box"><h2 class="text-2xl mt-0">${draft.id?'Uredi tekmo':'Nova tekma'}</h2>
+ <div class="grid sm:grid-cols-2 gap-2">${inp('lg','Liga')}${inp('t','Datum in ura','datetime-local')}${inp('home','Domača ekipa')}${inp('away','Gostujoča ekipa')}${inp('gh','Gol razlika domačih (zadnjih 6)','number')}${inp('ga','Gol razlika gostov (zadnjih 6)','number')}</div>
+ <div class="grid grid-cols-5 gap-2 my-3">${['1','X','2','1X','X2'].map(k=>`<label>${k}<input inputmode="decimal" data-o="${k}" value="${esc(draft.o[k])}" placeholder="${k.length>1&&odds(draft,k)||''}"></label>`).join('')}</div>
+ <p class="text-sm text-[#9db8ad]">Klik na značko menja W, D, L. Levo je najnovejša tekma. Prazni 1X in X2 se izračunata iz 1, X in 2.</p>
+ ${F.map(([k,n])=>`<div class="flex flex-wrap justify-between items-center gap-1 my-2">${n}${chips(draft[k],0,k)}</div>`).join('')}
+ <p class="neg" role="alert">${msg}</p><div class="flex flex-wrap gap-2"><button class="go" data-a="store">Shrani tekmo</button><button data-a="clear">Počisti obrazec</button>${draft.id?'<button data-a="del">Izbriši tekmo</button>':''}</div></div>
+ <div id="live" class="grid sm:grid-cols-2 gap-3 mt-3">${live()}</div>`
+}
+let io='',arm='';
+function log(){
+ const group=(n,keys,has)=>`<div class="box"><h3 class="mt-0 text-xl">${n}</h3>${keys.map(k=>{let c=0,w=0,p=0;S.bets.filter(b=>has(b,k)&&(b.res=='won'||b.res=='lost')).forEach(b=>{c++;if(b.res=='won')w++;p+=b.res=='won'?b.R*(b.odds-1):-b.R});return `<div class="flex justify-between gap-2 text-sm"><span>${k}</span><span>${w}/${c} <b class="${col(p)}">${sign(p)} R</b></span></div>`}).join('')}</div>`;
+ return kpi(stats())+`<div class="box my-3 overflow-x-auto"><table class="w-full text-sm whitespace-nowrap"><tbody>
+ ${S.bets.map((b,i)=>`<tr class="border-b border-[#35524a]"><td class="py-2 pr-3">${esc(b.name)}</td><td class="pr-3">${esc(b.k)} @ ${b.odds}</td><td class="pr-3">${b.R} R (${(b.R*b.ur).toFixed(2)} €)</td><td><select data-r="${i}">${Object.entries(ST).map(([k,v])=>`<option value="${k}" ${b.res==k?'selected':''}>${v}</option>`).join('')}</select></td></tr>`).join('')||'<tr><td>Dnevnik je prazen. Dodaj stavo s kartice v Skenerju.</td></tr>'}</tbody></table></div>
+ <div class="grid sm:grid-cols-2 gap-3">${group('Po trgih',MK,(b,k)=>b.k==k)}${group('Po signalih',TAGS,(b,k)=>b.tags.includes(k))}</div>
+ <div class="box mt-3"><div class="grid grid-cols-2 gap-2"><label>Začetni bankroll (€)<input data-s="start" type="number" value="${S.start}"></label><label>1R (% bankrolla)<input data-s="unit" type="number" step="0.5" value="${S.unit}"></label></div>
+ <div class="flex flex-wrap gap-2 my-2"><button data-a="json">Izvozi JSON</button><button data-a="csv">Izvozi CSV stav</button><button data-a="imp">Uvozi JSON iz polja</button><button data-a="reset">${arm?'Klikni še enkrat za ponastavitev':'Ponastavi na vzorčne podatke'}</button></div>
+ <label>Izvoz se prikaže tukaj (kopiraj in shrani). Za uvoz prilepi JSON.<textarea id="io" rows="5">${esc(io)}</textarea></label><p role="status">${msg}</p></div>`
+}
+function render(){
+ $('#nav').innerHTML=[['scan','radar','Skener'],['form','calculator','Analiza'],['log','notebook-pen','Dnevnik']].map(([v,i,n])=>`<button class="${V==v?'on':''}" data-a="nav" data-v="${v}">${icon(i)}${n}</button>`).join('');
+ $('#app').innerHTML=(V=='scan'?scan():V=='form'?form():log())+'<p class="text-xs text-[#9db8ad]">Vzorčne ekipe in kvote so izmišljene. Model ni preverjen na zgodovinskih podatkih. 18+, stavi samo denar, ki ga lahko izgubiš.</p>';
+ if(LIVE){document.querySelectorAll('[data-r],[data-s]').forEach(e=>e.disabled=true);document.querySelectorAll('[data-a=bet],[data-a=reset],[data-a=imp]').forEach(e=>e.remove())}
+ window.lucide&&lucide.createIcons();
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,v=b.dataset.v;msg='';if(a!='reset')arm='';
+ if(a=='nav')V=v;
+ if(a=='edit'){draft=JSON.parse(JSON.stringify(S.matches.find(m=>m.id==v)));V='form';scrollTo(0,0)}
+ if(a=='cyc'){const[k,i]=v.split(','),s=[...draft[k]];s[i]={W:'D',D:'L',L:'W'}[s[i]];draft[k]=s.join('')}
+ if(a=='clear')draft=blank();
+ if(a=='store'){if(!draft.home.trim()||!draft.away.trim()||!draft.t||!MK.some(k=>odds(draft,k)>1))msg='Vnesi ekipi, datum in vsaj eno kvoto nad 1.';
+  else{const i=S.matches.findIndex(m=>m.id==draft.id);if(i<0){draft.id='m'+Date.now();S.matches.unshift(draft)}else S.matches[i]=draft;draft=null;V='scan';fl.q=false}}
+ if(a=='del'){S.matches=S.matches.filter(m=>m.id!=draft.id);draft=null;V='scan'}
+ if(a=='bet'){const[id,k]=v.split(','),m=S.matches.find(x=>x.id==id),c=calc(m,k);
+  S.bets.unshift({mid:id,name:m.home+' : '+m.away,k,odds:c.o,R:c.R,ur:stats().bank*S.unit/100,tags:c.tags,res:'pending',at:new Date().toISOString()})}
+ if(a=='json')io=JSON.stringify(S);
+ if(a=='csv')io=['datum;tekma;trg;kvota;R;EUR;status',...S.bets.map(x=>[x.at,x.name.replace(/;/g,','),x.k,x.odds,x.R,(x.R*x.ur).toFixed(2),ST[x.res]].join(';'))].join('\n');
+ if(a=='imp'){try{const d=JSON.parse($('#io').value);if(!Array.isArray(d.matches)||!Array.isArray(d.bets)||d.matches.some(m=>!m.o||F.some(([k])=>!/^[WDL]{6}$/.test(m[k]))))throw 0;
+  d.start=num(d.start)||1000;d.unit=num(d.unit)||1;d.bets.forEach(x=>{x.odds=num(x.odds);x.R=num(x.R);x.ur=num(x.ur);x.tags=x.tags||[]});S=d;msg='Podatki uvoženi.'}catch(x){msg='Uvoz ni uspel: prilepi celoten JSON iz izvoza.';io=$('#io').value}}
+ if(a=='reset'){if(arm){S=seed();draft=null;io='';arm='';msg='Vzorčni podatki obnovljeni.'}else arm=1}
+ save();render();
+});
+document.addEventListener('input',e=>{const d=e.target.dataset;
+ if(d.d||d.o){d.d?draft[d.d]=e.target.value:draft.o[d.o]=e.target.value;$('#live').innerHTML=live()}});
+document.addEventListener('change',e=>{const d=e.target.dataset,t=e.target;
+ if(d.f){fl[d.f]=d.f=='q'?t.checked:d.f=='min'?Math.max(2,num(t.value)):d.f=='sc'?Math.max(68,num(t.value)):t.value;render()}
+ if(d.r){S.bets[d.r].res=t.value;save();render()}
+ if(d.s){S[d.s]=Math.max(0,num(t.value));save();render()}});
+render();
+fetch('data.json?'+Date.now()).then(r=>r.json()).then(d=>{if(d.updated&&d.matches&&d.bets){LIVE=d;S=d;render()}}).catch(()=>{});
+</script></body></html>

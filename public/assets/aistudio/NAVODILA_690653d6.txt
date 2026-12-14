@@ -1,0 +1,46 @@
+GoalCompound v1.3.0 – POSODOBITEV OBSTOJEČEGA REPOJA + TEST SAMODEJNEGA ZAGONA
+==============================================================================
+Repozitorij: github.com/raxdev-apps/goalcompound
+
+V ZIPU
+  index.html, app.js, styles.css, sw.js, manifest.webmanifest, CHANGELOG.txt, README.md
+  icons/badge-96.png        nova ikona za obvestila
+  data/demo.json            samo demo podatki
+  engine/, tests/           nova pravila (meja 1.35, prednost +3 %, zapis zadnje posodobitve)
+  .github/workflows/dailypicks.yml   NOVO: dodan testni zagon ob 05:03
+
+NE nalagaj data/history.json, daily_picks.json, meta.json – te piše bot.
+
+KORAK 1 – Naloži
+  Add file -> Upload files -> povleci VSE iz zip-a (mapa .github je skrita:
+  Mac Cmd+Shift+. , Windows: Pogled -> Skriti elementi). Potrdi z Commit changes.
+  Če GitHub pri .github/workflows vpraša za dovoljenje, ga potrdi.
+
+KORAK 2 – Preveri, da so zagoni vključeni
+  Zavihek Actions. Če piše "Workflows aren't being run on this repository" ali je
+  kakšen zeleni gumb "Enable", klikni nanj.
+
+KORAK 3 – Test samodejnega zagona (danes ob 17:03)
+  V zavihku Actions mora okoli 17:03–18:30 nastati zagon "dailypicks" z oznako
+  "schedule" (GitHub včasih zamuja). Zraven mora nastati commit "picks: ..." od
+  goalcompound-bot, v aplikaciji pa banner "Zadnja posodobitev … samodejno".
+  Ta zagon NE porabi kreditov (samo označi, da je tekel).
+
+URNIK ZAGONOV (ura je v cron zapisu UTC, pozimi +1 h)
+  18:06  obračun tekem             23:11  obračun večernih tekem
+  08:08  rezultati + novi predlogi 11:05  rezerva, samo če predlogov še ni
+  Poleti (CEST) se vse ure premaknejo za +1 h – takrat popravi cron.
+
+KREDITI (The Odds API, brezplačno 500 na mesec)
+  Obračun rezultatov je BREZPLAČEN (ESPN + football-data.co.uk); GC_SCORES_FALLBACK ostane izklopljen.
+  Krediti gredo samo za jutranji zagon ob 08:08: razpored/kvote nekaterih lig in kvote stavnic
+  za kandidate (alternate_team_totals, po potrebi še team_totals; regiji eu+uk, 1 kredit na regijo,
+  ki vrne podatke – prazen odgovor je zastonj). Dnevni proračun se vsak dan preračuna iz stanja,
+  rezerva 40 kreditov ostane nedotaknjena. Ponovni zagon isti dan kvot ne kupi znova.
+  Poraba po vrstah klicev: data/meta.json -> usage; stanje: odds_api_remaining.
+  Isti ključ uporabljaj samo tukaj (ročni testi drugje porabljajo isti račun).
+
+ČE ZAGONA NI
+  - Actions -> dailypicks: poglej, ali je zagon nastal in ali je rdeč (pošlji mi napako).
+  - Settings -> Actions -> General: dovoli Actions.
+  - Test ob 17:03 po uspehu izbriši (vrstica "3 16 * * *" in "3 16" v case-stavku).

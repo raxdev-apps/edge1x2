@@ -1,0 +1,7 @@
+{
+  "start": 1000,
+  "unit": 1,
+  "maxPicks": 5,
+  "maxCandidates": 10,
+  "leagues": ["PL", "ELC", "PD", "SA", "BL1", "FL1", "DED", "PPL"]
+}

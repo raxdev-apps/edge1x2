@@ -1,0 +1,73 @@
+GoalCompound v1.5.0  (14. 12. 2026)
+====================================
+- Zavihek s predlogi se imenuje »Kandidati«; nov zavihek »Stave« = samo igralčeve stave (igrane in spremljane) s statistiko po obdobjih.
+- Vrstni red: Domov, Kandidati, Stave, Denarnica, Rezultati, Kalkulator.
+- Skupna statistika GoalCompounda (Rezultati, pasovi kvot, Novosti) šteje samo odločitve modela: igrano 1R po najboljši ponujeni kvoti,
+  spremljano po ponujeni ali pošteni kvoti. Igralčevi kliki gredo samo v »Stave« in Denarnico.
+- Pri vsakem kandidatu kvote stavnic (do 10): stavnica, kvota in prednost; gumb »Igral 1R« (v Denarnico s stavnico in kvoto) ali »Spremljaj«.
+- Stanja: Za igro (zeleno, kvota >= zahtevana), Samo kandidat (kvota pod zahtevano, ostane viden), Ni ponudbe.
+- Brez ponudbe stavnic GoalCompound tekmo za statistiko samodejno spremlja po pošteni kvoti.
+- Sumljivo visoka kvota (prednost nad 25 %) je prečrtana in ne šteje za najboljšo.
+- Pri stavah nad 0,5 tudi zapis »clean sheet – Ne« za nasprotnika (lažje iskanje pri stavnici).
+- Opozorilo: kvote so posnetek jutranjega zagona, pred stavo jih preveri pri stavnici.
+- Jasnejše obrobe oken in kvot v zavihku Kandidati.
+- Motor: kvote prek alternate_team_totals (vse linije) + team_totals po potrebi, regiji eu+uk; boljše ujemanje imen ekip;
+  dnevni proračun kreditov iz stanja (rezerva 40); ponovni zagon isti dan ne porabi kreditov; poraba po vrstah klicev v meta.json (usage).
+- GitHubov urnik samo kot brezplačna rezerva za rezultate (brez API ključa); predloge sproža cron-job.org ob 08:08.
+
+GoalCompound v1.4.4  (13. 12. 2026)
+====================================
+- Klik na profil povsod odpre skupni meni RAXDEV (moje aplikacije in druge igre, sinhronizacija, odjava).
+
+GoalCompound v1.4.2  (13. 12. 2026)
+====================================
+- Pasica »Zadnja posodobitev« in Novosti brez oznake ročno/samodejno (zagoni tečejo prek urnika).
+
+GoalCompound v1.4.1  (13. 12. 2026)
+====================================
+- Nov logotip in ikone (namestitev, maskable, Apple, obvestila, favicon).
+- Nove predstavitvene slike.
+
+GoalCompound v1.4.0  (13. 12. 2026)
+====================================
+- Jutranji pregled na Domov (SL/EN).
+- Okence "Moja statistika" po prvih zaključenih igranih ali spremljanih stavah.
+- Vrstni red zavihkov: Domov, Stave, Rezultati, Denarnica, Kalkulator.
+- Odstranjeni enkratni osebni vpisi stav iz kode.
+- Ponastavitev Denarnice se obdrži tudi pri prijavljenem računu.
+- Prvi koraki: kratek pozdrav v 4 karticah za nove uporabnike (ponovno v Nastavitvah in pod »?«).
+
+v1.3.7 (13. 12.): gumbi za Google na predstavitveni strani, Domov in Denarnici so povezani z RAXDEV računom (avatar, račun, sinhronizacija, odjava); odstranjeno besedilo »kmalu«.
+
+v1.3.6 (13. 12.): prijava z Google (RAXDEV račun) v glavi; Denarnica in spremljane stave se shranjujejo v oblak in so na voljo na vseh napravah.
+
+v1.3.5 (13. 12.): končani predlogi brez tržne kvote so samodejno "spremljani" (R po zahtevani kvoti); igrane so samo potrjene/vpisane stave.
+
+v1.3.4 (13. 12.): kandidati s znano tržno kvoto in prednostjo < 3 % se zapišejo kot "spremljano" (R po tržni kvoti); prednost >= 3 % = igrano.
+
+v1.3.3 (13. 12.): Burton (1,46) in Bromley (1,49) označena kot igrani; Wycombe (1,25) ostane spremljana.
+
+v1.3.2 (13. 12.): enkratna prenova spremljanih stav, katerih vnesena kvota ustreza zdajšnjemu pravilu (>= zahtevana) -> igrane (banka, 1R). Rezultati prek ESPN, 12 iskanj kvot na dan.
+
+GoalCompound v1.3.1  (12. 12. 2026)
+====================================
+- Okno »Zadnja posodobitev« odpre stran Novosti: zadnji zagoni in obračunane tekme (igrane z zeleno, spremljane s svetlo obrobo).
+- Odigrana ali spremljana stava izgine s seznama Stave; značka prikazuje samo odprte.
+- Nastavitve (zobnik): format kvot, izvoz in uvoz statistike.
+- Trak Kvote danes: lučka potemni ozadje, brez odstotkov; besedilo brez »underdog«.
+- Dnevni proračun kreditov v motorju.
+
+GoalCompound v1.3.0  (12. 12. 2026)
+====================================
+- Nova pravila igranja: igrano, ko kvota stavnice doseže zahtevano kvoto; vse ostalo je spremljano.
+- Kartica »Uspešnost po kvotah« v Rezultatih: zadetki, potrebni odstotek za ničlo in R po pasovih kvot.
+- Banner »Zadnja posodobitev« na Domov in Stave: čas zadnjega zagona, kandidati, predlogi, zaključene in odprte stave.
+- Glava: odstranjen napis z verzijo modela, utripajoča pika ostane.
+- Obvestila: prava ikona GoalCompound namesto kvadratka.
+- Krajša besedila v pomoči in vodiču.
+- Urnik zagonov: obračun ob 18:06 in 23:11, iskanje predlogov ob 08:08 (rezerva 11:05).
+- Odstranjen dizajn Terminal; ostanejo Mat črna, Titan in Grafit (shranjen Terminal se vrne na Mat črno).
+- Zadnji predlogi: zavihki Danes / Ta teden / Ta mesec / Letos / Vsi s statistiko obdobja.
+
+GoalCompound v1.2.0  (11. 12. 2026)
+- Dizajni Mat črna, Titan, Grafit, Terminal; trak »Kvote danes«; namestitev in obvestila; igrano/spremljano.

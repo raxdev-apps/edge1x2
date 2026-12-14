@@ -1,0 +1,186 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg: #F3F3F5;
+  --bg2: #E8E9EC;
+  --solid: #FFFFFF;
+  --card: rgba(255, 255, 255, 0.96);
+  --panel2: #F0F1F4;
+  --line: #DCDDE2;
+  --line2: #C2C4CC;
+  --edge: #9A9DA6;
+  --txt: #111214;
+  --mut: #55585F;
+  --dim: #7B7F87;
+  --soft: #26282C;
+  --lead: #303237;
+  --acc: #D95A00;
+  --acc2: #B04800;
+  --amber: #C95E00;
+  --pos: #13804B;
+  --bad: #D23B3B;
+  --onacc: #FFFFFF;
+  --grad: linear-gradient(135deg, #EE6A0A 0%, #B84B00 100%);
+  --orange-grad: linear-gradient(100deg, #111214 0%, #4A2B18 40%, #D95A00 78%, #111214 100%);
+  --hl: rgba(217, 90, 0, 0.08);
+  --o1: rgba(217, 90, 0, 0.08);
+  --o2: rgba(0, 0, 0, 0.03);
+  --grid: #E2E3E7;
+  --pitch: rgba(217, 90, 0, 0.11);
+  --shadow: 0 18px 40px -24px rgba(17, 18, 20, 0.25), 0 1px 0 rgba(17, 18, 20, 0.06);
+  --inset: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  color-scheme: light;
+}
+
+.dark,
+[data-mode="dark"] {
+  --bg: #0E0F11;
+  --bg2: #141518;
+  --solid: #191B1E;
+  --card: rgba(25, 27, 30, 0.94);
+  --panel2: #202226;
+  --line: #2A2D32;
+  --line2: #3D4148;
+  --edge: #50555D;
+  --txt: #F4F4F5;
+  --mut: #A1A4AA;
+  --dim: #6C7078;
+  --soft: #DADBDE;
+  --lead: #CDCED2;
+  --acc: #FF7A1A;
+  --acc2: #E05A00;
+  --amber: #FFA24C;
+  --pos: #3CCB7F;
+  --bad: #F04B4B;
+  --onacc: #170A00;
+  --grad: linear-gradient(135deg, #FF8A2E 0%, #E35F00 100%);
+  --orange-grad: linear-gradient(100deg, #FFFFFF 0%, #FFB067 45%, #FF7A1A 80%, #FFFFFF 100%);
+  --hl: rgba(255, 122, 26, 0.10);
+  --o1: rgba(255, 122, 26, 0.11);
+  --o2: rgba(255, 255, 255, 0.035);
+  --grid: #1F2124;
+  --pitch: rgba(255, 122, 26, 0.08);
+  --shadow: 0 26px 60px -30px rgba(0, 0, 0, 0.95), 0 2px 0 rgba(0, 0, 0, 0.35);
+  --inset: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  color-scheme: dark;
+}
+
+@layer base {
+  html {
+    background-color: var(--bg);
+    color: var(--txt);
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    background: transparent;
+    color: var(--txt);
+    min-height: 100vh;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .mono,
+  .num {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.02em;
+  }
+}
+
+.edge-card {
+  background: var(--card);
+  border: 1px solid var(--line2);
+  border-radius: 20px;
+  box-shadow: var(--shadow), var(--inset);
+}
+
+.edge-surface {
+  background: var(--panel2);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+
+.edge-btn-primary {
+  background: var(--grad);
+  color: var(--onacc);
+  box-shadow: 0 8px 20px -10px rgba(255, 122, 26, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.edge-btn-primary:hover:not(:disabled) {
+  filter: brightness(1.06);
+}
+
+.edge-btn-primary:disabled {
+  background: var(--panel2);
+  color: var(--dim);
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+.edge-gradient-text {
+  background: var(--grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.edge-hero-em {
+  background: var(--orange-grad);
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: edgeShine 9s linear infinite;
+}
+
+@keyframes edgeShine {
+  to {
+    background-position: -220% 0;
+  }
+}
+
+@keyframes edgeTick {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.edge-ticker-track {
+  display: flex;
+  gap: 12px;
+  width: max-content;
+  animation: edgeTick 55s linear infinite;
+}
+
+.edge-ticker-track-rev {
+  display: flex;
+  gap: 12px;
+  width: max-content;
+  animation: edgeTick 68s linear infinite reverse;
+}
+
+.edge-ticker-wrap:hover .edge-ticker-track,
+.edge-ticker-wrap:hover .edge-ticker-track-rev {
+  animation-play-state: paused;
+}
+
+.edge-odds-glow {
+  background: rgba(255, 122, 26, 0.14);
+  color: var(--amber);
+  border-color: rgba(255, 122, 26, 0.65);
+  box-shadow: 0 0 12px rgba(255, 122, 26, 0.35), inset 0 0 8px rgba(255, 122, 26, 0.15);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
