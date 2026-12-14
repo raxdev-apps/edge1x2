@@ -82,8 +82,13 @@ export const LandingView: React.FC<LandingViewProps> = ({
       {/* Top Bar (3-zone contract) */}
       <header className="max-w-6xl mx-auto px-5 py-4 flex items-center justify-between gap-6">
         <div className="flex items-center gap-3 whitespace-nowrap shrink-0">
-          <EdgeLogo size={40} />
-          <span className="font-extrabold text-lg tracking-tight text-[var(--txt)]">Edge 1X2</span>
+          <EdgeLogo size={42} />
+          <div className="flex flex-col leading-none">
+            <span className="font-extrabold text-lg tracking-tight text-[var(--txt)]">Edge 1X2</span>
+            <span className="text-[11px] font-semibold tracking-wide text-[var(--mut)] mt-0.5">
+              by RAXDEV
+            </span>
+          </div>
         </div>
 
         <nav className="hidden md:flex items-center gap-6 text-sm font-medium text-[var(--mut)]">
@@ -230,8 +235,11 @@ export const LandingView: React.FC<LandingViewProps> = ({
             >
               <div className="flex items-center justify-between text-xs">
                 <div className="flex items-center gap-2 font-bold">
-                  <EdgeLogo size={22} />
-                  <span>Edge 1X2</span>
+                  <EdgeLogo size={24} />
+                  <div className="flex flex-col leading-none">
+                    <span>Edge 1X2</span>
+                    <span className="text-[9px] font-semibold text-[var(--mut)] mt-0.5">by RAXDEV</span>
+                  </div>
                 </div>
                 <span className="mono text-[10px] font-bold text-[var(--acc)]">v1.0.0</span>
               </div>
@@ -453,7 +461,7 @@ export const LandingView: React.FC<LandingViewProps> = ({
           </div>
         </div>
         <p className="text-center text-xs text-[var(--mut)] mt-6">
-          Edge 1X2 · v1.0.0 · {sl ? 'Samo za polnoletne (18+); stavi odgovorno.' : 'Adults only (18+); bet responsibly.'}
+          Edge 1X2 · by RAXDEV · v1.0.0 · {sl ? 'Samo za polnoletne (18+); stavi odgovorno.' : 'Adults only (18+); bet responsibly.'}
         </p>
       </section>
     </div>

@@ -419,9 +419,14 @@ export default function App() {
                 className="flex items-center gap-2.5 cursor-pointer whitespace-nowrap shrink-0 text-left"
                 title={sl ? 'Nazaj na predstavitveno stran' : 'Back to overview'}
               >
-                <EdgeLogo size={36} />
-                <span className="font-extrabold text-lg tracking-tight text-[var(--txt)]">
-                  Edge 1X2
+                <EdgeLogo size={40} />
+                <span className="flex flex-col leading-none">
+                  <span className="font-extrabold text-[17px] tracking-tight text-[var(--txt)]">
+                    Edge 1X2
+                  </span>
+                  <span className="text-[11px] font-semibold tracking-wide text-[var(--mut)] mt-0.5">
+                    by RAXDEV
+                  </span>
                 </span>
               </button>
 
@@ -617,7 +622,7 @@ export default function App() {
 
             <footer className="mt-12 pt-5 border-t border-[var(--line)] text-center text-xs text-[var(--mut)] space-y-1">
               <div>
-                <b className="text-[var(--txt)]">Edge 1X2</b> · v1.0.0 ·{' '}
+                <b className="text-[var(--txt)]">Edge 1X2</b> · by RAXDEV · v1.0.0 ·{' '}
                 {sl
                   ? 'Statistični 1X2 & dvojna priložnost skener'
                   : 'Statistical 1X2 & Double Chance scanner'}
