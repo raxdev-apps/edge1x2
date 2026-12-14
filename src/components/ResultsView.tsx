@@ -1,0 +1,326 @@
+import React, { useState } from 'react';
+import {
+  computeOddsBands,
+  computeScoreBands,
+  computeStats,
+  EdgeState,
+  formatOdds,
+  Lang,
+  localDate,
+  OddsFormat,
+} from '../lib/edgeEngine';
+import { formatDateTime } from '../lib/i18n';
+import { Sparkline } from './Visuals';
+
+interface ResultsViewProps {
+  state: EdgeState;
+  lang: Lang;
+  oddsFmt: OddsFormat;
+}
+
+type PeriodKey = 'today' | 'week' | 'month' | 'year' | 'all';
+
+function inPeriod(iso: string, per: PeriodKey): boolean {
+  if (per === 'all') return true;
+  const d = iso.slice(0, 10);
+  const today = localDate();
+  if (per === 'today') return d === today;
+  if (per === 'month') return d.slice(0, 7) === today.slice(0, 7);
+  if (per === 'year') return d.slice(0, 4) === today.slice(0, 4);
+  const n = new Date();
+  const mon = new Date(n.getFullYear(), n.getMonth(), n.getDate() - ((n.getDay() + 6) % 7));
+  return d >= localDate(mon) && d <= today;
+}
+
+export const ResultsView: React.FC<ResultsViewProps> = ({ state, lang, oddsFmt }) => {
+  const sl = lang === 'sl';
+  const [period, setPeriod] = useState<PeriodKey>('all');
+  const stats = computeStats(state, true);
+  const oddsBands = computeOddsBands(state.bets);
+  const scoreBands = computeScoreBands(state.bets);
+
+  const periodBets = state.bets.filter((b) => inPeriod(b.at, period));
+  const pSettled = periodBets.filter((b) => !b.trackedOnly && (b.res === 'won' || b.res === 'lost'));
+  const pWins = pSettled.filter((b) => b.res === 'won').length;
+  const pR = pSettled.reduce((s, b) => s + (b.res === 'won' ? b.R * (b.odds - 1) : -b.R), 0);
+
+  const pTracked = periodBets.filter((b) => b.trackedOnly && (b.res === 'won' || b.res === 'lost'));
+  const pTrkR = pTracked.reduce((s, b) => s + (b.res === 'won' ? b.R * (b.odds - 1) : -b.R), 0);
+
+  return (
+    <div className="space-y-6">
+      <div>
+        <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[var(--txt)]">
+          {sl ? 'Rezultati in kalibracija modela' : 'Model Results & Calibration'}
+        </h2>
+        <p className="text-sm text-[var(--mut)] mt-0.5">
+          {sl
+            ? 'Primerjava napovedane verjetnosti modela, povprečja trga in dejanske zadetosti po pasovih Edge Scora ter kvot.'
+            : 'Compare model probabilities, market fair odds, and realized hit rates across Edge Score and odds bands.'}
+        </p>
+      </div>
+
+      {/* Main Performance Card */}
+      <div className="edge-card p-5 space-y-4">
+        <div className="flex flex-wrap items-end justify-between gap-2">
+          <div>
+            <div className="text-xs font-bold uppercase tracking-wider text-[var(--mut)]">
+              {sl ? 'Skupni rezultat igranih stav' : 'Total played bets result'}
+            </div>
+            <div
+              className={`mono text-4xl font-extrabold mt-0.5 ${
+                stats.pr >= 0 ? 'text-[#3CCB7F]' : 'text-[#F04B4B]'
+              }`}
+            >
+              {stats.pr >= 0 ? '+' : ''}
+              {stats.pr.toFixed(2)}R
+            </div>
+          </div>
+          <span className="mono text-xs text-[var(--mut)]">
+            {stats.settledCount} {sl ? 'obračunanih stav' : 'settled bets'}
+          </span>
+        </div>
+
+        <Sparkline values={stats.cumR} height={130} />
+
+        <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
+          {[
+            [sl ? 'Obračunanih' : 'Settled', String(stats.settledCount)],
+            [sl ? 'Zadetost' : 'Hit rate', `${stats.wr.toFixed(1)} %`],
+            ['ROI', `${stats.roi >= 0 ? '+' : ''}${stats.roi.toFixed(1)} %`],
+            [sl ? 'Povpr. kvota' : 'Avg. odds', stats.od ? formatOdds(stats.od, oddsFmt) : '—'],
+            [sl ? 'Prag (1/kvota)' : 'Break-even', stats.od ? `${((1 / stats.od) * 100).toFixed(1)} %` : '—'],
+          ].map(([k, v]) => (
+            <div key={k} className="edge-surface p-3 text-center">
+              <div className="mono font-bold text-base text-[var(--txt)]">{v}</div>
+              <div className="text-[11px] text-[var(--mut)]">{k}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Calibration by Edge Score Bands & Odds Bands */}
+      <div className="grid lg:grid-cols-2 gap-4">
+        <div className="edge-card p-5 space-y-3 overflow-x-auto">
+          <h3 className="text-base font-extrabold text-[var(--txt)]">
+            {sl ? 'Kalibracija po pasovih Edge Scora' : 'Calibration by Edge Score'}
+          </h3>
+          <p className="text-xs text-[var(--mut)]">
+            {sl
+              ? 'Dejanska zadetost proti napovedani verjetnosti modela in pragu za ničlo.'
+              : 'Realized hit rate vs predicted model probability and break-even threshold.'}
+          </p>
+          {scoreBands.length === 0 ? (
+            <p className="text-xs text-[var(--mut)] py-4">
+              {sl ? 'Ni dovolj obračunanih stav z zabeleženim Edge Scorom.' : 'No settled bets with Edge Score yet.'}
+            </p>
+          ) : (
+            <table className="w-full text-xs">
+              <thead>
+                <tr className="text-[var(--mut)] border-b border-[var(--line)]">
+                  <th className="py-2 text-left font-bold">Score</th>
+                  <th className="py-2 text-right font-bold">W / L</th>
+                  <th className="py-2 text-right font-bold">{sl ? 'Zadetki' : 'Hit'}</th>
+                  <th className="py-2 text-right font-bold">Model p</th>
+                  <th className="py-2 text-right font-bold">R</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[var(--line)]">
+                {scoreBands.map((b) => (
+                  <tr key={b.label}>
+                    <td className="py-2.5 font-semibold text-[var(--txt)]">{b.label}</td>
+                    <td className="py-2.5 text-right mono text-[var(--mut)]">
+                      {b.wins} / {b.losses}
+                    </td>
+                    <td className={`py-2.5 text-right mono font-bold ${b.hit >= b.need ? 'text-[#3CCB7F]' : 'text-[#F04B4B]'}`}>
+                      {b.hit.toFixed(0)} %
+                    </td>
+                    <td className="py-2.5 text-right mono text-[var(--mut)]">
+                      {b.avgModelP ? `${b.avgModelP.toFixed(0)} %` : '—'}
+                    </td>
+                    <td className={`py-2.5 text-right mono font-bold ${b.R >= 0 ? 'text-[#3CCB7F]' : 'text-[#F04B4B]'}`}>
+                      {b.R >= 0 ? '+' : ''}
+                      {b.R.toFixed(2)}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          )}
+        </div>
+
+        <div className="edge-card p-5 space-y-3 overflow-x-auto">
+          <h3 className="text-base font-extrabold text-[var(--txt)]">
+            {sl ? 'Uspešnost po pasovih kvot' : 'Performance by Odds Band'}
+          </h3>
+          <p className="text-xs text-[var(--mut)]">
+            {sl
+              ? 'Zadetost je zelena, kadar presega prag (1 / povprečna kvota).'
+              : 'Hit rate turns green when above the break-even rate.'}
+          </p>
+          {oddsBands.length === 0 ? (
+            <p className="text-xs text-[var(--mut)] py-4">
+              {sl ? 'Še ni obračunanih stav.' : 'No settled bets yet.'}
+            </p>
+          ) : (
+            <table className="w-full text-xs">
+              <thead>
+                <tr className="text-[var(--mut)] border-b border-[var(--line)]">
+                  <th className="py-2 text-left font-bold">{sl ? 'Pas' : 'Band'}</th>
+                  <th className="py-2 text-right font-bold">W / L</th>
+                  <th className="py-2 text-right font-bold">{sl ? 'Zadetki' : 'Hit'}</th>
+                  <th className="py-2 text-right font-bold">{sl ? 'Prag' : 'Need'}</th>
+                  <th className="py-2 text-right font-bold">R</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[var(--line)]">
+                {oddsBands.map((b) => (
+                  <tr key={b.label}>
+                    <td className="py-2.5 mono font-bold text-[var(--txt)]">{b.label}</td>
+                    <td className="py-2.5 text-right mono text-[var(--mut)]">
+                      {b.wins} / {b.losses}
+                    </td>
+                    <td className={`py-2.5 text-right mono font-bold ${b.hit >= b.need ? 'text-[#3CCB7F]' : 'text-[#F04B4B]'}`}>
+                      {b.hit.toFixed(0)} %
+                    </td>
+                    <td className="py-2.5 text-right mono text-[var(--mut)]">{b.need.toFixed(0)} %</td>
+                    <td className={`py-2.5 text-right mono font-bold ${b.R >= 0 ? 'text-[#3CCB7F]' : 'text-[#F04B4B]'}`}>
+                      {b.R >= 0 ? '+' : ''}
+                      {b.R.toFixed(2)}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          )}
+        </div>
+      </div>
+
+      {/* Period Filter & Detailed Calibration Log */}
+      <div className="edge-card p-5 space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <h3 className="text-base font-extrabold text-[var(--txt)]">
+            {sl ? 'Zgodovina predlogov in kalibracijski podatki' : 'History & Calibration Log'}
+          </h3>
+          <div className="flex flex-wrap gap-1.5">
+            {(
+              [
+                ['today', sl ? 'Danes' : 'Today'],
+                ['week', sl ? 'Ta teden' : 'This week'],
+                ['month', sl ? 'Ta mesec' : 'This month'],
+                ['year', sl ? 'Letos' : 'This year'],
+                ['all', sl ? 'Vsi' : 'All'],
+              ] as [PeriodKey, string][]
+            ).map(([k, lbl]) => (
+              <button
+                key={k}
+                type="button"
+                onClick={() => setPeriod(k)}
+                className={`px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer transition-colors border ${
+                  period === k
+                    ? 'edge-btn-primary border-transparent'
+                    : 'border-[var(--line2)] bg-[var(--panel2)] text-[var(--mut)] hover:text-[var(--txt)]'
+                }`}
+              >
+                {lbl}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+          <div className="edge-surface p-3 text-center">
+            <div className="mono font-bold text-base text-[var(--txt)]">
+              {pWins} / {pSettled.length - pWins}
+            </div>
+            <div className="text-[11px] text-[var(--mut)]">W / L ({sl ? 'igrano' : 'played'})</div>
+          </div>
+          <div className="edge-surface p-3 text-center">
+            <div className="mono font-bold text-base text-[var(--txt)]">
+              {pSettled.length ? `${((pWins / pSettled.length) * 100).toFixed(0)} %` : '—'}
+            </div>
+            <div className="text-[11px] text-[var(--mut)]">{sl ? 'Zadetost' : 'Hit rate'}</div>
+          </div>
+          <div className="edge-surface p-3 text-center">
+            <div className={`mono font-bold text-base ${pR >= 0 ? 'text-[#3CCB7F]' : 'text-[#F04B4B]'}`}>
+              {pR >= 0 ? '+' : ''}
+              {pR.toFixed(2)} R
+            </div>
+            <div className="text-[11px] text-[var(--mut)]">{sl ? 'Igrano R' : 'Played R'}</div>
+          </div>
+          <div className="edge-surface p-3 text-center">
+            <div className={`mono font-bold text-base ${pTrkR >= 0 ? 'text-[#3CCB7F]' : 'text-[#F04B4B]'}`}>
+              {pTrkR >= 0 ? '+' : ''}
+              {pTrkR.toFixed(2)} R
+            </div>
+            <div className="text-[11px] text-[var(--mut)]">{sl ? 'Spremljano R' : 'Tracked R'}</div>
+          </div>
+        </div>
+
+        {periodBets.length === 0 ? (
+          <p className="text-sm text-[var(--mut)] py-4 text-center">
+            {sl ? 'V tem obdobju ni zabeleženih stav.' : 'No bets recorded in this period.'}
+          </p>
+        ) : (
+          <div className="divide-y divide-[var(--line)]">
+            {periodBets.map((b) => {
+              const u = b.res === 'won' ? b.R * (b.odds - 1) : b.res === 'lost' ? -b.R : 0;
+              return (
+                <details key={b.id} className="py-3 group">
+                  <summary className="flex items-center justify-between gap-3 cursor-pointer list-none">
+                    <div className="min-w-0">
+                      <div className="font-bold text-sm text-[var(--txt)] truncate">
+                        {b.name}{' '}
+                        <span className="mono text-[var(--amber)] font-bold">
+                          ({b.k} @ {formatOdds(b.odds, oddsFmt)})
+                        </span>
+                      </div>
+                      <div className="text-xs text-[var(--mut)] mono">
+                        {formatDateTime(b.at, lang)} · {b.trackedOnly ? (sl ? 'spremljano' : 'tracked') : `${b.R.toFixed(2)}R`}
+                        {b.sc ? ` · Score ${b.sc}` : ''}
+                      </div>
+                    </div>
+                    <div className="mono font-extrabold text-sm shrink-0">
+                      {b.res === 'pending' ? (
+                        <span className="text-[var(--mut)]">{sl ? 'V teku' : 'Open'}</span>
+                      ) : b.res === 'void' ? (
+                        <span className="text-[var(--mut)]">Void</span>
+                      ) : (
+                        <span className={u >= 0 ? 'text-[#3CCB7F]' : 'text-[#F04B4B]'}>
+                          {u >= 0 ? '+' : ''}
+                          {u.toFixed(2)}R
+                        </span>
+                      )}
+                    </div>
+                  </summary>
+                  <div className="mt-2.5 pt-2.5 border-t border-dashed border-[var(--line)] grid grid-cols-2 sm:grid-cols-5 gap-2 text-xs">
+                    <div>
+                      <span className="text-[var(--mut)] block">{sl ? 'Verjetnost modela' : 'Model prob'}</span>
+                      <b className="mono">{b.p ? `${(b.p * 100).toFixed(1)} %` : '—'}</b>
+                    </div>
+                    <div>
+                      <span className="text-[var(--mut)] block">{sl ? 'Verjetnost trga' : 'Market prob'}</span>
+                      <b className="mono">{b.pm ? `${(b.pm * 100).toFixed(1)} %` : '—'}</b>
+                    </div>
+                    <div>
+                      <span className="text-[var(--mut)] block">{sl ? 'Prilagojen EV' : 'Adjusted EV'}</span>
+                      <b className="mono">{b.evAdj != null ? `${(b.evAdj * 100).toFixed(1)} %` : '—'}</b>
+                    </div>
+                    <div>
+                      <span className="text-[var(--mut)] block">Edge Score</span>
+                      <b className="mono">{b.sc || '—'} / 100</b>
+                    </div>
+                    <div>
+                      <span className="text-[var(--mut)] block">{sl ? 'Verzija modela' : 'Model version'}</span>
+                      <b className="mono">{b.modelVersion || '1.0.0'}</b>
+                    </div>
+                  </div>
+                </details>
+              );
+            })}
+          </div>
+        )}
+      </div>
+    </div>
+  );
+};
