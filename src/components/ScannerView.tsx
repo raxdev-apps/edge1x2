@@ -41,9 +41,11 @@ interface ScannerViewProps {
   state: EdgeState;
   lang: Lang;
   oddsFmt: OddsFormat;
+  source?: 'live' | 'demo';
   filters: ScannerFilters;
   onChangeFilters: (f: ScannerFilters) => void;
   onPlaceBet: (m: MatchData, k: MarketKey, customOdds: number, trackedOnly: boolean, bk?: string) => void;
+  onSwitchToDemo?: () => void;
   onEditMatch: (m: MatchData) => void;
   onNewMatch: () => void;
   onOpenStarterGuide: () => void;
@@ -53,9 +55,11 @@ export const ScannerView: React.FC<ScannerViewProps> = ({
   state,
   lang,
   oddsFmt,
+  source = 'demo',
   filters,
   onChangeFilters,
   onPlaceBet,
+  onSwitchToDemo,
   onEditMatch,
   onNewMatch,
   onOpenStarterGuide,
@@ -97,7 +101,13 @@ export const ScannerView: React.FC<ScannerViewProps> = ({
         if (!chosen) return null;
         return { m, chosen, evaluated };
       })
-      .filter((x): x is { m: MatchData; chosen: ReturnType<typeof calc>; evaluated: ReturnType<typeof calc>[] } => x !== null);
+      .filter((x): x is { m: MatchData; chosen: ReturnType<typeof calc>; evaluated: ReturnType<typeof calc>[] } => x !== null)
+      .sort(
+        (a, b) =>
+          Number(b.chosen.ok) - Number(a.chosen.ok) ||
+          b.chosen.ev - a.chosen.ev ||
+          b.chosen.sc - a.chosen.sc
+      );
   }, [state.matches, filters, lang, selectedMarketMap]);
 
   const hasBet = (mid: string, k: MarketKey) =>
@@ -358,15 +368,34 @@ export const ScannerView: React.FC<ScannerViewProps> = ({
       {cards.length === 0 ? (
         <div className="edge-card p-10 text-center space-y-3">
           <div className="text-base font-bold text-[var(--txt)]">
-            {sl ? 'Nobena tekma ne ustreza izbranim filtrom' : 'No matches match your filters'}
+            {state.matches.length === 0
+              ? sl
+                ? 'V podatkih v živo trenutno ni prihajajočih tekem'
+                : 'No upcoming fixtures in live feed yet'
+              : sl
+                ? 'Nobena tekma ne ustreza izbranim filtrom'
+                : 'No matches match your filters'}
           </div>
-          <p className="text-sm text-[var(--mut)]">
-            {sl
-              ? 'Izklopi filter »Samo kvalificirane«, znižaj prag ali dodaj novo tekmo.'
-              : 'Disable Qualified Only, relax thresholds, or add a new fixture.'}
+          <p className="text-sm text-[var(--mut)] max-w-lg mx-auto">
+            {state.matches.length === 0
+              ? sl
+                ? 'Znova poženi Edge 1X2 skener na GitHubu (Actions → Run workflow) ali preklopi na DEMO za takojšen ogled vzorčnih tekem in Top 10 stavnic.'
+                : 'Re-run the Edge 1X2 scanner on GitHub Actions or switch to DEMO to preview sample fixtures and Top 10 bookmakers.'
+              : sl
+                ? 'Izklopi filter »Samo kvalificirane«, znižaj prag ali dodaj novo tekmo.'
+                : 'Disable Qualified Only, relax thresholds, or add a new fixture.'}
           </p>
-          <div className="flex justify-center gap-2 pt-1">
-            {filters.q && (
+          <div className="flex flex-wrap justify-center gap-2 pt-1">
+            {state.matches.length === 0 && source === 'live' && onSwitchToDemo && (
+              <button
+                type="button"
+                onClick={onSwitchToDemo}
+                className="px-4 py-2 rounded-xl border border-[var(--line2)] bg-[var(--panel2)] text-xs font-bold cursor-pointer hover:border-[var(--acc)]"
+              >
+                {sl ? 'Preklopi na DEMO vzorec' : 'Switch to DEMO sample'}
+              </button>
+            )}
+            {filters.q && state.matches.length > 0 && (
               <button
                 type="button"
                 onClick={() => onChangeFilters({ ...filters, q: false })}

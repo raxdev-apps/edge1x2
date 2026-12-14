@@ -168,15 +168,18 @@ const unwrapEvents = (res) => {
 
 async function fetchOddsEvents(sportKey) {
   if (PK) {
-    try {
-      const res = await get(
-        `https://api.prop-line.com/v1/sports/${sportKey}/odds?markets=h2h&oddsFormat=decimal`,
-        { Authorization: `Bearer ${PK}` }
-      );
-      const events = unwrapEvents(res);
-      if (events.length) return { events, source: 'PropLine' };
-    } catch (e) {
-      console.log('PropLine napaka:', sportKey, e.message);
+    const hdrs = { Authorization: `Bearer ${PK}`, 'X-API-Key': PK };
+    for (const url of [
+      `https://api.prop-line.com/v1/sports/${sportKey}/odds?markets=h2h&oddsFormat=decimal`,
+      `https://api.prop-line.com/v1/sports/${sportKey}/odds?markets=h2h`,
+    ]) {
+      try {
+        const res = await get(url, hdrs);
+        const events = unwrapEvents(res);
+        if (events.length) return { events, source: 'PropLine' };
+      } catch (e) {
+        console.log('PropLine napaka:', sportKey, e.message);
+      }
     }
   }
   if (OK) {
@@ -287,31 +290,42 @@ function form(ms, id, side) {
 
 if (mode === 'morning') {
   const now = Date.now();
+  const HORIZON_MS = 7 * 864e5;
+  const NEAR_MS = 36 * 3600e3;
   const scannedMatches = [];
   let usedSource = PK ? 'PropLine' : 'The Odds API';
+  const diag = { fixtures: 0, oddsEvents: 0, noMatch: 0, noBooks: 0, shortForm: 0 };
 
   for (const c of cfg.leagues) {
     if (!fd[c] || !SPORT[c]) continue;
-    const next = fd[c].filter((m) => {
-      const t = Date.parse(m.utcDate);
-      return t > now && t < now + 864e5;
-    });
+    const next = fd[c]
+      .filter((m) => {
+        const t = Date.parse(m.utcDate);
+        return t > now && t < now + HORIZON_MS;
+      })
+      .sort((a, b) => Date.parse(a.utcDate) - Date.parse(b.utcDate));
+    diag.fixtures += next.length;
     if (!next.length) continue;
 
     const { events: ev, source } = await fetchOddsEvents(SPORT[c]);
     if (source) usedSource = source;
-    if (!ev.length) continue;
+    diag.oddsEvents += ev.length;
+    if (!ev.length) {
+      console.log('Brez dogodkov kvot za ligo:', c, SPORT[c]);
+      continue;
+    }
 
     for (const m of next) {
       const e = ev
-        .filter((evItem) => Math.abs(Date.parse(evItem.commence_time) - Date.parse(m.utcDate)) < 72e5)
+        .filter((evItem) => Math.abs(Date.parse(evItem.commence_time) - Date.parse(m.utcDate)) < 24 * 3600e3)
         .map((evItem) => ({
           e: evItem,
           n: Math.min(sim(evItem.home_team, m.homeTeam.name), sim(evItem.away_team, m.awayTeam.name)),
         }))
         .sort((a, b) => b.n - a.n)[0];
       if (!e || !e.n) {
-        console.log('Brez kvot:', m.homeTeam.name, m.awayTeam.name);
+        diag.noMatch++;
+        console.log('Brez ujemanja kvot:', m.homeTeam.name, 'vs', m.awayTeam.name);
         continue;
       }
 
@@ -323,12 +337,19 @@ if (mode === 'morning') {
       for (const bk of e.e.bookmakers || []) {
         const o = bk.markets?.find((x) => x.key === 'h2h')?.outcomes;
         if (!o || o.length < 3) continue;
-        const p = (names) =>
-          toDecimalPrice(o.find((x) => names.includes(x.name))?.price);
+        const pickOut = (names, teamRef) => {
+          const exact = o.find((x) => names.includes(x.name));
+          if (exact) return toDecimalPrice(exact.decimal ?? exact.price);
+          if (teamRef) {
+            const fuzzy = o.find((x) => sim(x.name, teamRef) > 0);
+            if (fuzzy) return toDecimalPrice(fuzzy.decimal ?? fuzzy.price);
+          }
+          return 0;
+        };
         const v = [
-          p([e.e.home_team]),
-          p(['Draw', 'Tie', 'X']),
-          p([e.e.away_team]),
+          pickOut([e.e.home_team, m.homeTeam.name, m.homeTeam.shortName], e.e.home_team),
+          pickOut(['Draw', 'Tie', 'X', 'Remi'], null),
+          pickOut([e.e.away_team, m.awayTeam.name, m.awayTeam.shortName], e.e.away_team),
         ];
         if (!v.every((x) => x > 1)) continue;
         const bName = (bk.title || bk.key || 'Bookmaker').trim();
@@ -345,7 +366,10 @@ if (mode === 'morning') {
         rawBooks['X2'].push({ b: bName, o: +(1 / (1 / v[2] + 1 / v[1])).toFixed(2) });
         n++;
       }
-      if (n < 3) continue;
+      if (n < 1) {
+        diag.noBooks++;
+        continue;
+      }
 
       const books = {};
       const best = { '1': 0, X: 0, '2': 0, '1X': '', X2: '' };
@@ -364,7 +388,10 @@ if (mode === 'morning') {
       const h = m.homeTeam.id;
       const a = m.awayTeam.id;
       const F = [form(fd[c], h), form(fd[c], h, 'home'), form(fd[c], a), form(fd[c], a, 'away')];
-      if (F.some((f) => f.s.length < 6)) continue;
+      if (F.some((f) => f.s.length < 4)) {
+        diag.shortForm++;
+        continue;
+      }
 
       scannedMatches.push({
         id: 'f' + m.id,
@@ -388,14 +415,18 @@ if (mode === 'morning') {
     }
   }
 
-  // Omejimo kandidate na največ 10 najboljših na dan (kvalificirani najprej po EVadj in Score)
+  console.log('Diagnostika:', JSON.stringify(diag), 'ujetih:', scannedMatches.length);
+
+  // Omejimo kandidate na največ 10 najboljših (prednost najbližjim 48h in kvalificiranim)
   const limitedCandidates = scannedMatches
     .map(rankCandidate)
     .sort(
       (a, b) =>
         Number(b.best.c.ok) - Number(a.best.c.ok) ||
+        Number(Date.parse(b.m.t) < now + 48 * 3600e3) - Number(Date.parse(a.m.t) < now + 48 * 3600e3) ||
         b.best.v - a.best.v ||
-        b.best.c.sc - a.best.c.sc
+        b.best.c.sc - a.best.c.sc ||
+        Date.parse(a.m.t) - Date.parse(b.m.t)
     )
     .slice(0, maxCandidates)
     .map((x) => x.m);
@@ -411,7 +442,9 @@ if (mode === 'morning') {
     0
   );
   const left = maxPicks - D.bets.filter((b) => b.at.startsWith(day)).length;
-  const fresh = limitedCandidates.filter((m) => !D.bets.some((b) => b.fd === m.fd));
+  const fresh = limitedCandidates.filter(
+    (m) => Date.parse(m.t) <= now + NEAR_MS && !D.bets.some((b) => b.fd === m.fd)
+  );
   for (const { m, c, v, f } of pick(fresh, Math.max(0, left))) {
     const bestBook = m.books?.[c.k]?.find((x) => !x.sus)?.b;
     D.bets.unshift({

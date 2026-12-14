@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   BarChart3,
   HelpCircle,
@@ -26,6 +26,17 @@ import {
   ScannerFilters,
   seedDemoState,
 } from './lib/edgeEngine';
+import {
+  CLOUD_RESTORE_EVENT,
+  extractWalletFromState,
+  GUIDE_SEEN_KEY,
+  initRxCloud,
+  loadUserWallet,
+  mergeFeedWithWallet,
+  mountRxCloud,
+  saveUserWallet,
+  UI_KEY,
+} from './lib/rxCloud';
 import { AnalyzerView } from './components/AnalyzerView';
 import { CalculatorView } from './components/CalculatorView';
 import { HomeView } from './components/HomeView';
@@ -33,6 +44,7 @@ import { JournalView } from './components/JournalView';
 import { LandingView } from './components/LandingView';
 import { GuideModal, SettingsModal } from './components/Modals';
 import { ResultsView } from './components/ResultsView';
+import { RxLoginSlot } from './components/RxAuthCard';
 import { ScannerView } from './components/ScannerView';
 import { StarterGuideModal } from './components/StarterGuideModal';
 import { BackgroundFx, EdgeLogo } from './components/Visuals';
@@ -40,8 +52,6 @@ import { BackgroundFx, EdgeLogo } from './components/Visuals';
 type TabKey = 'home' | 'scanner' | 'analyzer' | 'journal' | 'results' | 'calculator';
 
 const STORAGE_KEY = 'edge1x2-v2';
-const UI_KEY = 'edge1x2.ui.v1';
-const GUIDE_SEEN_KEY = 'edge1x2.guide.seen';
 
 interface UiPrefs {
   lang: Lang;
@@ -70,28 +80,32 @@ function loadUi(): UiPrefs {
 }
 
 function loadInitialState(): EdgeState {
+  const wallet = loadUserWallet();
   try {
     const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('edge1x2-v1');
     if (raw) {
       const parsed = JSON.parse(raw);
       if (parsed && Array.isArray(parsed.matches) && Array.isArray(parsed.bets)) {
-        return ensureMonthBucket({
-          start: Number(parsed.start) || 1000,
-          unit: Number(parsed.unit) || 1,
-          maxPicks: Number(parsed.maxPicks) || 5,
-          maxCandidates: Number(parsed.maxCandidates) || 10,
-          oddsSource: typeof parsed.oddsSource === 'string' ? parsed.oddsSource : undefined,
-          matches: parsed.matches,
-          bets: parsed.bets,
-          months: parsed.months || {},
-          updated: parsed.updated,
-        });
+        return mergeFeedWithWallet(
+          {
+            start: Number(parsed.start) || 1000,
+            unit: Number(parsed.unit) || 1,
+            maxPicks: Number(parsed.maxPicks) || 5,
+            maxCandidates: Number(parsed.maxCandidates) || 10,
+            oddsSource: typeof parsed.oddsSource === 'string' ? parsed.oddsSource : undefined,
+            matches: parsed.matches,
+            bets: parsed.bets,
+            months: parsed.months || {},
+            updated: parsed.updated,
+          },
+          wallet
+        );
       }
     }
   } catch {
     // fallback to seeded state
   }
-  return seedDemoState();
+  return mergeFeedWithWallet(seedDemoState(), wallet);
 }
 
 const blankDraft = (): MatchData => {
@@ -131,13 +145,14 @@ export default function App() {
     m: 'Vsi',
     min: 2,
     tag: 'Vsi',
-    q: true,
+    q: false,
     sc: 68,
     search: '',
   });
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [guideOpen, setGuideOpen] = useState(false);
   const [starterGuideOpen, setStarterGuideOpen] = useState(false);
+  const liveFeedRef = useRef<EdgeState | null>(null);
 
   const resolvedMode: 'dark' | 'light' =
     ui.mode === 'auto'
@@ -161,6 +176,26 @@ export default function App() {
       // ignore quota errors
     }
   }, [ui, resolvedMode]);
+
+  // Initialize RAXDEV Cloud & listen for cloud restores
+  useEffect(() => {
+    initRxCloud();
+    mountRxCloud();
+    const onRestore = () => {
+      setUi(loadUi());
+      const wallet = loadUserWallet();
+      setState(mergeFeedWithWallet(liveFeedRef.current || seedDemoState(), wallet));
+    };
+    window.addEventListener(CLOUD_RESTORE_EVENT, onRestore);
+    return () => {
+      window.removeEventListener(CLOUD_RESTORE_EVENT, onRestore);
+    };
+  }, []);
+
+  // Re-mount RAXDEV Cloud buttons whenever landing/app view swaps
+  useEffect(() => {
+    mountRxCloud();
+  }, [showLanding, tab]);
 
   // Persist EdgeState in demo/local mode
   useEffect(() => {
@@ -219,19 +254,19 @@ export default function App() {
       .then((d) => {
         if (cancelled) return;
         if (d && Array.isArray(d.matches) && Array.isArray(d.bets) && d.updated) {
-          setState(
-            ensureMonthBucket({
-              start: Number(d.start) || 1000,
-              unit: Number(d.unit) || 1,
-              maxPicks: Number(d.maxPicks) || 5,
-              maxCandidates: Number(d.maxCandidates) || 10,
-              oddsSource: typeof d.oddsSource === 'string' ? d.oddsSource : undefined,
-              matches: d.matches,
-              bets: d.bets,
-              months: d.months || {},
-              updated: d.updated,
-            })
-          );
+          const feedState: EdgeState = ensureMonthBucket({
+            start: Number(d.start) || 1000,
+            unit: Number(d.unit) || 1,
+            maxPicks: Number(d.maxPicks) || 5,
+            maxCandidates: Number(d.maxCandidates) || 10,
+            oddsSource: typeof d.oddsSource === 'string' ? d.oddsSource : undefined,
+            matches: d.matches,
+            bets: d.bets,
+            months: d.months || {},
+            updated: d.updated,
+          });
+          liveFeedRef.current = feedState;
+          setState(mergeFeedWithWallet(feedState, loadUserWallet()));
           setLiveError(null);
         } else {
           setLiveError(
@@ -279,6 +314,19 @@ export default function App() {
     }
   };
 
+  const commitUserState = (
+    updater: EdgeState | ((prev: EdgeState) => EdgeState),
+    meta?: { deletedMatchId?: string; deletedBetId?: string; resetAt?: string }
+  ) => {
+    setState((prev) => {
+      const next = ensureMonthBucket(typeof updater === 'function' ? updater(prev) : updater);
+      saveUserWallet(
+        extractWalletFromState(next, meta?.resetAt ? null : loadUserWallet(), meta)
+      );
+      return next;
+    });
+  };
+
   const handlePlaceBet = (
     m: MatchData,
     k: MarketKey,
@@ -286,17 +334,19 @@ export default function App() {
     trackedOnly: boolean,
     bk?: string
   ) => {
-    const bank = computeBankroll(state);
-    const unitEur = round2((bank * state.unit) / 100);
-    const record = buildBetRecord(m, k, customOdds, unitEur, trackedOnly, bk);
-    setState((prev) => ({
-      ...prev,
-      bets: [record, ...prev.bets],
-    }));
+    commitUserState((prev) => {
+      const bank = computeBankroll(prev);
+      const unitEur = round2((bank * prev.unit) / 100);
+      const record = buildBetRecord(m, k, customOdds, unitEur, trackedOnly, bk);
+      return {
+        ...prev,
+        bets: [record, ...prev.bets],
+      };
+    });
   };
 
   const handleSaveMatch = (m: MatchData) => {
-    setState((prev) => {
+    commitUserState((prev) => {
       const idx = prev.matches.findIndex((x) => x.id === m.id && m.id !== '');
       if (idx < 0) {
         const created: MatchData = { ...m, id: `m-${Date.now()}` };
@@ -313,10 +363,13 @@ export default function App() {
   };
 
   const handleDeleteMatch = (id: string) => {
-    setState((prev) => ({
-      ...prev,
-      matches: prev.matches.filter((m) => m.id !== id),
-    }));
+    commitUserState(
+      (prev) => ({
+        ...prev,
+        matches: prev.matches.filter((m) => m.id !== id),
+      }),
+      { deletedMatchId: id }
+    );
     setDraft(blankDraft());
     setTab('scanner');
   };
@@ -414,6 +467,7 @@ export default function App() {
 
               {/* Right Utility Controls */}
               <div className="flex items-center gap-1.5 shrink-0">
+                <RxLoginSlot id="rxLogin" />
                 <div className="flex rounded-lg border border-[var(--line2)] bg-[var(--panel2)] p-0.5 text-[11px] font-bold">
                   <button
                     type="button"
@@ -500,9 +554,11 @@ export default function App() {
                 state={state}
                 lang={ui.lang}
                 oddsFmt={ui.oddsFmt}
+                source={ui.source}
                 filters={filters}
                 onChangeFilters={setFilters}
                 onPlaceBet={handlePlaceBet}
+                onSwitchToDemo={() => setUi((prev) => ({ ...prev, source: 'demo', sourceExplicit: true }))}
                 onEditMatch={(m) => {
                   setDraft(JSON.parse(JSON.stringify(m)));
                   setTab('analyzer');
@@ -549,7 +605,7 @@ export default function App() {
                 state={state}
                 lang={ui.lang}
                 oddsFmt={ui.oddsFmt}
-                onUpdateState={setState}
+                onUpdateState={(next, meta) => commitUserState(next, meta)}
               />
             )}
 

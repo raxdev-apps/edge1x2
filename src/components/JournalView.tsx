@@ -15,12 +15,13 @@ import {
   TAGS,
 } from '../lib/edgeEngine';
 import { formatDateTime, formatEur, STATUS_LABELS, TAG_LABELS } from '../lib/i18n';
+import { RxAccountCard } from './RxAuthCard';
 
 interface JournalViewProps {
   state: EdgeState;
   lang: Lang;
   oddsFmt: OddsFormat;
-  onUpdateState: (next: EdgeState) => void;
+  onUpdateState: (next: EdgeState, meta?: { deletedBetId?: string; resetAt?: string }) => void;
 }
 
 export const JournalView: React.FC<JournalViewProps> = ({
@@ -61,10 +62,13 @@ export const JournalView: React.FC<JournalViewProps> = ({
   };
 
   const handleDeleteBet = (id: string) => {
-    onUpdateState({
-      ...state,
-      bets: state.bets.filter((b) => b.id !== id),
-    });
+    onUpdateState(
+      {
+        ...state,
+        bets: state.bets.filter((b) => b.id !== id),
+      },
+      { deletedBetId: id }
+    );
   };
 
   const handleExportJson = () => {
@@ -484,7 +488,7 @@ export const JournalView: React.FC<JournalViewProps> = ({
             type="button"
             onClick={() => {
               if (armReset) {
-                onUpdateState(seedDemoState());
+                onUpdateState(seedDemoState(), { resetAt: new Date().toISOString() });
                 setArmReset(false);
                 setIoText('');
                 setIoMsg(sl ? 'Vzorčni podatki obnovljeni.' : 'Demo data restored.');
@@ -528,6 +532,8 @@ export const JournalView: React.FC<JournalViewProps> = ({
           </div>
         )}
       </div>
+
+      <RxAccountCard lang={lang} />
     </div>
   );
 };

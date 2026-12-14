@@ -12,6 +12,7 @@ import {
 } from '../lib/edgeEngine';
 import { formatDateTime, formatEur, MARKET_LABELS } from '../lib/i18n';
 import { ClubCrest, ProbRing, Sparkline } from './Visuals';
+import { RxAccountCard } from './RxAuthCard';
 import { TickerBand } from './TickerBand';
 
 interface HomeViewProps {
@@ -434,6 +435,8 @@ export const HomeView: React.FC<HomeViewProps> = ({
           </div>
         </div>
       </div>
+
+      <RxAccountCard lang={lang} />
     </div>
   );
 };
