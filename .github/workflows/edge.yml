@@ -4,10 +4,12 @@ on:
   push:
     branches:
       - main
-      - master
   schedule:
-    - cron: '0 6 * * *'
+    - cron: '8 7 * * *'
+    - cron: '14 13 * * *'
     - cron: '15 * * * *'
+  repository_dispatch:
+    types: [morning, settle]
   workflow_dispatch:
     inputs:
       mode:
@@ -55,7 +57,9 @@ jobs:
         run: |
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
             MODE="${{ inputs.mode }}"
-          elif [ "${{ github.event.schedule }}" = "0 6 * * *" ]; then
+          elif [ "${{ github.event_name }}" = "repository_dispatch" ]; then
+            MODE="${{ github.event.action }}"
+          elif [ "${{ github.event.schedule }}" = "8 7 * * *" ] || [ "${{ github.event.schedule }}" = "14 13 * * *" ]; then
             MODE="morning"
           else
             MODE="settle"
