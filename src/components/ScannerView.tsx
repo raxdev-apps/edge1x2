@@ -102,12 +102,7 @@ export const ScannerView: React.FC<ScannerViewProps> = ({
         return { m, chosen, evaluated };
       })
       .filter((x): x is { m: MatchData; chosen: ReturnType<typeof calc>; evaluated: ReturnType<typeof calc>[] } => x !== null)
-      .sort(
-        (a, b) =>
-          Number(b.chosen.ok) - Number(a.chosen.ok) ||
-          b.chosen.ev - a.chosen.ev ||
-          b.chosen.sc - a.chosen.sc
-      );
+      .sort((a, b) => Date.parse(a.m.t) - Date.parse(b.m.t));
   }, [state.matches, filters, lang, selectedMarketMap]);
 
   const hasBet = (mid: string, k: MarketKey) =>
@@ -125,8 +120,8 @@ export const ScannerView: React.FC<ScannerViewProps> = ({
           </h2>
           <p className="text-sm text-[var(--mut)] mt-0.5">
             {sl
-              ? `Kandidati danes: ${state.matches.length} / ${state.maxCandidates || 10} · Izbor do ${state.maxPicks || 5} stav z najvišjim prilagojenim EV`
-              : `Candidates today: ${state.matches.length} / ${state.maxCandidates || 10} · Up to ${state.maxPicks || 5} picks ranked by adjusted EV`}
+              ? `Kandidati (naslednjih 24 ur · 08:08 in 14:14): ${state.matches.length} / ${state.maxCandidates || 10} · Po uri začetka`
+              : `Candidates (next 24h · 08:08 & 14:14): ${state.matches.length} / ${state.maxCandidates || 10} · Earliest first`}
           </p>
         </div>
         <div className="flex items-center gap-2 shrink-0">

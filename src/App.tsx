@@ -44,6 +44,7 @@ import { JournalView } from './components/JournalView';
 import { LandingView } from './components/LandingView';
 import { GuideModal, SettingsModal } from './components/Modals';
 import { ResultsView } from './components/ResultsView';
+import { OfflineIndicator, PWAInstallButton } from './components/PWACards';
 import { RxLoginSlot } from './components/RxAuthCard';
 import { ScannerView } from './components/ScannerView';
 import { StarterGuideModal } from './components/StarterGuideModal';
@@ -472,6 +473,7 @@ export default function App() {
 
               {/* Right Utility Controls */}
               <div className="flex items-center gap-1.5 shrink-0">
+                <PWAInstallButton lang={ui.lang} />
                 <RxLoginSlot id="rxLogin" />
                 <div className="flex rounded-lg border border-[var(--line2)] bg-[var(--panel2)] p-0.5 text-[11px] font-bold">
                   <button
@@ -699,6 +701,7 @@ export default function App() {
         }}
         lang={ui.lang}
       />
+      <OfflineIndicator lang={ui.lang} />
     </div>
   );
 }

@@ -1,0 +1,99 @@
+name: Edge 1X2
+
+on:
+  push:
+    branches:
+      - main
+  schedule:
+    - cron: '8 7 * * *'
+    - cron: '14 13 * * *'
+    - cron: '15 * * * *'
+  repository_dispatch:
+    types: [morning, settle]
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'Način zagona (morning = priprava kandidatov + 10 stavnic + obračun, settle = samo brezplačni obračun)'
+        required: true
+        default: 'morning'
+        type: choice
+        options:
+          - morning
+          - settle
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  run-and-deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install dependencies
+        run: npm install --legacy-peer-deps --no-audit --no-fund
+
+      - name: Run Edge 1X2 data update
+        if: github.event_name != 'push'
+        env:
+          PROPLINE_API_KEY: ${{ secrets.PROPLINE_API_KEY }}
+          FOOTBALL_DATA_KEY: ${{ secrets.FOOTBALL_DATA_KEY }}
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            MODE="${{ inputs.mode }}"
+          elif [ "${{ github.event_name }}" = "repository_dispatch" ]; then
+            MODE="${{ github.event.action }}"
+          elif [ "${{ github.event.schedule }}" = "8 7 * * *" ] || [ "${{ github.event.schedule }}" = "14 13 * * *" ]; then
+            MODE="morning"
+          else
+            MODE="settle"
+          fi
+          echo "Zaganjam način: $MODE"
+          node scripts/run.mjs "$MODE"
+
+      - name: Commit updated data.json
+        if: github.event_name != 'push'
+        run: |
+          git config user.name "edge1x2-bot"
+          git config user.email "edge1x2-bot@users.noreply.github.com"
+          if ! git diff --quiet public/data.json; then
+            git add public/data.json
+            git commit -m "data: posodobitev $(date -u +%Y-%m-%dT%H:%MZ)"
+            git push
+          else
+            echo "Brez sprememb v public/data.json"
+          fi
+
+      - name: Build application
+        run: npm run build
+
+      - name: Remove attachment assets from dist
+        run: rm -rf dist/assets/aistudio
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

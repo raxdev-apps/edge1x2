@@ -290,8 +290,7 @@ function form(ms, id, side) {
 
 if (mode === 'morning') {
   const now = Date.now();
-  const HORIZON_MS = 7 * 864e5;
-  const NEAR_MS = 36 * 3600e3;
+  const HORIZON_MS = 864e5;
   const scannedMatches = [];
   let usedSource = PK ? 'PropLine' : 'The Odds API';
   const diag = { fixtures: 0, oddsEvents: 0, noMatch: 0, noBooks: 0, shortForm: 0 };
@@ -317,7 +316,7 @@ if (mode === 'morning') {
 
     for (const m of next) {
       const e = ev
-        .filter((evItem) => Math.abs(Date.parse(evItem.commence_time) - Date.parse(m.utcDate)) < 24 * 3600e3)
+        .filter((evItem) => Math.abs(Date.parse(evItem.commence_time) - Date.parse(m.utcDate)) < 72e5)
         .map((evItem) => ({
           e: evItem,
           n: Math.min(sim(evItem.home_team, m.homeTeam.name), sim(evItem.away_team, m.awayTeam.name)),
@@ -415,21 +414,20 @@ if (mode === 'morning') {
     }
   }
 
-  console.log('Diagnostika:', JSON.stringify(diag), 'ujetih:', scannedMatches.length);
+  console.log('Diagnostika (24h):', JSON.stringify(diag), 'ujetih:', scannedMatches.length);
 
-  // Omejimo kandidate na največ 10 najboljših (prednost najbližjim 48h in kvalificiranim)
+  // Najprej izberemo do 10 najboljših kandidatov (kvalificirani, najvišji EVadj in Score), nato jih razvrstimo po uri začetka
   const limitedCandidates = scannedMatches
     .map(rankCandidate)
     .sort(
       (a, b) =>
         Number(b.best.c.ok) - Number(a.best.c.ok) ||
-        Number(Date.parse(b.m.t) < now + 48 * 3600e3) - Number(Date.parse(a.m.t) < now + 48 * 3600e3) ||
         b.best.v - a.best.v ||
-        b.best.c.sc - a.best.c.sc ||
-        Date.parse(a.m.t) - Date.parse(b.m.t)
+        b.best.c.sc - a.best.c.sc
     )
     .slice(0, maxCandidates)
-    .map((x) => x.m);
+    .map((x) => x.m)
+    .sort((a, b) => Date.parse(a.t) - Date.parse(b.t));
 
   D.matches = limitedCandidates;
   D.maxPicks = maxPicks;
@@ -442,9 +440,7 @@ if (mode === 'morning') {
     0
   );
   const left = maxPicks - D.bets.filter((b) => b.at.startsWith(day)).length;
-  const fresh = limitedCandidates.filter(
-    (m) => Date.parse(m.t) <= now + NEAR_MS && !D.bets.some((b) => b.fd === m.fd)
-  );
+  const fresh = limitedCandidates.filter((m) => !D.bets.some((b) => b.fd === m.fd));
   for (const { m, c, v, f } of pick(fresh, Math.max(0, left))) {
     const bestBook = m.books?.[c.k]?.find((x) => !x.sus)?.b;
     D.bets.unshift({

@@ -12,6 +12,7 @@ import {
 } from '../lib/edgeEngine';
 import { formatDateTime, formatEur, MARKET_LABELS } from '../lib/i18n';
 import { ClubCrest, ProbRing, Sparkline } from './Visuals';
+import { PWAInstallAndNotifCards } from './PWACards';
 import { RxAccountCard } from './RxAuthCard';
 import { TickerBand } from './TickerBand';
 
@@ -104,8 +105,8 @@ export const HomeView: React.FC<HomeViewProps> = ({
               : liveError
                 ? liveError
                 : sl
-                  ? `Podatki v živo (${state.oddsSource || 'PropLine'} kvote · max ${state.maxCandidates || 10} kandidatov/dan · brezplačni urni obračun).`
-                  : `Live data (${state.oddsSource || 'PropLine'} odds · max ${state.maxCandidates || 10} candidates/day · hourly settlement).`}
+                  ? `Podatki v živo (${state.oddsSource || 'PropLine'} kvote · 08:08 in 14:14 · naslednjih 24 ur · max ${state.maxCandidates || 10} kandidatov).`
+                  : `Live data (${state.oddsSource || 'PropLine'} odds · 08:08 & 14:14 · next 24h · max ${state.maxCandidates || 10} candidates).`}
           </span>
         </div>
         {state.updated && (
@@ -435,6 +436,8 @@ export const HomeView: React.FC<HomeViewProps> = ({
           </div>
         </div>
       </div>
+
+      <PWAInstallAndNotifCards lang={lang} dataUpdated={state.updated} />
 
       <RxAccountCard lang={lang} />
     </div>
