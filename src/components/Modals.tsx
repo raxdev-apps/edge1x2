@@ -318,10 +318,10 @@ export const NewsModal: React.FC<NewsModalProps> = ({
         oddsEvents: state.scanSummary?.oddsEvents,
         candidatesCount: state.scanSummary?.transferred ?? state.matches.length,
         qualifiedCount: state.scanSummary?.qualified ?? topPicks.length,
-        openCount: state.bets.filter((b) => b.res === 'pending').length,
-        settledCount: state.bets.filter((b) => b.res === 'won' || b.res === 'lost').length,
-        wonCount: state.bets.filter((b) => b.res === 'won').length,
-        lostCount: state.bets.filter((b) => b.res === 'lost').length,
+        openCount: state.modelBets.filter((b) => b.res === 'pending').length,
+        settledCount: state.modelBets.filter((b) => b.res === 'won' || b.res === 'lost').length,
+        wonCount: state.modelBets.filter((b) => b.res === 'won').length,
+        lostCount: state.modelBets.filter((b) => b.res === 'lost').length,
         noMatch: state.scanSummary?.noMatch,
         noBooks: state.scanSummary?.noBooks,
         shortForm: state.scanSummary?.shortForm,
@@ -520,13 +520,25 @@ export const NewsModal: React.FC<NewsModalProps> = ({
                   {results.length > 0 ? (
                     <div className="space-y-1.5 pt-1">
                       {results.map((r) => {
-                        const matchedBet = state.bets.find(
-                          (b) =>
-                            b.id === r.id ||
-                            (r.fd != null && b.fd === r.fd) ||
-                            b.name === `${r.home} : ${r.away}`
-                        );
-                        const played = matchedBet ? !matchedBet.trackedOnly : false;
+                        const matchedBet =
+                          state.modelBets.find(
+                            (b) =>
+                              b.id === r.id ||
+                              (r.fd != null && b.fd === r.fd) ||
+                              b.name === `${r.home} : ${r.away}`
+                          ) ||
+                          state.bets.find(
+                            (b) =>
+                              b.id === r.id ||
+                              (r.fd != null && b.fd === r.fd) ||
+                              b.name === `${r.home} : ${r.away}`
+                          );
+                        const played =
+                          typeof r.trackedOnly === 'boolean'
+                            ? !r.trackedOnly
+                            : matchedBet
+                              ? !matchedBet.trackedOnly
+                              : false;
                         const icon = r.result === 'won' ? '✓' : r.result === 'lost' ? '✗' : '–';
                         const rVal = r.r ?? 0;
 

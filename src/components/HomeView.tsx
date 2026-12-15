@@ -1,6 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { ArrowRight, BarChart3, Calculator, CheckCircle2, PieChart, Radar, ShieldCheck, Wallet } from 'lucide-react';
 import {
+  APP_VERSION,
+  computeModelStats,
   computeStats,
   EdgeState,
   formatOdds,
@@ -42,6 +44,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
 }) => {
   const sl = lang === 'sl';
   const stats = computeStats(state, true);
+  const modelStats = computeModelStats(state, true);
   const topPicks = pick(state.matches, state.maxPicks || 5, lang);
   const [countdown, setCountdown] = useState({ txt: '—', pct: 50 });
 
@@ -76,10 +79,10 @@ export const HomeView: React.FC<HomeViewProps> = ({
 
   const candidatesCount = latest?.candidatesCount ?? scan?.transferred ?? state.matches.length;
   const qualifiedCount = latest?.qualifiedCount ?? scan?.qualified ?? topPicks.length;
-  const openCount = latest?.openCount ?? state.bets.filter((b) => b.res === 'pending').length;
-  const settledTotal = latest?.settledCount ?? stats.settledCount;
-  const wonTotal = latest?.wonCount ?? stats.wins;
-  const lostTotal = latest?.lostCount ?? stats.losses;
+  const openCount = latest?.openCount ?? state.modelBets.filter((b) => b.res === 'pending').length;
+  const settledTotal = latest?.settledCount ?? modelStats.settledCount;
+  const wonTotal = latest?.wonCount ?? modelStats.wins;
+  const lostTotal = latest?.lostCount ?? modelStats.losses;
   const leaguesScanned = latest?.leaguesScanned ?? scan?.leaguesScanned ?? 8;
   const fixtures24h = latest?.fixtures24h ?? scan?.fixtures24h;
 
@@ -107,8 +110,8 @@ export const HomeView: React.FC<HomeViewProps> = ({
         <span
           className={`w-2.5 h-2.5 rounded-full shrink-0 ${
             lastUpdatedIso && !isStale
-              ? 'bg-[#3CCB7F] shadow-[0_0_10px_rgba(60,203,127,0.75)]'
-              : 'bg-[var(--amber)]'
+              ? 'bg-[var(--acc)] shadow-[0_0_10px_color-mix(in_srgb,var(--acc)_75%,transparent)]'
+              : 'bg-[var(--amber)]/55'
           }`}
           aria-hidden="true"
         />
@@ -190,31 +193,31 @@ export const HomeView: React.FC<HomeViewProps> = ({
             <div className="flex items-start justify-between gap-3">
               <div>
                 <div className="text-xs font-bold uppercase tracking-wider text-[var(--mut)]">
-                  {sl ? 'Rezultat dnevnika (igrano)' : 'Journal performance (played)'}
+                  {sl ? 'Rezultat modela (Edge 1X2)' : 'Model performance (Edge 1X2)'}
                 </div>
                 <div className="mono text-4xl sm:text-5xl font-extrabold edge-gradient-text mt-1">
-                  {stats.pr >= 0 ? '+' : ''}
-                  {stats.pr.toFixed(2)}R
+                  {modelStats.pr >= 0 ? '+' : ''}
+                  {modelStats.pr.toFixed(2)}R
                 </div>
               </div>
-              <span className="mono text-xs font-bold text-[var(--acc)]">v1.0.0</span>
+              <span className="mono text-xs font-bold text-[var(--acc)]">v{APP_VERSION}</span>
             </div>
 
-            <Sparkline values={stats.cumR} height={115} />
+            <Sparkline values={modelStats.cumR} height={115} />
 
             <div className="grid grid-cols-3 gap-2 pt-3 border-t border-dashed border-[var(--line2)] text-center">
               <div>
-                <div className="mono font-bold text-base text-[var(--txt)]">{stats.settledCount}</div>
+                <div className="mono font-bold text-base text-[var(--txt)]">{modelStats.settledCount}</div>
                 <div className="text-[11px] text-[var(--mut)]">{sl ? 'obračunanih' : 'settled'}</div>
               </div>
               <div>
-                <div className="mono font-bold text-base text-[var(--txt)]">{stats.wr.toFixed(0)} %</div>
+                <div className="mono font-bold text-base text-[var(--txt)]">{modelStats.wr.toFixed(0)} %</div>
                 <div className="text-[11px] text-[var(--mut)]">{sl ? 'zadetost' : 'hit rate'}</div>
               </div>
               <div>
-                <div className={`mono font-bold text-base ${stats.roi >= 0 ? 'text-[#3CCB7F]' : 'text-[#F04B4B]'}`}>
-                  {stats.roi >= 0 ? '+' : ''}
-                  {stats.roi.toFixed(1)} %
+                <div className={`mono font-bold text-base ${modelStats.roi >= 0 ? 'text-[#3CCB7F]' : 'text-[#F04B4B]'}`}>
+                  {modelStats.roi >= 0 ? '+' : ''}
+                  {modelStats.roi.toFixed(1)} %
                 </div>
                 <div className="text-[11px] text-[var(--mut)]">ROI</div>
               </div>
@@ -261,7 +264,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
       {/* Dual Ticker Band */}
       <TickerBand
         matches={state.matches}
-        bets={state.bets}
+        bets={state.modelBets}
         oddsFmt={oddsFmt}
         lang={lang}
         glowOn={glowOn}

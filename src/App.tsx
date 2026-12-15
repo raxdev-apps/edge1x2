@@ -12,6 +12,7 @@ import {
   TrendingUp,
 } from 'lucide-react';
 import {
+  APP_VERSION,
   buildBetRecord,
   computeBankroll,
   EdgeState,
@@ -47,7 +48,7 @@ import { OfflineIndicator, PWAInstallButton } from './components/PWACards';
 import { RxLoginSlot } from './components/RxAuthCard';
 import { ScannerView } from './components/ScannerView';
 import { StarterGuideModal } from './components/StarterGuideModal';
-import { BackgroundFx, EdgeLogo } from './components/Visuals';
+import { BackgroundFx, EdgeLogo, LangFlag } from './components/Visuals';
 
 type TabKey = 'home' | 'scanner' | 'analyzer' | 'journal' | 'results' | 'calculator';
 
@@ -195,7 +196,12 @@ export default function App() {
       })
       .then((d) => {
         if (cancelled) return;
-        if (d && Array.isArray(d.matches) && Array.isArray(d.bets) && d.updated) {
+        if (d && Array.isArray(d.matches) && (Array.isArray(d.bets) || Array.isArray(d.modelBets)) && d.updated) {
+          const modelBets = Array.isArray(d.modelBets)
+            ? d.modelBets
+            : Array.isArray(d.bets)
+              ? d.bets
+              : [];
           const feedState: EdgeState = ensureMonthBucket({
             start: Number(d.start) || 1000,
             unit: Number(d.unit) || 1,
@@ -203,7 +209,8 @@ export default function App() {
             maxCandidates: Number(d.maxCandidates) || 10,
             oddsSource: typeof d.oddsSource === 'string' ? d.oddsSource : undefined,
             matches: d.matches,
-            bets: d.bets,
+            bets: [],
+            modelBets,
             months: d.months || {},
             updated: d.updated,
             scanSummary: d.scanSummary && typeof d.scanSummary === 'object' ? d.scanSummary : undefined,
@@ -414,25 +421,31 @@ export default function App() {
               <div className="flex items-center gap-1.5 shrink-0">
                 <PWAInstallButton lang={ui.lang} />
                 <RxLoginSlot id="rxLogin" />
-                <div className="flex rounded-lg border border-[var(--line2)] bg-[var(--panel2)] p-0.5 text-[11px] font-bold">
-                  <button
-                    type="button"
-                    onClick={() => setUi((prev) => ({ ...prev, lang: 'sl' }))}
-                    className={`px-2 py-1 rounded-md cursor-pointer ${
-                      ui.lang === 'sl' ? 'bg-[var(--acc)] text-[var(--onacc)]' : 'text-[var(--mut)]'
-                    }`}
-                  >
-                    SL
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setUi((prev) => ({ ...prev, lang: 'en' }))}
-                    className={`px-2 py-1 rounded-md cursor-pointer ${
-                      ui.lang === 'en' ? 'bg-[var(--acc)] text-[var(--onacc)]' : 'text-[var(--mut)]'
-                    }`}
-                  >
-                    EN
-                  </button>
+                <div className="flex items-center gap-1.5 mr-0.5">
+                  {(['sl', 'en'] as const).map((code) => {
+                    const active = ui.lang === code;
+                    return (
+                      <button
+                        key={code}
+                        type="button"
+                        onClick={() => setUi((prev) => ({ ...prev, lang: code }))}
+                        aria-label={code === 'sl' ? 'Slovenščina' : 'English'}
+                        aria-pressed={active}
+                        className={`flex flex-col items-center gap-0.5 cursor-pointer transition-opacity ${
+                          active ? 'opacity-100 text-[var(--txt)]' : 'opacity-60 hover:opacity-95 text-[var(--mut)]'
+                        }`}
+                      >
+                        <span
+                          className={`rounded-[4px] overflow-hidden block ${
+                            active ? 'ring-2 ring-[var(--acc)]' : 'ring-1 ring-[var(--line2)]'
+                          }`}
+                        >
+                          <LangFlag lang={code} />
+                        </span>
+                        <span className="mono text-[9px] font-extrabold tracking-wider uppercase">{code}</span>
+                      </button>
+                    );
+                  })}
                 </div>
 
                 <button
@@ -560,7 +573,7 @@ export default function App() {
 
             <footer className="mt-12 pt-5 border-t border-[var(--line)] text-center text-xs text-[var(--mut)] space-y-1">
               <div>
-                <b className="text-[var(--txt)]">Edge 1X2</b> · by RAXDEV · v1.0.0 ·{' '}
+                <b className="text-[var(--txt)]">Edge 1X2</b> · by RAXDEV · v{APP_VERSION} ·{' '}
                 {sl
                   ? 'Statistični 1X2 & dvojna priložnost skener'
                   : 'Statistical 1X2 & Double Chance scanner'}

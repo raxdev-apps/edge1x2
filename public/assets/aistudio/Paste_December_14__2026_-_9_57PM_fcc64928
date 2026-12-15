@@ -1,0 +1,2813 @@
+{
+  "schema": 1,
+  "site": {
+    "version": "4.10.0",
+    "newDays": 30
+  },
+  "types": {
+    "game": {
+      "label": {
+        "sl": "Igra",
+        "en": "Game"
+      },
+      "accent": "#46C98B",
+      "tint": "#12221A"
+    },
+    "app": {
+      "label": {
+        "sl": "Aplikacija",
+        "en": "App"
+      },
+      "accent": "#5B9DF5",
+      "tint": "#131B27"
+    },
+    "program": {
+      "label": {
+        "sl": "Program",
+        "en": "Program"
+      },
+      "accent": "#5B9DF5",
+      "tint": "#131B27"
+    },
+    "fun": {
+      "label": {
+        "sl": "Zabavna aplikacija",
+        "en": "Fun app"
+      },
+      "accent": "#E8C547",
+      "tint": "#24200F"
+    }
+  },
+  "filters": [
+    {
+      "id": "all",
+      "types": null,
+      "label": {
+        "sl": "Vse",
+        "en": "All"
+      }
+    },
+    {
+      "id": "games",
+      "types": [
+        "game"
+      ],
+      "label": {
+        "sl": "Igre",
+        "en": "Games"
+      }
+    },
+    {
+      "id": "apps",
+      "types": [
+        "app",
+        "fun"
+      ],
+      "label": {
+        "sl": "Aplikacije",
+        "en": "Apps"
+      }
+    },
+    {
+      "id": "programs",
+      "types": [
+        "program"
+      ],
+      "label": {
+        "sl": "Programi",
+        "en": "Programs"
+      }
+    }
+  ],
+  "categories": [
+    {
+      "id": "programi",
+      "accent": "#5B9DF5",
+      "tint": "#131B27",
+      "title": {
+        "sl": "Programi & Orodja",
+        "en": "Programs & Tools"
+      },
+      "desc": {
+        "sl": "Uporabna orodja za vsak dan in za delo.",
+        "en": "Useful tools for everyday life and work."
+      }
+    },
+    {
+      "id": "igre",
+      "accent": "#46C98B",
+      "tint": "#12221A",
+      "title": {
+        "sl": "Igre",
+        "en": "Games"
+      },
+      "desc": {
+        "sl": "Spletne in mobilne igre, ki jih igrate kar v brskalniku.",
+        "en": "Web and mobile games you play right in your browser."
+      }
+    },
+    {
+      "id": "zabava",
+      "accent": "#E8C547",
+      "tint": "#24200F",
+      "title": {
+        "sl": "Zabavne aplikacije",
+        "en": "Fun apps"
+      },
+      "desc": {
+        "sl": "Sproščene in malo nore ideje za dober nasmeh.",
+        "en": "Relaxed, slightly crazy ideas to make you smile."
+      }
+    }
+  ],
+  "hero": [
+    {
+      "project": "casino-tycoon",
+      "device": "browser"
+    },
+    {
+      "project": "cutreceipt",
+      "device": "phone"
+    },
+    {
+      "project": "ratescape",
+      "device": "tablet"
+    }
+  ],
+  "projects": [
+    {
+      "id": "casino-tycoon",
+      "name": "Casino Tycoon",
+      "initials": "CT",
+      "category": "igre",
+      "type": "game",
+      "status": "live",
+      "version": "5.4.1",
+      "featured": true,
+      "path": "https://raxdev-apps.github.io/casino-tycoon/",
+      "added": "2026-11-01",
+      "desc": {
+        "sl": "Od treh avtomatov v najeti dvorani do resorta s hotelom, strešnim bazenom in areno v Las Vegasu.",
+        "en": "From three slot machines in a rented hall to a Las Vegas resort with a hotel, rooftop pool and arena."
+      },
+      "long": {
+        "sl": "Od treh avtomatov v najeti dvorani do resorta s hotelom, strešnim bazenom in areno. Vsaka odločitev je vaša. Igrate v brskalniku, na telefonu ali računalniku.",
+        "en": "From three slot machines in a rented hall to a resort with a hotel, rooftop pool and arena. Every decision is yours. Play in your browser, on your phone or on your computer."
+      },
+      "beta": true,
+      "screens": {
+        "desktop": "assets/screens/casino-tycoon.webp",
+        "mobile": "assets/screens/casino-tycoon-m.webp"
+      },
+      "cover": {
+        "sl": "assets/products/casino-tycoon/keyart-sl.webp",
+        "en": "assets/products/casino-tycoon/keyart-en.webp"
+      },
+      "page": {
+        "keyart": {
+          "sl": "assets/products/casino-tycoon/keyart-sl.webp",
+          "en": "assets/products/casino-tycoon/keyart-en.webp"
+        },
+        "tagline": {
+          "sl": "Zgradi. Upravljaj. Osvoji svet.",
+          "en": "Build. Manage. Conquer the world."
+        },
+        "about": {
+          "sl": [
+            "Casino Tycoon je igra upravljanja kazinoja. Začnete s tremi avtomati v najeti dvorani in postopoma zgradite resort v Las Vegasu s hotelom, live mizami, strešnim bazenom, športno areno in Sky Casinom v več nadstropjih.",
+            "Kupujete naprave, zaposlujete osebje, spremljate finance po dnevih in mesecih ter napredujete po lestvici lokacij. Igra teče v brskalniku, na računalniku in telefonu, napredek se shrani samodejno. Trenutno je v javni beta različici."
+          ],
+          "en": [
+            "Casino Tycoon is a casino management game. You start with three slot machines in a rented hall and step by step build a Las Vegas resort with a hotel, live tables, a rooftop pool, a sports arena and a multi-floor Sky Casino.",
+            "You buy machines, hire staff, track your finances day by day and month by month, and climb a ladder of locations. The game runs in the browser on computer and phone, and progress is saved automatically. It is currently in public beta."
+          ]
+        },
+        "features": [
+          {
+            "icon": "star",
+            "t": {
+              "sl": "Od dvorane do resorta",
+              "en": "From hall to resort"
+            },
+            "d": {
+              "sl": "Več nadstropij z dvigalom: dvorana, live mize, hotel, strešni bazen, arena in Sky Casino.",
+              "en": "Several floors with a lift: gaming hall, live tables, hotel, rooftop pool, arena and Sky Casino."
+            }
+          },
+          {
+            "icon": "deal",
+            "t": {
+              "sl": "93+ naprav in miz",
+              "en": "93+ machines and tables"
+            },
+            "d": {
+              "sl": "Avtomati, elektronske rulete, live mize in jackpoti, vsak s svojim donosom in nadgradnjami.",
+              "en": "Slots, electronic roulettes, live tables and jackpots, each with its own return and upgrades."
+            }
+          },
+          {
+            "icon": "users",
+            "t": {
+              "sl": "Osebje in gostje",
+              "en": "Staff and guests"
+            },
+            "d": {
+              "sl": "Zaposlite delivce, varnostnike in upravnika. Gostje se sprehajajo, igrajo in zapravljajo.",
+              "en": "Hire dealers, security and a manager. Guests walk around, play and spend."
+            }
+          },
+          {
+            "icon": "flow",
+            "t": {
+              "sl": "Finance in poročila",
+              "en": "Finances and reports"
+            },
+            "d": {
+              "sl": "Dnevni in mesečni pregled po virih prihodka, koledar hiše, statistika naprav in poročilo direktorju.",
+              "en": "Daily and monthly overview by income source, a house calendar, machine stats and a director's report."
+            }
+          },
+          {
+            "icon": "globe",
+            "t": {
+              "sl": "Pot do vrha",
+              "en": "Road to the top"
+            },
+            "d": {
+              "sl": "Lestvica lokacij od lokalne igralnice do Las Vegas Stripa, Macaa in Dubaja.",
+              "en": "A ladder of locations from a local gaming hall to the Las Vegas Strip, Macau and Dubai."
+            }
+          },
+          {
+            "icon": "monitor",
+            "t": {
+              "sl": "Računalnik in telefon",
+              "en": "Computer and phone"
+            },
+            "d": {
+              "sl": "Igrate v brskalniku, slovensko ali angleško. Napredek se shranjuje samodejno.",
+              "en": "Play in the browser, in Slovenian or English. Progress saves automatically."
+            }
+          }
+        ],
+        "facts": [
+          {
+            "k": {
+              "sl": "Naprave",
+              "en": "Devices"
+            },
+            "v": {
+              "sl": "Računalnik in telefon (brskalnik)",
+              "en": "Computer and phone (browser)"
+            }
+          },
+          {
+            "k": {
+              "sl": "Jezika",
+              "en": "Languages"
+            },
+            "v": {
+              "sl": "Slovenščina, angleščina",
+              "en": "Slovenian, English"
+            }
+          },
+          {
+            "k": {
+              "sl": "Faza",
+              "en": "Stage"
+            },
+            "v": {
+              "sl": "Javna beta",
+              "en": "Public beta"
+            }
+          },
+          {
+            "k": {
+              "sl": "Različica",
+              "en": "Version"
+            },
+            "v": {
+              "sl": "5.4.1",
+              "en": "5.4.1"
+            }
+          }
+        ],
+        "gallery": [
+          {
+            "src": {
+              "sl": "assets/products/casino-tycoon/d01-sl.webp",
+              "en": "assets/products/casino-tycoon/d01-en.webp"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Začetni zaslon",
+              "en": "Start screen"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/casino-tycoon/d02-sl.webp",
+              "en": "assets/products/casino-tycoon/d02-en.webp"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Resort: pritličje",
+              "en": "Resort: ground floor"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/casino-tycoon/d03-sl.webp",
+              "en": "assets/products/casino-tycoon/d03-en.webp"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Velika dvorana z avtomati",
+              "en": "Main hall with slot machines"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/casino-tycoon/d04-sl.webp",
+              "en": "assets/products/casino-tycoon/d04-en.webp"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Live mize in ruleta",
+              "en": "Live tables and roulette"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/casino-tycoon/d05-sl.webp",
+              "en": "assets/products/casino-tycoon/d05-en.webp"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Strešni bazen",
+              "en": "Rooftop pool"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/casino-tycoon/d06-sl.webp",
+              "en": "assets/products/casino-tycoon/d06-en.webp"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Športna arena",
+              "en": "Sports arena"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/casino-tycoon/d07-sl.webp",
+              "en": "assets/products/casino-tycoon/d07-en.webp"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Sky Casino",
+              "en": "Sky Casino"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/casino-tycoon/d08-sl.webp",
+              "en": "assets/products/casino-tycoon/d08-en.webp"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Nakup naprav",
+              "en": "Buying machines"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/casino-tycoon/d09-sl.webp",
+              "en": "assets/products/casino-tycoon/d09-en.webp"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Finance",
+              "en": "Finances"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/casino-tycoon/d10-sl.webp",
+              "en": "assets/products/casino-tycoon/d10-en.webp"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Koledar hiše",
+              "en": "House calendar"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/casino-tycoon/d11-sl.webp",
+              "en": "assets/products/casino-tycoon/d11-en.webp"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Pot do vrha",
+              "en": "Road to the top"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/casino-tycoon/d12-sl.webp",
+              "en": "assets/products/casino-tycoon/d12-en.webp"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Lokacije: Las Vegas",
+              "en": "Locations: Las Vegas"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/casino-tycoon/m01-sl.webp",
+              "en": "assets/products/casino-tycoon/m01-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Začetni zaslon",
+              "en": "Start screen"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/casino-tycoon/m02-sl.webp",
+              "en": "assets/products/casino-tycoon/m02-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Glavna dvorana",
+              "en": "Main hall"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/casino-tycoon/m03-sl.webp",
+              "en": "assets/products/casino-tycoon/m03-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Velika dvorana z avtomati",
+              "en": "Main hall with slot machines"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/casino-tycoon/m04-sl.webp",
+              "en": "assets/products/casino-tycoon/m04-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Live mize in ruleta",
+              "en": "Live tables and roulette"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/casino-tycoon/m05-sl.webp",
+              "en": "assets/products/casino-tycoon/m05-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Strešni bazen",
+              "en": "Rooftop pool"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/casino-tycoon/m06-sl.webp",
+              "en": "assets/products/casino-tycoon/m06-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Športna arena",
+              "en": "Sports arena"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/casino-tycoon/m07-sl.webp",
+              "en": "assets/products/casino-tycoon/m07-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Sky Casino",
+              "en": "Sky Casino"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/casino-tycoon/m08-sl.webp",
+              "en": "assets/products/casino-tycoon/m08-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Nakup naprav",
+              "en": "Buying machines"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/casino-tycoon/m09-sl.webp",
+              "en": "assets/products/casino-tycoon/m09-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Finance",
+              "en": "Finances"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/casino-tycoon/m10-sl.webp",
+              "en": "assets/products/casino-tycoon/m10-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Koledar hiše",
+              "en": "House calendar"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/casino-tycoon/m11-sl.webp",
+              "en": "assets/products/casino-tycoon/m11-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Pot do vrha",
+              "en": "Road to the top"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/casino-tycoon/m12-sl.webp",
+              "en": "assets/products/casino-tycoon/m12-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Lokacije: Las Vegas",
+              "en": "Locations: Las Vegas"
+            }
+          }
+        ]
+      },
+      "icon": "assets/icons/apps/casino-tycoon.png"
+    },
+    {
+      "id": "ratescape",
+      "name": "Ratescape",
+      "initials": "RS",
+      "category": "igre",
+      "type": "game",
+      "status": "live",
+      "path": "/ratescape/",
+      "added": "2026-11-01",
+      "desc": {
+        "sl": "Družabna igra o denarju za družine in šole – na telefonu, tablici ali računalniku.",
+        "en": "The board game about money for families and schools – on a phone, tablet or computer."
+      },
+      "screens": {
+        "desktop": "assets/screens/ratescape.webp",
+        "mobile": "assets/screens/ratescape-m.webp"
+      },
+      "page": {
+        "keyart": {
+          "sl": "assets/products/ratescape/keyart-sl.webp",
+          "en": "assets/products/ratescape/keyart-en.webp"
+        },
+        "tagline": {
+          "sl": "Od plače do svobode.",
+          "en": "From payday to freedom."
+        },
+        "about": {
+          "sl": [
+            "Ratescape je družabna igra o denarju za 1–4 igralce od 10. leta naprej. Začnete s službo, plačo in stroški. Vlagate v stanovanja, podjetja, delnice in lastne projekte, ki vam vsak mesec prinašajo denar, in spoznate, kaj vam denar jemlje.",
+            "Ko pasivni dohodek dvakrat zapored pokrije vse stroške, pobegnete v Krog svobode in se v izbranem vozilu odpeljete proti svojim sanjam. Po vsaki potezi vidite, kam teče vaš denar, vsaka karta pa ima kratko lekcijo, zato se osnov finančne pismenosti naučite kar med igro."
+          ],
+          "en": [
+            "Ratescape is a board game about money for 1–4 players aged 10 and up. You start with a job, a salary and expenses. You invest in homes, businesses, shares and your own projects that pay you every month, and you learn what takes your money away.",
+            "Once your passive income covers all your expenses on two paydays in a row, you escape to the Freedom Ring and drive off towards your dream in the vehicle you picked. After every move you see where your money goes, and every card carries a short lesson, so you pick up the basics of financial literacy while you play."
+          ]
+        },
+        "features": [
+          {
+            "icon": "users",
+            "t": {
+              "sl": "Sami ali v družbi",
+              "en": "Solo or with friends"
+            },
+            "d": {
+              "sl": "Igrajte sami, proti računalniku ali z 2–4 igralci na eni napravi. Igra na spletu je v pripravi.",
+              "en": "Play solo, against the computer or with 2–4 players on one device. Online play is in the works."
+            }
+          },
+          {
+            "icon": "flow",
+            "t": {
+              "sl": "Vidite, kam teče denar",
+              "en": "See where the money goes"
+            },
+            "d": {
+              "sl": "Pladenj z gotovino, izkaz prihodkov, bilanca in merilnik pobega po vsaki potezi.",
+              "en": "Cash tray, income statement, balance sheet and the escape meter after every move."
+            }
+          },
+          {
+            "icon": "deal",
+            "t": {
+              "sl": "Štiri vrste naložb",
+              "en": "Four kinds of investment"
+            },
+            "d": {
+              "sl": "Nepremičnine, podjetja, delnice in lastni projekti. Gospodarska ura z razcvetom in zlomom ter Trener ob vsaki odločitvi.",
+              "en": "Property, businesses, shares and your own projects. An economy clock with booms and crashes, and a coach at every decision."
+            }
+          },
+          {
+            "icon": "job",
+            "t": {
+              "sl": "Sedem poklicev, svoje sanje",
+              "en": "Seven jobs, your own dream"
+            },
+            "d": {
+              "sl": "Od dostavljavca do arhitektke, vsak z drugačno plačo. Vaša miška je toliko bolj vesela, kolikor boljši je vaš denarni tok.",
+              "en": "From delivery rider to architect, each with its own salary. Your mouse gets happier the better your cash flow is."
+            }
+          },
+          {
+            "icon": "eye",
+            "t": {
+              "sl": "Sedem tabel",
+              "en": "Seven boards"
+            },
+            "d": {
+              "sl": "Okrogle in kvadratne table v lesu, zlatu in kremi. Vsako lahko povečate in premikate.",
+              "en": "Round and square boards in wood, gold and cream. You can zoom and move every one of them."
+            }
+          },
+          {
+            "icon": "globe",
+            "t": {
+              "sl": "Za šole, v štirih jezikih",
+              "en": "For schools, in four languages"
+            },
+            "d": {
+              "sl": "Album 27 kartic znanja, tri ravni, kratka igra, projektor in učni načrt za 16 ur. Slovenščina, angleščina, nemščina, hrvaščina.",
+              "en": "A 27-card knowledge album, three levels, a short game, projector mode and a 16-lesson plan. Slovenian, English, German, Croatian."
+            }
+          }
+        ],
+        "facts": [
+          {
+            "k": {
+              "sl": "Vrsta",
+              "en": "Type"
+            },
+            "v": {
+              "sl": "Družabna igra o denarju",
+              "en": "Board game about money"
+            }
+          },
+          {
+            "k": {
+              "sl": "Starost",
+              "en": "Age"
+            },
+            "v": {
+              "sl": "10+",
+              "en": "10+"
+            }
+          },
+          {
+            "k": {
+              "sl": "Igralci",
+              "en": "Players"
+            },
+            "v": {
+              "sl": "1–4",
+              "en": "1–4"
+            }
+          },
+          {
+            "k": {
+              "sl": "Naprave",
+              "en": "Devices"
+            },
+            "v": {
+              "sl": "Telefon, tablica, računalnik; deluje tudi brez povezave",
+              "en": "Phone, tablet, computer; also works offline"
+            }
+          },
+          {
+            "k": {
+              "sl": "Jeziki",
+              "en": "Languages"
+            },
+            "v": {
+              "sl": "SL · EN · DE · HR",
+              "en": "SL · EN · DE · HR"
+            }
+          }
+        ],
+        "gallery": [
+          {
+            "src": {
+              "sl": "assets/products/ratescape/d01-sl.webp",
+              "en": "assets/products/ratescape/d01-en.webp"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Na mizi ali na zaslonu: škatla in igra na vseh napravah",
+              "en": "On the table or on screen: the box and the game on every device"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/ratescape/d02-sl.webp",
+              "en": "assets/products/ratescape/d02-en.webp"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Sedem tabel, ena igra",
+              "en": "Seven boards, one game"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/ratescape/d03-sl.webp",
+              "en": "assets/products/ratescape/d03-en.webp"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Začetni zaslon na računalniku",
+              "en": "Start screen on a computer"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/ratescape/d04-sl.webp",
+              "en": "assets/products/ratescape/d04-en.webp"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Tabla in igralna podloga na tablici",
+              "en": "Board and money mat on a tablet"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/ratescape/d05-sl.webp",
+              "en": "assets/products/ratescape/d05-en.webp"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Karta podjetja: vodite sami ali najmete vodjo",
+              "en": "Business card: run it yourself or hire a manager"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/ratescape/d06-sl.webp",
+              "en": "assets/products/ratescape/d06-en.webp"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Projektorski način: razred glasuje o odločitvi",
+              "en": "Projector mode: the class votes on the decision"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/ratescape/m01-sl.webp",
+              "en": "assets/products/ratescape/m01-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Začetni zaslon na telefonu",
+              "en": "Start screen on a phone"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/ratescape/m02-sl.webp",
+              "en": "assets/products/ratescape/m02-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Odločitev o naložbi s Trenerjem in lekcijo",
+              "en": "An investment decision with the coach and a lesson"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/ratescape/m03-sl.webp",
+              "en": "assets/products/ratescape/m03-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Pladenj, merilnik pobega in tok denarja",
+              "en": "Cash tray, escape meter and money flow"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/ratescape/m04-sl.webp",
+              "en": "assets/products/ratescape/m04-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Pobeg v Krog svobode z izbranim vozilom",
+              "en": "Escape to the Freedom Ring in your vehicle"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/ratescape/m05-sl.webp",
+              "en": "assets/products/ratescape/m05-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Album znanja s 27 karticami",
+              "en": "Knowledge album with 27 cards"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/ratescape/m06-sl.webp",
+              "en": "assets/products/ratescape/m06-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Za učitelje: igra v razredu",
+              "en": "For teachers: the game in class"
+            }
+          }
+        ]
+      },
+      "accent": "#3DCB8F",
+      "tint": "#12241B",
+      "cover": {
+        "sl": "assets/products/ratescape/keyart-sl.webp",
+        "en": "assets/products/ratescape/keyart-en.webp"
+      },
+      "version": "2.0.0",
+      "icon": "assets/icons/apps/ratescape.png"
+    },
+    {
+      "id": "cutreceipt",
+      "name": "CutReceipt",
+      "initials": "CR",
+      "category": "programi",
+      "type": "app",
+      "status": "live",
+      "version": "2.0.0",
+      "path": "/cutreceipt/",
+      "added": "2026-11-01",
+      "desc": {
+        "sl": "Razrežite račun iz restavracije ali trgovine: vsak dobi svoj odrezek s QR kodo za plačilo.",
+        "en": "Split a restaurant or shop bill: everyone gets their own slip with a payment QR code."
+      },
+      "screens": {
+        "desktop": "assets/products/cutreceipt/keyart-sl.webp",
+        "mobile": "assets/screens/cutreceipt-m.webp"
+      },
+      "accent": "#FF5A36",
+      "tint": "#2A130D",
+      "cover": {
+        "sl": "assets/products/cutreceipt/keyart-sl.webp",
+        "en": "assets/products/cutreceipt/keyart-en.webp"
+      },
+      "page": {
+        "keyart": {
+          "sl": "assets/products/cutreceipt/keyart-sl.webp",
+          "en": "assets/products/cutreceipt/keyart-en.webp"
+        },
+        "tagline": {
+          "sl": "Kdo plača kaj? Razrežimo račun.",
+          "en": "Who pays what? Let’s slice the bill."
+        },
+        "about": {
+          "sl": [
+            "CutReceipt (prej Razreži.si) je pomočnik za deljenje računov v restavracijah, lokalih in trgovinah. Račun slikate, tapnete, kdo je jedel kaj, in vsak dobi svoj odrezek z zneskom in QR kodo za plačilo.",
+            "Račun se prebere kar v telefonu, slika ne zapusti naprave in prijava ni potrebna. Znesek na dva ali več ljudi se razdeli na cent natančno, napitnina pa sorazmerno. Aplikacija je v sedmih jezikih in deluje tudi brez povezave, ko jo enkrat odprete."
+          ],
+          "en": [
+            "CutReceipt (formerly Razreži.si) helps you split bills at restaurants, bars and shops. Snap the receipt, tap who had what, and everyone gets their own slip with the amount and a payment QR code.",
+            "The receipt is read right on your phone, the photo never leaves the device and there is no sign-up. Amounts shared by two or more people are split to the cent and the tip in proportion. The app comes in seven languages and keeps working offline once you have opened it."
+          ]
+        },
+        "features": [
+          {
+            "icon": "eye",
+            "t": {
+              "sl": "Branje v telefonu",
+              "en": "Read on your phone"
+            },
+            "d": {
+              "sl": "Slikajte ali naložite račun, telefon sam prepozna postavke in cene. Napake hitro popravite ročno.",
+              "en": "Snap or upload a receipt and your phone picks out the items and prices. Fix any mistakes quickly by hand."
+            }
+          },
+          {
+            "icon": "users",
+            "t": {
+              "sl": "Družba z zvezdico",
+              "en": "Your group, starred"
+            },
+            "d": {
+              "sl": "Dodajte vse, ki delite račun. Stalne prijatelje označite z zvezdico in jih naslednjič dodate z enim dotikom.",
+              "en": "Add everyone sharing the bill. Star your regulars and add them next time with one tap."
+            }
+          },
+          {
+            "icon": "deal",
+            "t": {
+              "sl": "Kdo je jedel kaj?",
+              "en": "Who had what?"
+            },
+            "d": {
+              "sl": "Pogovorno vodenje po postavkah. Izberete dva in znesek se razdeli na pol; pri več kosih vsak kos dodelite drugi osebi.",
+              "en": "A conversational walk through the items. Pick two people and it splits in half; with several pieces, each can go to someone else."
+            }
+          },
+          {
+            "icon": "flow",
+            "t": {
+              "sl": "Napitnina brez računanja",
+              "en": "Tip without maths"
+            },
+            "d": {
+              "sl": "0, 5, 10 ali 15 % ali poljuben znesek, razdeljen sorazmerno z zneskom vsakega.",
+              "en": "0, 5, 10 or 15 % or a custom amount, shared in proportion to what each person owes."
+            }
+          },
+          {
+            "icon": "job",
+            "t": {
+              "sl": "Odrezek s QR kodo",
+              "en": "Slip with a QR code"
+            },
+            "d": {
+              "sl": "Vsak dobi odrezek z zneskom in QR kodo SEPA za nakazilo. Shranite ga kot sliko ali delite.",
+              "en": "Everyone gets a slip with the amount and a SEPA QR code for the transfer. Save it as an image or share it."
+            }
+          },
+          {
+            "icon": "globe",
+            "t": {
+              "sl": "7 jezikov",
+              "en": "7 languages"
+            },
+            "d": {
+              "sl": "Slovenščina, angleščina, hrvaščina, nemščina, italijanščina, španščina in francoščina. Svetla in temna tema.",
+              "en": "Slovenian, English, Croatian, German, Italian, Spanish and French. Light and dark theme."
+            }
+          }
+        ],
+        "facts": [
+          {
+            "k": {
+              "sl": "Naprave",
+              "en": "Devices"
+            },
+            "v": {
+              "sl": "Telefon in računalnik (brskalnik), deluje brez povezave",
+              "en": "Phone and computer (browser), works offline"
+            }
+          },
+          {
+            "k": {
+              "sl": "Jeziki",
+              "en": "Languages"
+            },
+            "v": {
+              "sl": "7 jezikov",
+              "en": "7 languages"
+            }
+          },
+          {
+            "k": {
+              "sl": "Zasebnost",
+              "en": "Privacy"
+            },
+            "v": {
+              "sl": "Brez prijave, slika ostane v telefonu",
+              "en": "No sign-up, the photo stays on your phone"
+            }
+          },
+          {
+            "k": {
+              "sl": "Različica",
+              "en": "Version"
+            },
+            "v": {
+              "sl": "2.0",
+              "en": "2.0"
+            }
+          }
+        ],
+        "gallery": [
+          {
+            "src": {
+              "sl": "assets/products/cutreceipt/g1-sl.webp",
+              "en": "assets/products/cutreceipt/g1-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Začetni zaslon",
+              "en": "Home screen"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/cutreceipt/g2-sl.webp",
+              "en": "assets/products/cutreceipt/g2-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Družba: kdo je bil zraven",
+              "en": "Group: who was there"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/cutreceipt/g3-sl.webp",
+              "en": "assets/products/cutreceipt/g3-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Delitev: kdo je jedel kaj",
+              "en": "Splitting: who had what"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/cutreceipt/g4-sl.webp",
+              "en": "assets/products/cutreceipt/g4-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Odrezek z zneskom za plačilo",
+              "en": "Slip with the amount to pay"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/cutreceipt/g5-sl.webp",
+              "en": "assets/products/cutreceipt/g5-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Delitev v temni temi",
+              "en": "Splitting in dark theme"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/cutreceipt/g6-sl.webp",
+              "en": "assets/products/cutreceipt/g6-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Odrezek v temni temi",
+              "en": "Slip in dark theme"
+            }
+          }
+        ]
+      },
+      "icon": "assets/icons/apps/cutreceipt.png"
+    },
+    {
+      "id": "cleanscan-studio",
+      "name": "CleanScan",
+      "initials": "CS",
+      "category": "programi",
+      "type": "app",
+      "status": "live",
+      "path": "https://raxdev-apps.github.io/CleanScan/",
+      "added": "2026-11-01",
+      "desc": {
+        "sl": "Skenirajte sestavine s kamero: takoj vidite, ali je izdelek OK za vas.",
+        "en": "Scan ingredients with your camera and instantly see whether a product is OK for you."
+      },
+      "screens": {
+        "desktop": "assets/products/cleanscan-studio/keyart-sl.webp",
+        "mobile": "assets/screens/cleanscan-studio-m.webp"
+      },
+      "version": "4.0.0",
+      "accent": "#19A585",
+      "tint": "#0B241E",
+      "cover": {
+        "sl": "assets/products/cleanscan-studio/keyart-sl.webp",
+        "en": "assets/products/cleanscan-studio/keyart-en.webp"
+      },
+      "page": {
+        "keyart": {
+          "sl": "assets/products/cleanscan-studio/keyart-sl.webp",
+          "en": "assets/products/cleanscan-studio/keyart-en.webp"
+        },
+        "tagline": {
+          "sl": "Zeleno je OK, rdeče ni. V sekundi.",
+          "en": "Green is OK, red is not. In a second."
+        },
+        "about": {
+          "sl": [
+            "CleanScan s kamero telefona prebere seznam sestavin na embalaži in ga primerja z vašimi filtri. Rezultat je takoj jasen: zeleno pomeni OK, rdeče ni OK, rumeno opozori na možne sledi. Najdene sestavine so označene neposredno na fotografiji.",
+            "Vse teče v vašem brskalniku: brez strežnika, brez prijave in brez oglasov. Slike ostanejo samo v telefonu. Branje s kamero ni vedno popolno (odsevi, ukrivljena embalaža, drobni tisk), zato pri alergijah sestavine vedno preverite tudi sami."
+          ],
+          "en": [
+            "CleanScan uses your phone camera to read the ingredient list on the packaging and checks it against your filters. The result is clear at once: green means OK, red means not OK, yellow warns about possible traces. Matches are highlighted right on the photo.",
+            "Everything runs in your browser: no server, no sign-in and no ads. Photos stay on your phone. Camera reading is not always perfect (glare, curved packaging, tiny print), so if you have allergies, always double-check the ingredients yourself."
+          ]
+        },
+        "features": [
+          {
+            "icon": "eye",
+            "t": {
+              "sl": "Zeleno, rdeče, rumeno",
+              "en": "Green, red, yellow"
+            },
+            "d": {
+              "sl": "Takoj vidite OK, NI OK ali možne sledi, z okvirji zadetkov na sliki embalaže.",
+              "en": "See OK, NOT OK or possible traces at once, with matches boxed on the packaging photo."
+            }
+          },
+          {
+            "icon": "flow",
+            "t": {
+              "sl": "19 filtrov hkrati",
+              "en": "19 filters at once"
+            },
+            "d": {
+              "sl": "Vseh 14 alergenov EU ter sladkor, sladila, bela moka, alkohol in E-aditivi. Brezplačno.",
+              "en": "All 14 EU allergens plus sugar, sweeteners, white flour, alcohol and E-numbers. Free."
+            }
+          },
+          {
+            "icon": "users",
+            "t": {
+              "sl": "Hitri profili",
+              "en": "Quick profiles"
+            },
+            "d": {
+              "sl": "Celiakija, Brez laktoze, Brez oreškov, Zdravo ali Vseh 14 z enim dotikom.",
+              "en": "Coeliac, Lactose-free, Nut-free, Healthy or All 14 with one tap."
+            }
+          },
+          {
+            "icon": "deal",
+            "t": {
+              "sl": "Zadnje analize",
+              "en": "Recent scans"
+            },
+            "d": {
+              "sl": "Vsak sken se shrani s sličico. Pripnite, izbrišite ali preverite znova s trenutnimi filtri.",
+              "en": "Every scan is saved with a thumbnail. Pin it, delete it or re-check it with your current filters."
+            }
+          },
+          {
+            "icon": "job",
+            "t": {
+              "sl": "Zasebno in brez oglasov",
+              "en": "Private and ad-free"
+            },
+            "d": {
+              "sl": "Branje besedila poteka v telefonu, slike se nikamor ne pošiljajo, prijava ni potrebna.",
+              "en": "Text reading happens on your phone, photos are never uploaded and no sign-in is needed."
+            }
+          },
+          {
+            "icon": "globe",
+            "t": {
+              "sl": "Sedem jezikov",
+              "en": "Seven languages"
+            },
+            "d": {
+              "sl": "Vmesnik in branje embalaže v angleščini, slovenščini, hrvaščini, nemščini, francoščini, španščini in italijanščini.",
+              "en": "Interface and packaging reading in English, Slovenian, Croatian, German, French, Spanish and Italian."
+            }
+          }
+        ],
+        "facts": [
+          {
+            "k": {
+              "sl": "Naprave",
+              "en": "Devices"
+            },
+            "v": {
+              "sl": "Telefon (brskalnik, namestljivo)",
+              "en": "Phone (browser, installable)"
+            }
+          },
+          {
+            "k": {
+              "sl": "Filtri",
+              "en": "Filters"
+            },
+            "v": {
+              "sl": "19 · 14 alergenov EU + 5",
+              "en": "19 · 14 EU allergens + 5"
+            }
+          },
+          {
+            "k": {
+              "sl": "Jeziki",
+              "en": "Languages"
+            },
+            "v": {
+              "sl": "EN · SL · HR · DE · FR · ES · IT",
+              "en": "EN · SL · HR · DE · FR · ES · IT"
+            }
+          },
+          {
+            "k": {
+              "sl": "Cena",
+              "en": "Price"
+            },
+            "v": {
+              "sl": "Brezplačno, brez oglasov",
+              "en": "Free, no ads"
+            }
+          }
+        ],
+        "gallery": [
+          {
+            "src": {
+              "sl": "assets/products/cleanscan-studio/d1-sl.webp",
+              "en": "assets/products/cleanscan-studio/d1-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Domov: skeniranje in izbrani filtri",
+              "en": "Home: scanning and your filters"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/cleanscan-studio/d2-sl.webp",
+              "en": "assets/products/cleanscan-studio/d2-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Rezultat z zadetki, označenimi na embalaži",
+              "en": "Result with matches marked on the packaging"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/cleanscan-studio/d3-sl.webp",
+              "en": "assets/products/cleanscan-studio/d3-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Zadnje analize: OK, NI OK, POZOR",
+              "en": "Recent scans: OK, NOT OK, CAUTION"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/cleanscan-studio/l1-sl.webp",
+              "en": "assets/products/cleanscan-studio/l1-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Svetla tema: domov",
+              "en": "Light theme: home"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/cleanscan-studio/l2-sl.webp",
+              "en": "assets/products/cleanscan-studio/l2-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Svetla tema: rezultat",
+              "en": "Light theme: result"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/cleanscan-studio/l3-sl.webp",
+              "en": "assets/products/cleanscan-studio/l3-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Svetla tema: zadnje analize",
+              "en": "Light theme: recent scans"
+            }
+          }
+        ]
+      },
+      "icon": "assets/icons/apps/cleanscan-studio.png"
+    },
+    {
+      "id": "life-path",
+      "name": "Life Path",
+      "initials": "LP",
+      "category": "igre",
+      "type": "game",
+      "status": "live",
+      "version": "2.0.1",
+      "path": "https://raxdev-apps.github.io/lifepath/",
+      "added": "2026-11-01",
+      "desc": {
+        "sl": "Življenje od 15. leta do finančne svobode: razporedi čas, skrbi zase, zgradi kariero in pametno ravnaj z denarjem.",
+        "en": "Life from age 15 to financial freedom: plan your time, look after yourself, build a career and handle money wisely."
+      },
+      "long": {
+        "sl": "Topla poučna igra o tem, česar te v šoli redko naučijo: kako čas, energija in denar oblikujejo življenje. Vsak korak je en mesec, vsaka odločitev ima posledice. Igrate v brskalniku, na telefonu ali računalniku, tudi brez interneta.",
+        "en": "A warm educational game about what school rarely teaches: how time, energy and money shape a life. Every step is a month and every decision has consequences. Play in the browser on phone or computer, even offline."
+      },
+      "screens": {
+        "desktop": "assets/screens/life-path.webp",
+        "mobile": "assets/screens/life-path-m.webp"
+      },
+      "accent": "#FF8A5B",
+      "tint": "#2A1712",
+      "cover": {
+        "sl": "assets/products/life-path/keyart-sl.webp",
+        "en": "assets/products/life-path/keyart-en.webp"
+      },
+      "page": {
+        "keyart": {
+          "sl": "assets/products/life-path/keyart-sl.webp",
+          "en": "assets/products/life-path/keyart-en.webp"
+        },
+        "tagline": {
+          "sl": "Tvoje življenje. Tvoja pot.",
+          "en": "Your life. Your path."
+        },
+        "about": {
+          "sl": [
+            "Life Path je igra o življenju od konca osnovne šole do finančne svobode. Pri 15 letih izbereš srednjo šolo, nato vsak mesec razporediš prosti čas med učenje, šport, prijatelje, počitek in delo. Skrbiš za zdravje, energijo, znanje in zabavo, izbiraš službo ali študij, stanovanje in naložbe.",
+            "Cilj je pobeg iz podganje dirke: pasivni prihodki naj pokrijejo življenje. Na poti te čakajo tržni zlomi, bolnišnica, avto, partner in otroci, medvedek Miha pa ti vsak mesec pove, kaj je šlo dobro. Igra ima dva dizajna (Mehka za najstnike, Odrasla od mature), deluje brez interneta in jo lahko namestiš kot aplikacijo."
+          ],
+          "en": [
+            "Life Path is a game about life from the end of primary school to financial freedom. At 15 you pick a high school, then every month you split your free time between study, sport, friends, rest and work. You look after health, energy, knowledge and fun, and choose a job or studies, housing and investments.",
+            "The goal is to escape the rat race: let passive income cover your life. Along the way come market crashes, hospital, a car, a partner and children, and Ollie the teddy bear tells you every month what went well. The game has two designs (Soft for teens, Grown-up after graduation), works offline and can be installed as an app."
+          ]
+        },
+        "features": [
+          {
+            "icon": "flow",
+            "t": {
+              "sl": "1 korak = 1 mesec",
+              "en": "1 step = 1 month"
+            },
+            "d": {
+              "sl": "Razporedi bloke prostega časa, poglej napoved in odigraj mesec. Vsaka izbira nekaj prinese in nekaj vzame.",
+              "en": "Plan your free-time blocks, check the forecast and play the month. Every choice gives something and takes something."
+            }
+          },
+          {
+            "icon": "job",
+            "t": {
+              "sl": "Kariera in študij",
+              "en": "Career and studies"
+            },
+            "d": {
+              "sl": "Matura, fakulteta, tečaji in 14 poklicev v drevesu poti – od študentskega dela do profesionalnega športnika.",
+              "en": "Graduation, university, courses and 14 jobs in a path tree – from student work to professional athlete."
+            }
+          },
+          {
+            "icon": "deal",
+            "t": {
+              "sl": "Denar kot v resnici",
+              "en": "Money like real life"
+            },
+            "d": {
+              "sl": "Varčevanje, indeksni sklad, krediti, minus in kreditna ocena, inflacija in tržni zlomi na nekaj let.",
+              "en": "Savings, an index fund, loans, overdraft and credit score, inflation and market crashes every few years."
+            }
+          },
+          {
+            "icon": "users",
+            "t": {
+              "sl": "Prijatelji in družina",
+              "en": "Friends and family"
+            },
+            "d": {
+              "sl": "Povabila na zabave, partner, otroci in avto. Ravnotežje med delom, zdravjem in veseljem je ključ.",
+              "en": "Party invitations, a partner, children and a car. Balance between work, health and joy is the key."
+            }
+          },
+          {
+            "icon": "star",
+            "t": {
+              "sl": "Dva dizajna",
+              "en": "Two designs"
+            },
+            "d": {
+              "sl": "Mehka in igriva za najstnike, ob maturi »Odraščaš!« in temna steklena Odrasla podoba s podatki.",
+              "en": "Soft and playful for teens, then »You're growing up!« at graduation and a dark, glassy Grown-up look full of data."
+            }
+          },
+          {
+            "icon": "globe",
+            "t": {
+              "sl": "Brez interneta, SL in EN",
+              "en": "Offline, SL and EN"
+            },
+            "d": {
+              "sl": "Slovenščina in angleščina, brez oglasov in sledenja. Namestiš jo kot aplikacijo na telefon ali računalnik.",
+              "en": "Slovenian and English, no ads and no tracking. Install it as an app on your phone or computer."
+            }
+          }
+        ],
+        "facts": [
+          {
+            "k": {
+              "sl": "Naprave",
+              "en": "Devices"
+            },
+            "v": {
+              "sl": "Telefon in računalnik (brskalnik), deluje brez interneta",
+              "en": "Phone and computer (browser), works offline"
+            }
+          },
+          {
+            "k": {
+              "sl": "Jezika",
+              "en": "Languages"
+            },
+            "v": {
+              "sl": "Slovenščina, angleščina",
+              "en": "Slovenian, English"
+            }
+          },
+          {
+            "k": {
+              "sl": "Starost",
+              "en": "Age"
+            },
+            "v": {
+              "sl": "13+ · poučno za 13–25 let",
+              "en": "13+ · educational for ages 13–25"
+            }
+          },
+          {
+            "k": {
+              "sl": "Cena",
+              "en": "Price"
+            },
+            "v": {
+              "sl": "Brezplačno, brez oglasov",
+              "en": "Free, no ads"
+            }
+          },
+          {
+            "k": {
+              "sl": "Različica",
+              "en": "Version"
+            },
+            "v": {
+              "sl": "2.0.1",
+              "en": "2.0.1"
+            }
+          }
+        ],
+        "gallery": [
+          {
+            "src": {
+              "sl": "assets/products/life-path/d01-sl.webp",
+              "en": "assets/products/life-path/d01-en.webp"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Predstran",
+              "en": "Home page"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/life-path/d07-sl.webp",
+              "en": "assets/products/life-path/d07-en.webp"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Odrasla podoba: tvoj dan in neto vrednost",
+              "en": "Grown-up look: your day and net worth"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/life-path/d03-sl.webp",
+              "en": "assets/products/life-path/d03-en.webp"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Mehka podoba: mesec v srednji šoli",
+              "en": "Soft look: a month in high school"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/life-path/d08-sl.webp",
+              "en": "assets/products/life-path/d08-en.webp"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Denar: graf neto vrednosti in naložbe",
+              "en": "Money: net worth chart and investments"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/life-path/d04-sl.webp",
+              "en": "assets/products/life-path/d04-en.webp"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Kariera: drevo poti",
+              "en": "Career: the path tree"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/life-path/d11-sl.webp",
+              "en": "assets/products/life-path/d11-en.webp"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Tvoj mesec: ocena 0–100",
+              "en": "Your month: a 0–100 score"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/life-path/m02-sl.webp",
+              "en": "assets/products/life-path/m02-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Ustvari svoj lik",
+              "en": "Create your character"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/life-path/m03-sl.webp",
+              "en": "assets/products/life-path/m03-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Dan: prosti čas in misije",
+              "en": "Day: free time and missions"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/life-path/m06-sl.webp",
+              "en": "assets/products/life-path/m06-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Tvoj mesec z zvezdicami",
+              "en": "Your month with stars"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/life-path/m12-sl.webp",
+              "en": "assets/products/life-path/m12-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Odraščaš!",
+              "en": "You’re growing up!"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/life-path/m07-sl.webp",
+              "en": "assets/products/life-path/m07-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Obroči ravnotežja",
+              "en": "Balance rings"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/life-path/m10-sl.webp",
+              "en": "assets/products/life-path/m10-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Medvedek svetovalec",
+              "en": "Teddy-bear advisor"
+            }
+          }
+        ]
+      },
+      "icon": "assets/icons/apps/life-path.png"
+    },
+    {
+      "id": "goalcompound",
+      "name": "GoalCompound",
+      "initials": "GC",
+      "category": "programi",
+      "type": "app",
+      "status": "live",
+      "version": "1.3.1",
+      "path": "https://raxdev-apps.github.io/goalcompound/",
+      "added": "2026-11-01",
+      "desc": {
+        "sl": "Vsak dan 0–6 statistično izbranih stav na gole, fiksen vložek 1R, mesečni rebalans in javna sled vsakega predloga. Brezplačno.",
+        "en": "Every day 0–6 statistically picked goal bets, a fixed 1R stake, a monthly rebalance and a public record of every pick. Free."
+      },
+      "screens": {
+        "desktop": "assets/screens/goalcompound.webp",
+        "mobile": "assets/screens/goalcompound-m.webp"
+      },
+      "accent": "#2FBF5B",
+      "tint": "#0B1A10",
+      "page": {
+        "keyart": {
+          "sl": "assets/products/goalcompound/keyart-sl.webp",
+          "en": "assets/products/goalcompound/keyart-en.webp"
+        },
+        "tagline": {
+          "sl": "Disciplina, ki se obrestuje.",
+          "en": "Discipline that compounds."
+        },
+        "about": {
+          "sl": [
+            "GoalCompound je aplikacija za disciplinirano stavljenje na gole. Algoritem vsak dan išče stave, kjer imamo resnično prednost: majhno tveganje in dobro ponujeno vrednost kvote na trgu. Igrate samo takšne, vse ostalo samo spremljate, brez denarja. Pri vsakem predlogu vidite verjetnost, pošteno in ponujeno kvoto, prednost, zadnjih 5 tekem in pričakovane gole.",
+            "Vložek je vedno 1R (1 % bankrolla), velikost R se izračuna znova ob mesečnem rebalansu. Ko kvota vaše stavnice ne doseže zahtevane, stavo samo spremljate – po mesecu vidite, kaj bi prinesla. Vsak objavljen predlog se zapiše v javno sled z rezultatom, ki je ni mogoče popraviti. Nastavitve omogočajo izbiro formata kvot (decimalne, ulomek, ameriške) ter izvoz in uvoz statistike. Aplikacijo namestite na začetni zaslon in vklopite obvestila. Samo za polnoletne: stave vedno nosijo tveganje izgube, stavite odgovorno."
+          ],
+          "en": [
+            "GoalCompound is an app for disciplined betting on goals. Every day the algorithm looks for bets where we have a real edge: low risk and good value in the odds offered on the market. You play only those and just track the rest, with no money. Each pick shows the probability, fair and offered odds, the edge, the last 5 matches and expected goals.",
+            "The stake is always 1R (1 % of the bankroll), and R is recalculated at the monthly rebalance. When your bookmaker's odds don't reach the required level, you just track the bet – after a month you see what it would have returned. Every published pick goes into a public record with its result, which cannot be edited. Settings let you choose the odds format (decimal, fractional, American) and export or import your statistics. Install the app to your home screen and turn on notifications. Adults only: betting always carries a risk of loss, so bet responsibly."
+          ]
+        },
+        "features": [
+          {
+            "icon": "eye",
+            "t": {
+              "sl": "0–6 predlogov na dan",
+              "en": "0–6 picks a day"
+            },
+            "d": {
+              "sl": "Model vsako jutro pregleda tekme naslednjih 24 ur in izbere samo stave z merljivo prednostjo. Ko je ni, ni stave.",
+              "en": "Every morning the model scans the next 24 hours and picks only bets with a measurable edge. No edge, no bet."
+            }
+          },
+          {
+            "icon": "deal",
+            "t": {
+              "sl": "Kvote, ki zasvetijo",
+              "en": "Odds that light up"
+            },
+            "d": {
+              "sl": "Trak »Kvote danes« s svetlečimi kvotami in rezultati v živo; pri vsakem predlogu poštena kvota, prednost in pričakovani goli.",
+              "en": "An “Odds today” ticker with glowing odds and live results; fair odds, edge and expected goals for every pick."
+            }
+          },
+          {
+            "icon": "flow",
+            "t": {
+              "sl": "Vložek 1R, mesečni rebalans",
+              "en": "1R stake, monthly rebalance"
+            },
+            "d": {
+              "sl": "Fiksen vložek 1 % bankrolla in odštevanje do rebalansa. Vpišete kvoto svoje stavnice in odigrate ali samo spremljate.",
+              "en": "A fixed stake of 1 % of the bankroll and a countdown to the rebalance. Enter your bookmaker's odds, then play or just track."
+            }
+          },
+          {
+            "icon": "star",
+            "t": {
+              "sl": "Igrano in spremljano",
+              "en": "Played and tracked"
+            },
+            "d": {
+              "sl": "Javna sled z ROI in zadetki; odigrane stave so jasno ločene od spremljanih, ki kažejo, kaj bi prinesle stave pod zahtevano kvoto.",
+              "en": "A public record with ROI and hit rate; played bets are clearly separated from tracked ones, which show what bets below the required odds would have returned."
+            }
+          },
+          {
+            "icon": "job",
+            "t": {
+              "sl": "Namestitev in obvestila",
+              "en": "Install and notifications"
+            },
+            "d": {
+              "sl": "Namestite jo na začetni zaslon kot pravo aplikacijo in prejmite obvestilo, ko so objavljeni novi predlogi ali rezultati.",
+              "en": "Install it to your home screen like a real app and get notified when new picks or results are published."
+            }
+          },
+          {
+            "icon": "globe",
+            "t": {
+              "sl": "3 dizajni, SL in EN",
+              "en": "3 designs, SL and EN"
+            },
+            "d": {
+              "sl": "Mat črna, Titan in Grafit, temno ali svetlo, format kvot po izbiri, demo način in vodič po korakih.",
+              "en": "Matte black, Titan and Graphite, dark or light, your choice of odds format, a demo mode and a step-by-step guide."
+            }
+          }
+        ],
+        "facts": [
+          {
+            "k": {
+              "sl": "Naprave",
+              "en": "Devices"
+            },
+            "v": {
+              "sl": "Telefon in računalnik (brskalnik), namestljivo",
+              "en": "Phone and computer (browser), installable"
+            }
+          },
+          {
+            "k": {
+              "sl": "Jezika",
+              "en": "Languages"
+            },
+            "v": {
+              "sl": "Slovenščina, angleščina",
+              "en": "Slovenian, English"
+            }
+          },
+          {
+            "k": {
+              "sl": "Starost",
+              "en": "Age"
+            },
+            "v": {
+              "sl": "18+",
+              "en": "18+"
+            }
+          },
+          {
+            "k": {
+              "sl": "Cena",
+              "en": "Price"
+            },
+            "v": {
+              "sl": "Brezplačno",
+              "en": "Free"
+            }
+          },
+          {
+            "k": {
+              "sl": "Različica",
+              "en": "Version"
+            },
+            "v": {
+              "sl": "1.3.1",
+              "en": "1.3.1"
+            }
+          }
+        ],
+        "gallery": [
+          {
+            "src": {
+              "sl": "assets/products/goalcompound/d01-sl.webp",
+              "en": "assets/products/goalcompound/d01-en.webp"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Predstavitvena stran",
+              "en": "Landing page"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/goalcompound/d02-sl.webp",
+              "en": "assets/products/goalcompound/d02-en.webp"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Domov: rezultat modela in zadnja posodobitev",
+              "en": "Home: model result and latest update"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/goalcompound/d03-sl.webp",
+              "en": "assets/products/goalcompound/d03-en.webp"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Današnji izbor stav",
+              "en": "Today's picks"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/goalcompound/m01-sl.webp",
+              "en": "assets/products/goalcompound/m01-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Predstavitvena stran",
+              "en": "Landing page"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/goalcompound/m02-sl.webp",
+              "en": "assets/products/goalcompound/m02-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Začetni zaslon v aplikaciji",
+              "en": "App home screen"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/goalcompound/m03-sl.webp",
+              "en": "assets/products/goalcompound/m03-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Jutranji pregled in Moja statistika",
+              "en": "Morning summary and My statistics"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/goalcompound/m04-sl.webp",
+              "en": "assets/products/goalcompound/m04-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Današnji izbor",
+              "en": "Today's picks"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/goalcompound/m05-sl.webp",
+              "en": "assets/products/goalcompound/m05-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Predlog: verjetnost, zahtevana kvota in vpis tvoje kvote",
+              "en": "A pick: probability, required odds and entering your price"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/goalcompound/m06-sl.webp",
+              "en": "assets/products/goalcompound/m06-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Rezultati modela",
+              "en": "Model results"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/goalcompound/m07-sl.webp",
+              "en": "assets/products/goalcompound/m07-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Denarnica in odštevanje do rebalansa",
+              "en": "Wallet and countdown to the rebalance"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/goalcompound/m08-sl.webp",
+              "en": "assets/products/goalcompound/m08-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Kalkulator rasti",
+              "en": "Growth calculator"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/goalcompound/m09-sl.webp",
+              "en": "assets/products/goalcompound/m09-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Google račun: Moje aplikacije",
+              "en": "Google account: My apps"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/goalcompound/m10-sl.webp",
+              "en": "assets/products/goalcompound/m10-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Prvi koraki za nove uporabnike",
+              "en": "First steps for new users"
+            }
+          }
+        ]
+      },
+      "cover": {
+        "sl": "assets/products/goalcompound/keyart-sl.webp",
+        "en": "assets/products/goalcompound/keyart-en.webp"
+      },
+      "icon": "assets/icons/apps/goalcompound.png"
+    },
+    {
+      "id": "welcomi360",
+      "name": "Welcomi360",
+      "initials": "W3",
+      "category": "programi",
+      "type": "app",
+      "status": "live",
+      "version": "1.9.0",
+      "path": "https://raxdev-apps.github.io/welcomi360/",
+      "added": "2026-12-13",
+      "desc": {
+        "sl": "Digitalna recepcija za apartmaje, sobe in hotele: 360° pot do vrat, kode, navodila za naprave in lokalni nasveti v telefonu gosta.",
+        "en": "A 360° digital reception for apartments, rooms and hotels: the way to the door, codes, appliance how-tos and local tips on the guest's phone."
+      },
+      "screens": {
+        "desktop": "assets/products/welcomi360/keyart-sl.webp",
+        "mobile": "assets/screens/welcomi360-m.webp"
+      },
+      "accent": "#FF7A45",
+      "tint": "#1C1410",
+      "cover": {
+        "sl": "assets/products/welcomi360/keyart-sl.webp",
+        "en": "assets/products/welcomi360/keyart-en.webp"
+      },
+      "page": {
+        "keyart": {
+          "sl": "assets/products/welcomi360/keyart-sl.webp",
+          "en": "assets/products/welcomi360/keyart-en.webp"
+        },
+        "tagline": {
+          "sl": "Vaš apartma. Vsa navodila. En klik.",
+          "en": "Your apartment. Every instruction. One tap."
+        },
+        "about": {
+          "sl": [
+            "Welcomi360 je digitalna recepcija za oddajalce apartmajev, sob in hotelov. Gost pred prihodom odpre povezavo ali skenira QR kodo in v 360° vidi pot od parkirišča do vrat, kode za sef in ključavnico ter navodila za vsako napravo.",
+            "Vse, kar sicer razlagate po telefonu, je že v aplikaciji: klima, indukcijska plošča, kavomat, Wi-Fi, pozni odhod, košarica zajtrka in vaši najljubši lokali. Naročila pridejo naravnost na vaš WhatsApp, brez provizije, odlična ocena pa gosta pelje na Google ali Booking. Prikaz je lahko ilustriran, studijski 3D ali z vašimi pravimi 360° posnetki."
+          ],
+          "en": [
+            "Welcomi360 is a digital reception for owners of apartments, rooms and hotels. Before arrival the guest opens a link or scans a QR code and sees, in 360°, the way from the parking spot to the door, the key-safe and lock codes and how every appliance works.",
+            "Everything you would otherwise explain on the phone is already in the app: air con, hob, coffee machine, Wi-Fi, late check-out, a breakfast basket and your favourite places. Orders arrive straight on your WhatsApp with no commission, and a great rating sends the guest on to Google or Booking. The look can be illustrated, studio 3D or your own real 360° shots."
+          ]
+        },
+        "features": [
+          {
+            "icon": "eye",
+            "t": {
+              "sl": "360° pot do vrat",
+              "en": "360° walk to the door"
+            },
+            "d": {
+              "sl": "Gost v panorami vidi parkirišče, vhod in hodnik ter z dotikom na točko skoči naprej.",
+              "en": "Guests see the parking, entrance and hallway in a panorama and tap a dot to move on."
+            }
+          },
+          {
+            "icon": "deal",
+            "t": {
+              "sl": "Kode z enim dotikom",
+              "en": "Codes in one tap"
+            },
+            "d": {
+              "sl": "Kode za sef in pametno ključavnico so tam, kjer jih gost potrebuje, in se kopirajo z enim dotikom.",
+              "en": "Key-safe and smart-lock codes sit where the guest needs them and copy with one tap."
+            }
+          },
+          {
+            "icon": "flow",
+            "t": {
+              "sl": "Navodila za naprave",
+              "en": "Appliance how-tos"
+            },
+            "d": {
+              "sl": "Klima, plošča, kavomat, TV in Wi-Fi: tapnete napravo in dobite navodila v treh korakih.",
+              "en": "Air con, hob, coffee machine, TV and Wi-Fi: tap an appliance for a three-step how-to."
+            }
+          },
+          {
+            "icon": "job",
+            "t": {
+              "sl": "Naročila na WhatsApp",
+              "en": "Orders on WhatsApp"
+            },
+            "d": {
+              "sl": "Pozni odhod, zajtrk, večerja ali kajak: naročilo pride naravnost na vaš WhatsApp, brez provizije.",
+              "en": "Late check-out, breakfast, dinner or a kayak: the order arrives straight on your WhatsApp, no commission."
+            }
+          },
+          {
+            "icon": "star",
+            "t": {
+              "sl": "Ocena brez frustracij",
+              "en": "Ratings made smart"
+            },
+            "d": {
+              "sl": "Odlična ocena gosta pelje na Google ali Booking, slabša pride zasebno k vam.",
+              "en": "A great rating sends the guest to Google or Booking; a lower one comes privately to you."
+            }
+          },
+          {
+            "icon": "globe",
+            "t": {
+              "sl": "7 jezikov",
+              "en": "7 languages"
+            },
+            "d": {
+              "sl": "Slovenščina, hrvaščina, angleščina, nemščina, italijanščina, španščina in francoščina, brez namestitve.",
+              "en": "Slovenian, Croatian, English, German, Italian, Spanish and French, with nothing to install."
+            }
+          }
+        ],
+        "facts": [
+          {
+            "k": {
+              "sl": "Naprave",
+              "en": "Devices"
+            },
+            "v": {
+              "sl": "Telefon in računalnik (brskalnik), brez namestitve",
+              "en": "Phone and computer (browser), nothing to install"
+            }
+          },
+          {
+            "k": {
+              "sl": "Jeziki",
+              "en": "Languages"
+            },
+            "v": {
+              "sl": "7 jezikov",
+              "en": "7 languages"
+            }
+          },
+          {
+            "k": {
+              "sl": "Slogi prikaza",
+              "en": "Display styles"
+            },
+            "v": {
+              "sl": "Ilustrirano, studijski 3D, resnične 360° fotografije",
+              "en": "Illustrated, studio 3D, real 360° photos"
+            }
+          },
+          {
+            "k": {
+              "sl": "Različica",
+              "en": "Version"
+            },
+            "v": {
+              "sl": "1.9",
+              "en": "1.9"
+            }
+          }
+        ],
+        "gallery": [
+          {
+            "src": {
+              "sl": "assets/products/welcomi360/g1-sl.webp",
+              "en": "assets/products/welcomi360/g1-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Dobrodošlica in izbira sloga",
+              "en": "Welcome and style choice"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/welcomi360/g2-sl.webp",
+              "en": "assets/products/welcomi360/g2-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "360° pot do vrat",
+              "en": "360° walk to the door"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/welcomi360/g3-sl.webp",
+              "en": "assets/products/welcomi360/g3-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Kode za sef in ključavnico",
+              "en": "Key-safe and lock codes"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/welcomi360/g4-sl.webp",
+              "en": "assets/products/welcomi360/g4-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Naprave: tapnete in vidite navodila",
+              "en": "Appliances: tap for instructions"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/welcomi360/g5-sl.webp",
+              "en": "assets/products/welcomi360/g5-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Ponudba in naročila",
+              "en": "Extras and orders"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/welcomi360/g6-sl.webp",
+              "en": "assets/products/welcomi360/g6-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Vodič po okolici s kuponi",
+              "en": "Local guide with coupons"
+            }
+          }
+        ]
+      },
+      "icon": "assets/icons/apps/welcomi360.png"
+    },
+    {
+      "id": "chefdice",
+      "name": "ChefDice",
+      "initials": "CD",
+      "category": "programi",
+      "type": "app",
+      "status": "live",
+      "version": "3.0.1",
+      "path": "https://raxdev-apps.github.io/chefdice/",
+      "added": "2026-10-01",
+      "desc": {
+        "sl": "Povej, kaj imaš doma, vrzi kocke in dobi recept v 10 sekundah. 168 receptov v 7 jezikih, brez računa in brez spleta.",
+        "en": "Tell it what you have at home, roll the dice and get a recipe in 10 seconds. 168 recipes in 7 languages, no account, works offline."
+      },
+      "long": {
+        "sl": "Kuharska aplikacija, ki konča večno vprašanje »kaj bomo jedli?«. Izbereš obrok, vržeš kocke ali izbereš sestavine, ki jih imaš doma, aplikacija pa predlaga recepte s časom, kalorijami in korak za korakom navodili.",
+        "en": "A cooking app that ends the eternal question “what shall we eat?”. Pick a meal, roll the dice or choose the ingredients you have at home, and the app suggests recipes with time, calories and step-by-step instructions."
+      },
+      "screens": {
+        "desktop": "assets/screens/chefdice.webp",
+        "mobile": "assets/screens/chefdice-m.webp"
+      },
+      "accent": "#FFD60A",
+      "tint": "#14110A",
+      "cover": {
+        "sl": "assets/products/chefdice/keyart-sl.webp",
+        "en": "assets/products/chefdice/keyart-en.webp"
+      },
+      "page": {
+        "keyart": {
+          "sl": "assets/products/chefdice/keyart-sl.webp",
+          "en": "assets/products/chefdice/keyart-en.webp"
+        },
+        "tagline": {
+          "sl": "Vrzi kocke. Skuhaj večerjo.",
+          "en": "Roll the dice. Cook dinner."
+        },
+        "about": {
+          "sl": [
+            "ChefDice je aplikacija za vse, ki ne vedo, kaj bi skuhali. Izbereš obrok (zajtrk, kosilo, večerja, sladica), nastaviš želje (zdravo, vegansko, brez glutena) in vržeš kocke: tri sestavine se zavrtijo, ena ali vse se lahko zaklenejo, nato pa aplikacija razkrije recept. Ali pa izbereš do šest sestavin, ki jih imaš doma, in dobiš tri ideje.",
+            "V aplikaciji je 168 receptov s sliko jedi, časom, ocenjenimi kalorijami in beljakovinami, kuhanje pa vodi korak za korakom s časovnikom. Shramba si zapomni sestavine, recept dneva pa te vsak dan preseneti. Deluje v 7 jezikih, brez računa in brez povezave, na voljo pa je v igrivem ali elegantnem videzu."
+          ],
+          "en": [
+            "ChefDice is an app for everyone who never knows what to cook. Pick a meal (breakfast, lunch, dinner, dessert), set your wishes (healthy, vegan, gluten-free) and roll the dice: three ingredients spin, you can lock any of them, then the app reveals a recipe. Or choose up to six ingredients you have at home and get three ideas.",
+            "The app holds 168 recipes with a dish illustration, time, estimated calories and protein, and guides you through cooking step by step with a timer. The pantry remembers your ingredients and the recipe of the day surprises you every day. It works in 7 languages, with no account and offline, in a playful or an elegant look."
+          ]
+        },
+        "features": [
+          {
+            "icon": "flow",
+            "t": {
+              "sl": "Kocke odločijo",
+              "en": "Dice decide"
+            },
+            "d": {
+              "sl": "Zakleni sestavino in vrzi znova. Zvok, tresenje telefona in 3D razkritje recepta.",
+              "en": "Lock an ingredient and roll again. Sound, phone shake and a 3D recipe reveal."
+            }
+          },
+          {
+            "icon": "deal",
+            "t": {
+              "sl": "Kuhaj iz shrambe",
+              "en": "Cook from your pantry"
+            },
+            "d": {
+              "sl": "Shrani, kar imaš doma, in dobi ideje samo iz tega.",
+              "en": "Save what you have at home and get ideas only from it."
+            }
+          },
+          {
+            "icon": "eye",
+            "t": {
+              "sl": "168 receptov s sliko",
+              "en": "168 illustrated recipes"
+            },
+            "d": {
+              "sl": "Vsak recept ima svojo ilustracijo, čas, kalorije in beljakovine.",
+              "en": "Every recipe has its own illustration, time, calories and protein."
+            }
+          },
+          {
+            "icon": "star",
+            "t": {
+              "sl": "Dva videza",
+              "en": "Two looks"
+            },
+            "d": {
+              "sl": "Igriv za družino ali eleganten za odrasle, vsak z lastnimi barvnimi temami.",
+              "en": "Playful for the family or elegant for adults, each with its own colour themes."
+            }
+          },
+          {
+            "icon": "job",
+            "t": {
+              "sl": "Kuhanje korak za korakom",
+              "en": "Step-by-step cooking"
+            },
+            "d": {
+              "sl": "Časovnik, porcije in enote po izbiri. Zaslon ostane prižgan.",
+              "en": "Timer, servings and units of your choice. The screen stays on."
+            }
+          },
+          {
+            "icon": "users",
+            "t": {
+              "sl": "Moj profil",
+              "en": "My profile"
+            },
+            "d": {
+              "sl": "Prehrana in alergije kot trdi filtri, cilji kot mehka želja. Vse ostane v tvoji napravi.",
+              "en": "Diet and allergies as hard filters, goals as a soft wish. Everything stays on your device."
+            }
+          }
+        ],
+        "facts": [
+          {
+            "k": {
+              "sl": "Naprave",
+              "en": "Devices"
+            },
+            "v": {
+              "sl": "Telefon in računalnik (brskalnik, namestitev)",
+              "en": "Phone and computer (browser, installable)"
+            }
+          },
+          {
+            "k": {
+              "sl": "Recepti",
+              "en": "Recipes"
+            },
+            "v": {
+              "sl": "168",
+              "en": "168"
+            }
+          },
+          {
+            "k": {
+              "sl": "Jeziki",
+              "en": "Languages"
+            },
+            "v": {
+              "sl": "7: SL, EN, HR, DE, ES, IT, FR",
+              "en": "7: SL, EN, HR, DE, ES, IT, FR"
+            }
+          },
+          {
+            "k": {
+              "sl": "Cena",
+              "en": "Price"
+            },
+            "v": {
+              "sl": "Brezplačno, brez računa",
+              "en": "Free, no account"
+            }
+          },
+          {
+            "k": {
+              "sl": "Različica",
+              "en": "Version"
+            },
+            "v": {
+              "sl": "3.0.1",
+              "en": "3.0.1"
+            }
+          }
+        ],
+        "gallery": [
+          {
+            "src": {
+              "sl": "assets/products/chefdice/d01-sl.webp",
+              "en": "assets/products/chefdice/d01-en.webp"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Predstavitev: kocke in uvod",
+              "en": "Overview: dice and landing"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/chefdice/d02-sl.webp",
+              "en": "assets/products/chefdice/d02-en.webp"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Sestavine, predlogi in kuhanje",
+              "en": "Ingredients, ideas and cooking"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/chefdice/d03-sl.webp",
+              "en": "assets/products/chefdice/d03-en.webp"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Dva videza",
+              "en": "Two looks"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/chefdice/m01-sl.webp",
+              "en": "assets/products/chefdice/m01-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Uvodni zaslon",
+              "en": "Landing screen"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/chefdice/m08-sl.webp",
+              "en": "assets/products/chefdice/m08-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Kako deluje",
+              "en": "How it works"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/chefdice/m02-sl.webp",
+              "en": "assets/products/chefdice/m02-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Kaj bi rad jedel? in recept dneva",
+              "en": "What do you feel like eating? and recipe of the day"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/chefdice/m03-sl.webp",
+              "en": "assets/products/chefdice/m03-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Kocke razkrijejo recept",
+              "en": "The dice reveal a recipe"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/chefdice/m04-sl.webp",
+              "en": "assets/products/chefdice/m04-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Izbira sestavin",
+              "en": "Picking ingredients"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/chefdice/m05-sl.webp",
+              "en": "assets/products/chefdice/m05-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Trije predlogi",
+              "en": "Three ideas"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/chefdice/m06-sl.webp",
+              "en": "assets/products/chefdice/m06-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Kuhanje korak za korakom",
+              "en": "Cooking step by step"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/chefdice/m07-sl.webp",
+              "en": "assets/products/chefdice/m07-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Eleganten videz",
+              "en": "Elegant look"
+            }
+          }
+        ]
+      },
+      "icon": "assets/icons/apps/chefdice.png"
+    },
+    {
+      "id": "rakagame",
+      "name": "RAKAGAME",
+      "initials": "RG",
+      "category": "igre",
+      "type": "game",
+      "status": "soon",
+      "path": "/rakagame/",
+      "added": "2026-11-01",
+      "desc": {
+        "sl": "Štiri igre v enem: biljard, golf, pikado in šah. Sami, proti računalniku ali do štirje igralci.",
+        "en": "Four games in one: pool, golf, darts and chess. Solo, against the computer or up to four players."
+      },
+      "screens": {
+        "desktop": "assets/screens/rakagame.webp",
+        "mobile": "assets/screens/rakagame-m.webp"
+      }
+    },
+    {
+      "id": "recovr",
+      "name": "Recovr",
+      "initials": "RC",
+      "category": "programi",
+      "type": "program",
+      "status": "soon",
+      "path": "/recovr/",
+      "added": "2026-11-01",
+      "desc": {
+        "sl": "Regeneracija po treningu: obroki po meri, protokol počitka in asistentka Maria.",
+        "en": "Post-workout recovery: custom meals, a rest protocol and the assistant Maria."
+      },
+      "screens": {
+        "desktop": "assets/screens/recovr.webp",
+        "mobile": "assets/screens/recovr-m.webp"
+      }
+    },
+    {
+      "id": "breath",
+      "name": "Breath",
+      "initials": "BR",
+      "category": "programi",
+      "type": "app",
+      "status": "soon",
+      "path": "/breath/",
+      "added": "2026-12-08",
+      "desc": {
+        "sl": "Dihalne vaje in štetje časa brez cigaret, z nivoji za vaša pljuča.",
+        "en": "Breathing exercises and a smoke-free timer, with levels for your lungs."
+      },
+      "screens": {
+        "desktop": "assets/screens/breath.webp",
+        "mobile": "assets/screens/breath-m.webp"
+      }
+    },
+    {
+      "id": "looloot",
+      "name": "LooLoot",
+      "initials": "LL",
+      "category": "zabava",
+      "type": "fun",
+      "status": "live",
+      "version": "1.0.0",
+      "path": "https://raxdev-apps.github.io/looloot/",
+      "added": "2026-11-01",
+      "desc": {
+        "sl": "Šaljiva aplikacija, ki izračuna, koliko zaslužite na stranišču med delovnim časom.",
+        "en": "A humorous app that works out how much you earn on the toilet during paid working hours."
+      },
+      "screens": {
+        "desktop": "assets/screens/looloot.webp",
+        "mobile": "assets/screens/looloot-m.webp"
+      },
+      "accent": "#3DDC8A",
+      "tint": "#0E2117",
+      "cover": {
+        "sl": "assets/products/looloot/keyart-sl.webp",
+        "en": "assets/products/looloot/keyart-en.webp"
+      },
+      "page": {
+        "keyart": {
+          "sl": "assets/products/looloot/keyart-sl.webp",
+          "en": "assets/products/looloot/keyart-en.webp"
+        },
+        "tagline": {
+          "sl": "Posel na račun podjetja.",
+          "en": "Business on company time."
+        },
+        "about": {
+          "sl": [
+            "LooLoot je šaljiva aplikacija, ki izračuna, koliko ti delodajalec plača za vsako minuto na stranišču. Vpišeš plačo, pritisneš začni in števec v živo kaže zaslužek. Ko sejo zaključiš, gre denar v denarnico.",
+            "Z zaslužkom kupuješ boljše školjke, ki služijo več, zbiraš XP in napreduješ skozi pet nivojev do zlate školjke 24K, ki plača 300 %. Vse je igralni denar: brez pravih plačil, brez računa in deluje tudi brez povezave."
+          ],
+          "en": [
+            "LooLoot is a humorous app that works out what your employer pays you for every minute on the toilet. Enter your salary, tap start and the meter shows your earnings live. When you finish, the money goes into your wallet.",
+            "Spend it on better toilets that earn more, collect XP and climb five levels to the 24K Gold Toilet, which pays 300%. It is all play money: no real payments, no account, and it works offline too."
+          ]
+        },
+        "features": [
+          {
+            "icon": "eye",
+            "t": {
+              "sl": "Števec v živo",
+              "en": "Live meter"
+            },
+            "d": {
+              "sl": "Zaslužek na minuto, čas seje in bonus školjke. Ustavi, zaključi ali zavrzi.",
+              "en": "Earnings per minute, session time and toilet bonus. Pause, finish or discard."
+            }
+          },
+          {
+            "icon": "deal",
+            "t": {
+              "sl": "Trgovina s školjkami",
+              "en": "Toilet market"
+            },
+            "d": {
+              "sl": "Od pisarniške klasike do zlate školjke 24K: 1×, 1,5×, 2× in 3× zaslužka.",
+              "en": "From Office Classic to the 24K Gold Toilet: 1×, 1.5×, 2× and 3× earnings."
+            }
+          },
+          {
+            "icon": "flow",
+            "t": {
+              "sl": "Pet nivojev",
+              "en": "Five levels"
+            },
+            "d": {
+              "sl": "XP za vsako sejo, minuto in dosežek. Karierna lestvica do generalnega direktorja stranišča.",
+              "en": "XP for every session, minute and achievement. A career ladder up to Toilet CEO."
+            }
+          },
+          {
+            "icon": "star",
+            "t": {
+              "sl": "29 dosežkov",
+              "en": "29 achievements"
+            },
+            "d": {
+              "sl": "Od Prvega depozita do Midasovega dotika, s potrdilom za prenos.",
+              "en": "From First Deposit to Midas Touch, with a downloadable certificate."
+            }
+          },
+          {
+            "icon": "job",
+            "t": {
+              "sl": "Statistika",
+              "en": "Stats"
+            },
+            "d": {
+              "sl": "Zaslužek, čas na prestolu in povprečna seja za dan, teden, mesec in leto.",
+              "en": "Earnings, time on the throne and average session by day, week, month and year."
+            }
+          },
+          {
+            "icon": "users",
+            "t": {
+              "sl": "Pošlji prijatelju",
+              "en": "Send to a friend"
+            },
+            "d": {
+              "sl": "Povezava za WhatsApp, Viber, Messenger in druga omrežja. Prijatelj začne z bonusom.",
+              "en": "Share via WhatsApp, Viber, Messenger and more. Your friend starts with a bonus."
+            }
+          }
+        ],
+        "facts": [
+          {
+            "k": {
+              "sl": "Naprave",
+              "en": "Devices"
+            },
+            "v": {
+              "sl": "Telefon in računalnik (brskalnik)",
+              "en": "Phone and computer (browser)"
+            }
+          },
+          {
+            "k": {
+              "sl": "Valute",
+              "en": "Currencies"
+            },
+            "v": {
+              "sl": "34",
+              "en": "34"
+            }
+          },
+          {
+            "k": {
+              "sl": "Jezika",
+              "en": "Languages"
+            },
+            "v": {
+              "sl": "Slovenščina, angleščina",
+              "en": "Slovenian, English"
+            }
+          },
+          {
+            "k": {
+              "sl": "Cena",
+              "en": "Price"
+            },
+            "v": {
+              "sl": "Brezplačno, brez računa",
+              "en": "Free, no account"
+            }
+          },
+          {
+            "k": {
+              "sl": "Različica",
+              "en": "Version"
+            },
+            "v": {
+              "sl": "1.0.0",
+              "en": "1.0.0"
+            }
+          }
+        ],
+        "gallery": [
+          {
+            "src": {
+              "sl": "assets/products/looloot/d01-sl.webp",
+              "en": "assets/products/looloot/d01-en.webp"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Predstavitvena stran",
+              "en": "Landing page"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/looloot/d03-sl.webp",
+              "en": "assets/products/looloot/d03-en.webp"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Števec med sejo",
+              "en": "The meter during a session"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/looloot/d02-sl.webp",
+              "en": "assets/products/looloot/d02-en.webp"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Nadgradi svoj prestol: štiri školjke",
+              "en": "Upgrade your throne: four toilets"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/looloot/d04-sl.webp",
+              "en": "assets/products/looloot/d04-en.webp"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Trgovina s školjkami in karierna lestvica",
+              "en": "Toilet market and career ladder"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/looloot/d05-sl.webp",
+              "en": "assets/products/looloot/d05-en.webp"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Statistika zaslužka",
+              "en": "Earnings statistics"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/looloot/d06-sl.webp",
+              "en": "assets/products/looloot/d06-en.webp"
+            },
+            "device": "desktop",
+            "cap": {
+              "sl": "Potrdilo o dosežku za prenos",
+              "en": "Downloadable achievement certificate"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/looloot/m01-sl.webp",
+              "en": "assets/products/looloot/m01-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Predstavitvena stran",
+              "en": "Landing page"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/looloot/m02-sl.webp",
+              "en": "assets/products/looloot/m02-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Števec: zaslužek v živo",
+              "en": "Meter: live earnings"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/looloot/m03-sl.webp",
+              "en": "assets/products/looloot/m03-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Trgovina in karierna lestvica",
+              "en": "Shop and career ladder"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/looloot/m04-sl.webp",
+              "en": "assets/products/looloot/m04-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Statistika: teden, mesec, leto",
+              "en": "Stats: week, month, year"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/looloot/m05-sl.webp",
+              "en": "assets/products/looloot/m05-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Dosežki: 29 za odklep",
+              "en": "Achievements: 29 to unlock"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/looloot/m06-sl.webp",
+              "en": "assets/products/looloot/m06-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Pošlji prijatelju",
+              "en": "Send to a friend"
+            }
+          },
+          {
+            "src": {
+              "sl": "assets/products/looloot/m07-sl.webp",
+              "en": "assets/products/looloot/m07-en.webp"
+            },
+            "device": "mobile",
+            "cap": {
+              "sl": "Seja shranjena v denarnico",
+              "en": "Session banked to the wallet"
+            }
+          }
+        ]
+      },
+      "icon": "assets/icons/apps/looloot.png"
+    }
+  ],
+  "banner": {
+    "edgeSpeed": 720
+  }
+}

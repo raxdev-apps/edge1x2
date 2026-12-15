@@ -4,7 +4,8 @@ export type BetResult = 'pending' | 'won' | 'lost' | 'void';
 export type OddsFormat = 'dec' | 'frac' | 'us';
 export type Lang = 'sl' | 'en';
 
-export const MODEL_VERSION = '1.0.0';
+export const APP_VERSION = '2.9.0';
+export const MODEL_VERSION = '2.9.0';
 export const MK: MarketKey[] = ['1', '2', '1X', 'X2'];
 export const TAGS: SignalTag[] = ['AWAY_DOMINANCE', 'HOME_FORTRESS', 'UNBEATEN_VALUE', 'OPPONENT_SLUMP'];
 
@@ -151,13 +152,16 @@ export interface BetRecord {
   ur: number;
   tags: SignalTag[];
   res: BetResult;
+  score?: string;
   at: string;
   month?: string;
   settledMonth?: string;
   closing?: number | null;
   trackedOnly?: boolean;
+  oddsType?: 'bookmaker' | 'fair';
+  missReasons?: string[];
   bk?: string;
-  // Calibration fields (NAVODILA step 2)
+  // Calibration fields
   p: number;
   pm: number;
   evModel: number;
@@ -216,6 +220,7 @@ export interface UpdateLogResult {
   score?: string;
   result: BetResult;
   r?: number;
+  trackedOnly?: boolean;
 }
 
 export interface UpdateLogEntry {
@@ -244,7 +249,8 @@ export interface EdgeState {
   maxPicks: number;
   maxCandidates?: number;
   oddsSource?: string;
-  bets: BetRecord[];
+  bets: BetRecord[]; // Personal user wallet bets (empty for new players)
+  modelBets: BetRecord[]; // Public Edge 1X2 automated system track record
   matches: MatchData[];
   months: Record<string, MonthBucket>;
   updated?: string;
@@ -259,9 +265,10 @@ export function emptyLiveState(): EdgeState {
     unit: 1,
     maxPicks: 5,
     maxCandidates: 10,
-    oddsSource: 'PropLine',
+    oddsSource: 'EU/UK Bookmakers',
     matches: [],
     bets: [],
+    modelBets: [],
     months: {
       [mk]: {
         startEur: 1000,
@@ -584,6 +591,11 @@ export function computeStats(state: EdgeState, onlyPlayed = true): PortfolioStat
   };
 }
 
+export function computeModelStats(state: EdgeState, onlyPlayed = true): PortfolioStats {
+  const modelList = Array.isArray(state.modelBets) ? state.modelBets : [];
+  return computeStats({ ...state, bets: modelList }, onlyPlayed);
+}
+
 export function buildBetRecord(
   m: MatchData,
   k: MarketKey,
@@ -798,30 +810,32 @@ export function seedDemoBets(): BetRecord[] {
   const prevMk = monthKey(new Date(Date.now() - 32 * 864e5));
   const ago = (days: number) => new Date(Date.now() - days * 864e5).toISOString();
   const samples: Omit<BetRecord, 'id'>[] = [
-    { mid: 'd1', name: 'Bochum : Stuttgart', lg: 'Bundesliga', k: '2', odds: 2.15, R: 1.15, ur: 10, bk: 'Pinnacle', tags: ['AWAY_DOMINANCE', 'OPPONENT_SLUMP'], res: 'won', at: ago(1), month: mk, settledMonth: mk, closing: 2.02, p: 0.548, pm: 0.449, evModel: 17.8, evAdj: 0.052, edge: 8.3, sc: 82, modelVersion: '1.0.0' },
-    { mid: 'd2', name: 'Getafe : Athletic Bilbao', lg: 'La Liga', k: 'X2', odds: 2.05, R: 0.92, ur: 10, bk: 'Unibet', tags: ['UNBEATEN_VALUE'], res: 'won', at: ago(2), month: mk, settledMonth: mk, closing: 1.98, p: 0.571, pm: 0.478, evModel: 17.1, evAdj: 0.056, edge: 8.3, sc: 74, modelVersion: '1.0.0' },
-    { mid: 'd3', name: 'Empoli : Atalanta', lg: 'Serie A', k: '2', odds: 2.28, R: 1.32, ur: 10, bk: 'Bet365', tags: ['AWAY_DOMINANCE', 'OPPONENT_SLUMP'], res: 'lost', at: ago(4), month: mk, settledMonth: mk, closing: 2.22, p: 0.522, pm: 0.425, evModel: 19.0, evAdj: 0.058, edge: 8.3, sc: 88, modelVersion: '1.0.0' },
-    { mid: 'd4', name: 'Brentford : Newcastle', lg: 'Premier League', k: '1', odds: 2.65, R: 1.04, ur: 10, bk: 'Betsson', tags: ['HOME_FORTRESS'], res: 'won', at: ago(6), month: mk, settledMonth: mk, closing: 2.52, p: 0.451, pm: 0.365, evModel: 19.5, evAdj: 0.058, edge: 7.4, sc: 79, modelVersion: '1.0.0' },
-    { mid: 'd5', name: 'Nantes : Lille', lg: 'Ligue 1', k: '2', odds: 2.35, R: 1.08, ur: 10, bk: 'Marathonbet', tags: ['AWAY_DOMINANCE'], res: 'lost', at: ago(9), month: mk, settledMonth: mk, closing: 2.40, p: 0.495, pm: 0.410, evModel: 16.3, evAdj: 0.043, edge: 6.9, sc: 80, modelVersion: '1.0.0' },
-    { mid: 'd6', name: 'Wolves : Aston Villa', lg: 'Premier League', k: 'X2', odds: 2.12, R: 0.88, ur: 10, bk: 'Pinnacle', tags: ['UNBEATEN_VALUE', 'OPPONENT_SLUMP'], res: 'won', at: ago(13), month: prevMk, settledMonth: prevMk, closing: 2.04, p: 0.562, pm: 0.458, evModel: 19.1, evAdj: 0.059, edge: 9.0, sc: 72, modelVersion: '1.0.0' },
-    { mid: 'd7', name: 'Arouca : Braga', lg: 'Primeira Liga', k: '2', odds: 2.08, R: 1.28, ur: 10, bk: 'Coolbet', tags: ['AWAY_DOMINANCE', 'OPPONENT_SLUMP'], res: 'won', at: ago(18), month: prevMk, settledMonth: prevMk, closing: 1.95, p: 0.558, pm: 0.465, evModel: 16.1, evAdj: 0.045, edge: 7.7, sc: 87, modelVersion: '1.0.0' },
-    { mid: 'd8', name: 'Heerenveen : Twente', lg: 'Eredivisie', k: '1X', odds: 2.20, R: 0.81, ur: 10, bk: 'Betclic', tags: ['UNBEATEN_VALUE'], res: 'lost', at: ago(22), month: prevMk, settledMonth: prevMk, closing: 2.25, p: 0.514, pm: 0.435, evModel: 13.1, evAdj: 0.026, edge: 5.9, sc: 70, modelVersion: '1.0.0' },
-    { mid: 'd9', name: 'Lecce : Bologna', lg: 'Serie A', k: '2', odds: 2.45, R: 1.00, ur: 10, bk: 'Betfair', tags: ['AWAY_DOMINANCE'], res: 'won', at: ago(25), month: prevMk, settledMonth: prevMk, closing: 2.38, p: 0.478, pm: 0.395, evModel: 17.1, evAdj: 0.049, edge: 7.0, sc: 77, modelVersion: '1.0.0' },
-    { mid: 'd10', name: 'Plymouth : Sunderland', lg: 'Championship', k: '2', odds: 2.02, R: 1.00, ur: 10, bk: 'Bwin', tags: ['OPPONENT_SLUMP'], res: 'won', at: ago(3), month: mk, settledMonth: mk, closing: 1.96, trackedOnly: true, p: 0.531, pm: 0.475, evModel: 7.3, evAdj: 0.005, edge: 3.6, sc: 71, modelVersion: '1.0.0' },
+    { mid: 'd1', name: 'Bochum : Stuttgart', lg: 'Bundesliga', k: '2', odds: 2.15, R: 1.15, ur: 10, bk: 'Pinnacle', oddsType: 'bookmaker', score: '1–3', tags: ['AWAY_DOMINANCE', 'OPPONENT_SLUMP'], res: 'won', at: ago(1), month: mk, settledMonth: mk, closing: 2.02, p: 0.548, pm: 0.449, evModel: 17.8, evAdj: 0.052, edge: 8.3, sc: 82, modelVersion: MODEL_VERSION },
+    { mid: 'd2', name: 'Getafe : Athletic Bilbao', lg: 'La Liga', k: 'X2', odds: 2.05, R: 0.92, ur: 10, bk: 'Unibet', oddsType: 'bookmaker', score: '1–1', tags: ['UNBEATEN_VALUE'], res: 'won', at: ago(2), month: mk, settledMonth: mk, closing: 1.98, p: 0.571, pm: 0.478, evModel: 17.1, evAdj: 0.056, edge: 8.3, sc: 74, modelVersion: MODEL_VERSION },
+    { mid: 'd3', name: 'Empoli : Atalanta', lg: 'Serie A', k: '2', odds: 2.28, R: 1.32, ur: 10, bk: 'Bet365', oddsType: 'bookmaker', score: '2–1', tags: ['AWAY_DOMINANCE', 'OPPONENT_SLUMP'], res: 'lost', at: ago(4), month: mk, settledMonth: mk, closing: 2.22, p: 0.522, pm: 0.425, evModel: 19.0, evAdj: 0.058, edge: 8.3, sc: 88, modelVersion: MODEL_VERSION },
+    { mid: 'd4', name: 'Brentford : Newcastle', lg: 'Premier League', k: '1', odds: 2.65, R: 1.04, ur: 10, bk: 'Betsson', oddsType: 'bookmaker', score: '2–0', tags: ['HOME_FORTRESS'], res: 'won', at: ago(6), month: mk, settledMonth: mk, closing: 2.52, p: 0.451, pm: 0.365, evModel: 19.5, evAdj: 0.058, edge: 7.4, sc: 79, modelVersion: MODEL_VERSION },
+    { mid: 'd5', name: 'Nantes : Lille', lg: 'Ligue 1', k: '2', odds: 2.35, R: 1.08, ur: 10, bk: 'Marathonbet', oddsType: 'bookmaker', score: '1–0', tags: ['AWAY_DOMINANCE'], res: 'lost', at: ago(9), month: mk, settledMonth: mk, closing: 2.40, p: 0.495, pm: 0.410, evModel: 16.3, evAdj: 0.043, edge: 6.9, sc: 80, modelVersion: MODEL_VERSION },
+    { mid: 'd6', name: 'Wolves : Aston Villa', lg: 'Premier League', k: 'X2', odds: 2.12, R: 0.88, ur: 10, bk: 'Pinnacle', oddsType: 'bookmaker', score: '0–2', tags: ['UNBEATEN_VALUE', 'OPPONENT_SLUMP'], res: 'won', at: ago(13), month: prevMk, settledMonth: prevMk, closing: 2.04, p: 0.562, pm: 0.458, evModel: 19.1, evAdj: 0.059, edge: 9.0, sc: 72, modelVersion: MODEL_VERSION },
+    { mid: 'd7', name: 'Arouca : Braga', lg: 'Primeira Liga', k: '2', odds: 2.08, R: 1.28, ur: 10, bk: 'Coolbet', oddsType: 'bookmaker', score: '1–2', tags: ['AWAY_DOMINANCE', 'OPPONENT_SLUMP'], res: 'won', at: ago(18), month: prevMk, settledMonth: prevMk, closing: 1.95, p: 0.558, pm: 0.465, evModel: 16.1, evAdj: 0.045, edge: 7.7, sc: 87, modelVersion: MODEL_VERSION },
+    { mid: 'd8', name: 'Heerenveen : Twente', lg: 'Eredivisie', k: '1X', odds: 2.20, R: 0.81, ur: 10, bk: 'Betclic', oddsType: 'bookmaker', score: '0–1', tags: ['UNBEATEN_VALUE'], res: 'lost', at: ago(22), month: prevMk, settledMonth: prevMk, closing: 2.25, p: 0.514, pm: 0.435, evModel: 13.1, evAdj: 0.026, edge: 5.9, sc: 70, modelVersion: MODEL_VERSION },
+    { mid: 'd9', name: 'Lecce : Bologna', lg: 'Serie A', k: '2', odds: 2.45, R: 1.00, ur: 10, bk: 'Betfair', oddsType: 'bookmaker', score: '0–2', tags: ['AWAY_DOMINANCE'], res: 'won', at: ago(25), month: prevMk, settledMonth: prevMk, closing: 2.38, p: 0.478, pm: 0.395, evModel: 17.1, evAdj: 0.049, edge: 7.0, sc: 77, modelVersion: MODEL_VERSION },
+    { mid: 'd10', name: 'Plymouth : Sunderland', lg: 'Championship', k: '2', odds: 2.02, R: 1.00, ur: 10, bk: 'Bwin', oddsType: 'bookmaker', score: '1–2', tags: ['OPPONENT_SLUMP'], res: 'won', at: ago(3), month: mk, settledMonth: mk, closing: 1.96, trackedOnly: true, p: 0.531, pm: 0.475, evModel: 7.3, evAdj: 0.005, edge: 3.6, sc: 71, modelVersion: MODEL_VERSION },
   ];
   return samples.map((s, idx) => ({ ...s, id: `demo-b-${idx + 1}` }));
 }
 
 export function seedDemoState(): EdgeState {
   const mk = monthKey();
+  const sampleBets = seedDemoBets();
   return {
     start: 1000,
     unit: 1,
     maxPicks: 5,
     maxCandidates: 10,
-    oddsSource: 'PropLine (demo)',
+    oddsSource: 'EU/UK Bookmakers (demo)',
     matches: seedDemoMatches(),
-    bets: seedDemoBets(),
+    bets: [],
+    modelBets: sampleBets,
     months: {
       [mk]: {
         startEur: 1000,

@@ -35,26 +35,66 @@ export const BackgroundFx: React.FC = () => {
         background: 'radial-gradient(120% 80% at 50% -20%, var(--bg2) 0%, var(--bg) 62%)',
       }}
     >
+      {/* Drifting ambient orbs */}
       <div
-        className="absolute rounded-full blur-[90px] opacity-60"
+        className="absolute rounded-full blur-[85px] opacity-60"
         style={{
-          width: '44vmax',
-          height: '44vmax',
+          width: '46vmax',
+          height: '46vmax',
           left: '-12vmax',
           top: '-14vmax',
           background: 'radial-gradient(circle, var(--o1), transparent 65%)',
+          animation: 'edgeDrift1 22s ease-in-out infinite alternate',
         }}
       />
       <div
-        className="absolute rounded-full blur-[90px] opacity-50"
+        className="absolute rounded-full blur-[85px] opacity-55"
         style={{
-          width: '38vmax',
-          height: '38vmax',
-          right: '-12vmax',
-          top: '10vmax',
+          width: '40vmax',
+          height: '40vmax',
+          right: '-14vmax',
+          top: '8vmax',
           background: 'radial-gradient(circle, var(--o2), transparent 65%)',
+          animation: 'edgeDrift2 26s ease-in-out infinite alternate',
         }}
       />
+      <div
+        className="absolute rounded-full blur-[85px] opacity-45"
+        style={{
+          width: '32vmax',
+          height: '32vmax',
+          left: '30vw',
+          bottom: '-14vmax',
+          background: 'radial-gradient(circle, var(--o1), transparent 68%)',
+          animation: 'edgeDrift1 30s ease-in-out infinite alternate-reverse',
+        }}
+      />
+
+      {/* Stadium floodlight beams */}
+      <div
+        className="absolute top-[-30vh] pointer-events-none blur-[20px]"
+        style={{
+          left: '-6vmax',
+          width: '38vmax',
+          height: '150vh',
+          transformOrigin: '50% 0',
+          background: 'linear-gradient(180deg, color-mix(in srgb, var(--acc) 10%, transparent), transparent 70%)',
+          animation: 'edgeSweep1 14s ease-in-out infinite alternate',
+        }}
+      />
+      <div
+        className="absolute top-[-30vh] pointer-events-none blur-[20px]"
+        style={{
+          right: '-6vmax',
+          width: '38vmax',
+          height: '150vh',
+          transformOrigin: '50% 0',
+          background: 'linear-gradient(180deg, color-mix(in srgb, var(--amber) 8%, transparent), transparent 70%)',
+          animation: 'edgeSweep2 17s ease-in-out infinite alternate',
+        }}
+      />
+
+      {/* Engraved football pitch & compounding curve */}
       <svg className="absolute inset-0 h-full w-full" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
         <defs>
           <pattern id="edgeGrid" width="64" height="64" patternUnits="userSpaceOnUse">
@@ -84,6 +124,9 @@ export const BackgroundFx: React.FC = () => {
             <path d="M160 290H380V710H160M1440 290H1220V710H1440" />
             <path d="M160 400H240V600H160M1440 400H1360V600H1440" />
             <path d="M380 430A90 90 0 0 1 380 570M1220 430A90 90 0 0 0 1220 570" />
+            <path d="M160 455H130V545H160M1440 455H1470V545H1440" strokeWidth="3" />
+            <circle cx="310" cy="500" r="4" fill="var(--pitch)" stroke="none" />
+            <circle cx="1290" cy="500" r="4" fill="var(--pitch)" stroke="none" />
           </g>
           <g opacity="0.22">
             {candles.map((c, idx) => (
@@ -112,13 +155,64 @@ export const BackgroundFx: React.FC = () => {
             fill="none"
             stroke="url(#edgeCurveGrad)"
             strokeWidth="2.4"
-            opacity="0.7"
+            opacity="0.72"
           />
+          <circle r="5" fill="var(--amber)" opacity="0.9">
+            <animateMotion dur="14s" repeatCount="indefinite" path="M0 900 C 380 880 640 840 860 740 S 1250 440 1600 110" />
+          </circle>
         </g>
       </svg>
     </div>
   );
 };
+
+export const RaxLogo: React.FC<{ width?: number; className?: string }> = ({ width = 64, className = '' }) => {
+  const uid = React.useId().replace(/:/g, '');
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 46 32"
+      width={width}
+      height={Math.round((width * 32) / 46)}
+      aria-hidden="true"
+      style={{ filter: 'drop-shadow(0 2px 3px rgba(0,0,0,0.55))' }}
+    >
+      <defs>
+        <linearGradient id={`${uid}-rxs`} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#FAFAFB" />
+          <stop offset="0.45" stopColor="#C9CDD2" />
+          <stop offset="0.55" stopColor="#A9AEB4" />
+          <stop offset="1" stopColor="#E6E7E9" />
+        </linearGradient>
+      </defs>
+      <g fill={`url(#${uid}-rxs)`} stroke="#5B6068" strokeWidth="0.35">
+        <path d="M2 2h12.2c5.3 0 8.6 2.9 8.6 7.4 0 3.6-2.1 6.1-5.5 7l-2.6-3.9c1.6-.5 2.5-1.6 2.5-3.1 0-2-1.4-3.1-3.6-3.1H7.6V30H2z" />
+        <path d="M19.6 2h6.4l17.6 28h-6.4z" />
+        <path d="M37.6 2H44L30.3 23.8l-3.2-5.1z" />
+        <path d="M12.6 17.2h6.2L26 30h-6.4z" opacity="0.92" />
+      </g>
+    </svg>
+  );
+};
+
+export const LangFlag: React.FC<{ lang: 'sl' | 'en' }> = ({ lang }) =>
+  lang === 'sl' ? (
+    <svg viewBox="0 0 30 20" className="w-[26px] h-[17px] rounded-[4px] block" aria-hidden="true">
+      <rect width="30" height="20" fill="#fff" />
+      <rect y="6.67" width="30" height="6.67" fill="#005DA4" />
+      <rect y="13.33" width="30" height="6.67" fill="#ED1C24" />
+      <path d="M6 3h6v5c0 2.6-1.6 4.1-3 4.8C7.6 12.1 6 10.6 6 8z" fill="#005DA4" stroke="#ED1C24" strokeWidth=".8" />
+      <path d="M6.9 9.2 8.4 6.6l1 1.4.9-1.4 1 2.6z" fill="#fff" />
+    </svg>
+  ) : (
+    <svg viewBox="0 0 60 40" className="w-[26px] h-[17px] rounded-[4px] block" aria-hidden="true">
+      <rect width="60" height="40" fill="#012169" />
+      <path d="M0 0l60 40M60 0 0 40" stroke="#fff" strokeWidth="8" />
+      <path d="M0 0l60 40M60 0 0 40" stroke="#C8102E" strokeWidth="3" />
+      <path d="M30 0v40M0 20h60" stroke="#fff" strokeWidth="13" />
+      <path d="M30 0v40M0 20h60" stroke="#C8102E" strokeWidth="7.5" />
+    </svg>
+  );
 
 export const EdgeLogo: React.FC<{ size?: number }> = ({ size = 40 }) => {
   const uid = React.useId().replace(/:/g, '');

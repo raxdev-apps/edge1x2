@@ -225,3 +225,133 @@
   }
 }
 
+/* GoalCompound-style landing & ambient background animations */
+@keyframes edgeOrb {
+  to {
+    transform: translate(-50%, -50%) rotateX(70deg) rotateZ(360deg);
+  }
+}
+
+@keyframes edgeOrbRev {
+  to {
+    transform: translate(-50%, -50%) rotateX(70deg) rotateZ(-360deg);
+  }
+}
+
+@keyframes edgeDrift1 {
+  to {
+    transform: translate(8vmax, 6vmax) scale(1.12);
+  }
+}
+
+@keyframes edgeDrift2 {
+  to {
+    transform: translate(-6vmax, 9vmax) scale(0.92);
+  }
+}
+
+@keyframes edgeSweep1 {
+  from {
+    transform: rotate(-28deg);
+  }
+  to {
+    transform: rotate(-12deg);
+  }
+}
+
+@keyframes edgeSweep2 {
+  from {
+    transform: rotate(28deg);
+  }
+  to {
+    transform: rotate(12deg);
+  }
+}
+
+@keyframes edgePopIn {
+  from {
+    opacity: 0;
+    transform: scale(0.84) translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes edgePhoneIn {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.edge-orbit {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  border-radius: 50%;
+  transform: translate(-50%, -50%) rotateX(70deg);
+  pointer-events: none;
+}
+
+.edge-orbit-a {
+  width: 78%;
+  aspect-ratio: 1;
+  border: 1.5px dashed color-mix(in srgb, var(--acc) 38%, transparent);
+  animation: edgeOrb 30s linear infinite;
+}
+
+.edge-orbit-b {
+  width: 98%;
+  aspect-ratio: 1;
+  border: 1px solid color-mix(in srgb, var(--line2) 72%, transparent);
+  animation: edgeOrbRev 46s linear infinite;
+}
+
+.edge-orbit-c {
+  width: 58%;
+  aspect-ratio: 1;
+  border: 1.5px dashed color-mix(in srgb, var(--amber) 32%, transparent);
+  animation: edgeOrb 22s linear infinite;
+}
+
+.edge-pop {
+  animation: edgePopIn 0.7s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+}
+
+.edge-phone-in {
+  animation: edgePhoneIn 0.9s cubic-bezier(0.2, 0.9, 0.3, 1.05) both;
+}
+
+.edge-rax {
+  --rx-bg: #15181E;
+  --rx-ln: #3A302A;
+  --rx-tx: #F7F3EE;
+  --rx-mu: #B8ACA2;
+  --rx-ac: #FF7A1A;
+  border-radius: 22px;
+  background: radial-gradient(120% 160% at 50% -20%, #3A3F48 0%, var(--rx-bg) 60%);
+  border: 1px solid var(--rx-ln);
+  color: var(--rx-tx);
+  padding: 18px 20px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  box-shadow: 0 10px 30px rgba(20, 17, 15, 0.25);
+}
+
+.edge-rax-word {
+  background: linear-gradient(180deg, #FAFAFB, #C9CDD2 45%, #A9AEB4 55%, #E6E7E9);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  letter-spacing: 0.08em;
+}
+
+
