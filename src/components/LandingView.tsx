@@ -76,14 +76,14 @@ export const LandingView: React.FC<LandingViewProps> = ({
   const icons = [BarChart3, Target, TrendingUp, ShieldCheck, Compass, SlidersHorizontal];
 
   return (
-    <div className="min-h-screen">
+    <div className="min-h-screen overflow-x-clip">
       {/* Top Bar (3-zone contract) */}
-      <header className="max-w-6xl mx-auto px-5 py-4 flex items-center justify-between gap-6">
-        <div className="flex items-center gap-3 whitespace-nowrap shrink-0">
-          <EdgeLogo size={42} />
+      <header className="max-w-6xl mx-auto px-2.5 sm:px-5 py-3 sm:py-4 flex items-center justify-between gap-2 sm:gap-6">
+        <div className="flex items-center gap-1.5 sm:gap-3 whitespace-nowrap shrink-0">
+          <EdgeLogo size={32} />
           <div className="flex flex-col leading-none">
-            <span className="font-extrabold text-lg tracking-tight text-[var(--txt)]">Edge 1X2</span>
-            <span className="text-[11px] font-semibold tracking-wide text-[var(--mut)] mt-0.5">
+            <span className="font-extrabold text-sm sm:text-lg tracking-tight text-[var(--txt)]">Edge 1X2</span>
+            <span className="text-[10px] sm:text-[11px] font-semibold tracking-wide text-[var(--mut)] mt-0.5">
               by RAXDEV
             </span>
           </div>
@@ -108,12 +108,12 @@ export const LandingView: React.FC<LandingViewProps> = ({
           </button>
         </nav>
 
-        <div className="flex items-center gap-2 shrink-0">
-          <div className="flex rounded-lg border border-[var(--line2)] bg-[var(--panel2)] p-0.5 text-xs font-bold">
+        <div className="flex items-center gap-1 sm:gap-2 shrink-0">
+          <div className="flex rounded-lg border border-[var(--line2)] bg-[var(--panel2)] p-0.5 text-[10px] sm:text-xs font-bold">
             <button
               type="button"
               onClick={() => onChangeLang('sl')}
-              className={`px-2.5 py-1.5 rounded-md cursor-pointer transition-colors ${
+              className={`px-1.5 sm:px-2.5 py-1 sm:py-1.5 rounded-md cursor-pointer transition-colors ${
                 lang === 'sl' ? 'bg-[var(--acc)] text-[var(--onacc)]' : 'text-[var(--mut)] hover:text-[var(--txt)]'
               }`}
             >
@@ -122,7 +122,7 @@ export const LandingView: React.FC<LandingViewProps> = ({
             <button
               type="button"
               onClick={() => onChangeLang('en')}
-              className={`px-2.5 py-1.5 rounded-md cursor-pointer transition-colors ${
+              className={`px-1.5 sm:px-2.5 py-1 sm:py-1.5 rounded-md cursor-pointer transition-colors ${
                 lang === 'en' ? 'bg-[var(--acc)] text-[var(--onacc)]' : 'text-[var(--mut)] hover:text-[var(--txt)]'
               }`}
             >
@@ -133,26 +133,27 @@ export const LandingView: React.FC<LandingViewProps> = ({
             type="button"
             onClick={onToggleMode}
             aria-label={sl ? 'Svetel / temen način' : 'Toggle theme'}
-            className="w-9 h-9 rounded-full border border-[var(--line2)] bg-[var(--card)] flex items-center justify-center text-[var(--txt)] hover:border-[var(--acc)] transition-colors cursor-pointer"
+            className="hidden sm:flex w-9 h-9 rounded-full border border-[var(--line2)] bg-[var(--card)] items-center justify-center text-[var(--txt)] hover:border-[var(--acc)] transition-colors cursor-pointer"
           >
-            {mode === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+            {mode === 'dark' ? <Sun className="w-3.5 h-3.5 sm:w-4 sm:h-4" /> : <Moon className="w-3.5 h-3.5 sm:w-4 sm:h-4" />}
           </button>
           <RxLoginSlot />
           <PWAInstallButton lang={lang} />
           <button
             type="button"
             onClick={() => onEnterApp('home')}
-            className="edge-btn-primary px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer"
+            className="edge-btn-primary px-2.5 sm:px-4 py-1.5 sm:py-2 rounded-xl text-[11px] sm:text-sm font-extrabold inline-flex items-center gap-1 sm:gap-1.5 whitespace-nowrap shrink-0 cursor-pointer"
           >
-            <span>{sl ? 'Odpri Edge 1X2' : 'Open App'}</span>
-            <ArrowRight className="w-4 h-4" />
+            <span className="hidden sm:inline">{sl ? 'Odpri Edge 1X2' : 'Open App'}</span>
+            <span className="sm:hidden">{sl ? 'Odpri' : 'Open'}</span>
+            <ArrowRight className="hidden min-[430px]:inline w-3.5 h-3.5 sm:w-4 sm:h-4" />
           </button>
         </div>
       </header>
 
       {/* Hero Split */}
-      <section className="max-w-6xl mx-auto px-5 pt-6 pb-8 grid lg:grid-cols-12 gap-10 items-center">
-        <div className="lg:col-span-6 space-y-6">
+      <section className="max-w-6xl mx-auto px-4 sm:px-5 pt-6 pb-8 grid lg:grid-cols-12 gap-10 items-center">
+        <div className="lg:col-span-6 min-w-0 space-y-6">
           <div className="text-xs font-bold mono uppercase tracking-widest text-[var(--acc)]">
             {sl ? '1X2 & Dvojna priložnost · Value Bet Skener' : '1X2 & Double Chance · Value Bet Scanner'}
           </div>
@@ -212,7 +213,7 @@ export const LandingView: React.FC<LandingViewProps> = ({
         </div>
 
         {/* Interactive Phone & Floating Cards Stage */}
-        <div className="lg:col-span-6 relative min-h-[470px] flex items-center justify-center">
+        <div className="lg:col-span-6 min-w-0 relative min-h-[470px] flex items-center justify-center">
           <div
             className="absolute w-[82%] aspect-square rounded-full border border-dashed border-[var(--acc)]/30 pointer-events-none"
             style={{ transform: 'rotateX(68deg)' }}

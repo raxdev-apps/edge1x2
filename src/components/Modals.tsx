@@ -371,7 +371,7 @@ export const NewsModal: React.FC<NewsModalProps> = ({
       role="dialog"
       aria-modal="true"
     >
-      <div className="edge-card w-full max-w-xl p-5 sm:p-6 my-4 sm:my-8 space-y-4 bg-[var(--solid)]">
+      <div className="edge-card w-full max-w-xl overflow-hidden p-4 sm:p-6 my-4 sm:my-8 space-y-4 bg-[var(--solid)]">
         <div className="flex items-start justify-between gap-3">
           <div>
             <h2 className="text-xl sm:text-2xl font-extrabold text-[var(--txt)]">
