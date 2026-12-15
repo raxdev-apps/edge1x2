@@ -53,7 +53,6 @@ jobs:
         env:
           PROPLINE_API_KEY: ${{ secrets.PROPLINE_API_KEY }}
           FOOTBALL_DATA_KEY: ${{ secrets.FOOTBALL_DATA_KEY }}
-          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
         run: |
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
             MODE="${{ inputs.mode }}"
@@ -68,6 +67,7 @@ jobs:
           node scripts/run.mjs "$MODE"
 
       - name: Commit updated data.json
+        id: data_commit
         if: github.event_name != 'push'
         run: |
           git config user.name "edge1x2-bot"
@@ -80,24 +80,31 @@ jobs:
             git add public/data.json
             git commit -m "data: posodobitev $(date -u +%Y-%m-%dT%H:%MZ)"
             git push
+            echo "changed=true" >> "$GITHUB_OUTPUT"
           else
             echo "Brez sprememb v public/data.json"
+            echo "changed=false" >> "$GITHUB_OUTPUT"
           fi
 
       - name: Build application
+        if: github.event_name == 'push' || github.event_name == 'workflow_dispatch' || steps.data_commit.outputs.changed == 'true'
         run: npm run build
 
       - name: Remove attachment assets from dist
+        if: github.event_name == 'push' || github.event_name == 'workflow_dispatch' || steps.data_commit.outputs.changed == 'true'
         run: rm -rf dist/assets/aistudio
 
       - name: Setup Pages
+        if: github.event_name == 'push' || github.event_name == 'workflow_dispatch' || steps.data_commit.outputs.changed == 'true'
         uses: actions/configure-pages@v5
 
       - name: Upload artifact
+        if: github.event_name == 'push' || github.event_name == 'workflow_dispatch' || steps.data_commit.outputs.changed == 'true'
         uses: actions/upload-pages-artifact@v3
         with:
           path: dist
 
       - name: Deploy to GitHub Pages
         id: deployment
+        if: github.event_name == 'push' || github.event_name == 'workflow_dispatch' || steps.data_commit.outputs.changed == 'true'
         uses: actions/deploy-pages@v4
