@@ -15,6 +15,7 @@ import {
 } from '../lib/edgeEngine';
 import { FORM_LABELS, formatEur, MARKET_LABELS, TAG_LABELS } from '../lib/i18n';
 import { FormChips, ProbRing } from './Visuals';
+import { MatchDeepStats } from './MatchDeepStats';
 
 interface AnalyzerViewProps {
   draft: MatchData;
@@ -349,6 +350,8 @@ export const AnalyzerView: React.FC<AnalyzerViewProps> = ({
           })}
         </div>
       </div>
+
+      <MatchDeepStats match={draft} lang={lang} oddsFmt={oddsFmt} defaultOpen />
     </div>
   );
 };

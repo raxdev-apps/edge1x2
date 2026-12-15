@@ -2,7 +2,6 @@ import React, { useEffect, useState } from 'react';
 import { ArrowRight, BarChart3, Calculator, CheckCircle2, PieChart, Radar, ShieldCheck, Wallet } from 'lucide-react';
 import {
   computeStats,
-  DataSource,
   EdgeState,
   formatOdds,
   Lang,
@@ -20,28 +19,26 @@ interface HomeViewProps {
   state: EdgeState;
   lang: Lang;
   oddsFmt: OddsFormat;
-  source: DataSource;
   liveError: string | null;
   glowOn: boolean;
   onToggleGlow: () => void;
-  onChangeSource: (s: DataSource) => void;
   onNavigate: (tab: 'home' | 'scanner' | 'analyzer' | 'journal' | 'results' | 'calculator') => void;
   onStartNewMatch: () => void;
   onOpenStarterGuide: () => void;
+  onOpenNews: () => void;
 }
 
 export const HomeView: React.FC<HomeViewProps> = ({
   state,
   lang,
   oddsFmt,
-  source,
   liveError,
   glowOn,
   onToggleGlow,
-  onChangeSource,
   onNavigate,
   onStartNewMatch,
   onOpenStarterGuide,
+  onOpenNews,
 }) => {
   const sl = lang === 'sl';
   const stats = computeStats(state, true);
@@ -72,49 +69,70 @@ export const HomeView: React.FC<HomeViewProps> = ({
     .filter((b) => !b.trackedOnly && b.settledMonth === currentMonth && (b.res === 'won' || b.res === 'lost'))
     .reduce((acc, b) => acc + (b.res === 'won' ? b.R * (b.odds - 1) : -b.R) * b.ur, 0);
 
+  const latest = state.updateLog?.[0];
+  const scan = state.scanSummary;
+  const lastUpdatedIso = latest?.at || scan?.scannedAt || state.updated;
+  const isStale = Boolean(lastUpdatedIso && Date.now() - Date.parse(lastUpdatedIso) > 26 * 3600e3);
+
+  const candidatesCount = latest?.candidatesCount ?? scan?.transferred ?? state.matches.length;
+  const qualifiedCount = latest?.qualifiedCount ?? scan?.qualified ?? topPicks.length;
+  const openCount = latest?.openCount ?? state.bets.filter((b) => b.res === 'pending').length;
+  const settledTotal = latest?.settledCount ?? stats.settledCount;
+  const wonTotal = latest?.wonCount ?? stats.wins;
+  const lostTotal = latest?.lostCount ?? stats.losses;
+  const leaguesScanned = latest?.leaguesScanned ?? scan?.leaguesScanned ?? 8;
+  const fixtures24h = latest?.fixtures24h ?? scan?.fixtures24h;
+
+  const summaryParts = [
+    sl ? `${candidatesCount} kandidatov (${qualifiedCount} predlogov)` : `${candidatesCount} candidates (${qualifiedCount} picks)`,
+    sl
+      ? `zaključenih ${settledTotal} (${wonTotal} ✓ / ${lostTotal} ✗)`
+      : `settled ${settledTotal} (${wonTotal} ✓ / ${lostTotal} ✗)`,
+    sl ? `${openCount} odprtih` : `${openCount} open`,
+    fixtures24h != null
+      ? sl
+        ? `pregledano ${leaguesScanned} lig (${fixtures24h} tekem)`
+        : `scanned ${leaguesScanned} leagues (${fixtures24h} fixtures)`
+      : null,
+  ].filter(Boolean);
+
   return (
     <div className="space-y-6">
-      {/* Source Mode Bar (LIVE vs DEMO) */}
-      <div className="edge-card p-3 flex flex-wrap items-center justify-between gap-3">
-        <div className="flex items-center gap-3 flex-wrap">
-          <div className="flex rounded-xl border border-[var(--line2)] bg-[var(--panel2)] p-1 text-xs font-extrabold mono">
-            <button
-              type="button"
-              onClick={() => onChangeSource('live')}
-              className={`px-3 py-1.5 rounded-lg transition-colors cursor-pointer whitespace-nowrap ${
-                source === 'live' ? 'edge-btn-primary' : 'text-[var(--mut)] hover:text-[var(--txt)]'
-              }`}
-            >
-              LIVE
-            </button>
-            <button
-              type="button"
-              onClick={() => onChangeSource('demo')}
-              className={`px-3 py-1.5 rounded-lg transition-colors cursor-pointer whitespace-nowrap ${
-                source === 'demo' ? 'bg-[var(--amber)] text-[#170A00]' : 'text-[var(--mut)] hover:text-[var(--txt)]'
-              }`}
-            >
-              DEMO
-            </button>
-          </div>
-          <span className="text-xs sm:text-sm text-[var(--mut)]">
-            {source === 'demo'
-              ? sl
-                ? 'Testni način z vzorčnimi tekmami, Top 10 stavnicami in demo zgodovino.'
-                : 'Demo mode with seeded fixtures, Top 10 bookmakers, and sample history.'
-              : liveError
-                ? liveError
+      {/* Compact GoalCompound-style Clickable Update Banner */}
+      <button
+        type="button"
+        onClick={onOpenNews}
+        className="w-full edge-card rounded-2xl px-4 py-3 flex items-center gap-3.5 text-left hover:border-[var(--acc)] transition-colors cursor-pointer group"
+      >
+        <span
+          className={`w-2.5 h-2.5 rounded-full shrink-0 ${
+            lastUpdatedIso && !isStale
+              ? 'bg-[#3CCB7F] shadow-[0_0_10px_rgba(60,203,127,0.75)]'
+              : 'bg-[var(--amber)]'
+          }`}
+          aria-hidden="true"
+        />
+        <div className="min-w-0 flex-1">
+          <div className="flex items-center gap-2 flex-wrap">
+            <b className="text-sm sm:text-[15px] font-extrabold text-[var(--txt)]">
+              {lastUpdatedIso
+                ? `${sl ? 'Zadnja posodobitev:' : 'Last update:'} ${formatDateTime(lastUpdatedIso, lang)}`
                 : sl
-                  ? `Podatki v živo (${state.oddsSource || 'PropLine'} kvote · 08:08 in 14:14 · naslednjih 24 ur · max ${state.maxCandidates || 10} kandidatov).`
-                  : `Live data (${state.oddsSource || 'PropLine'} odds · 08:08 & 14:14 · next 24h · max ${state.maxCandidates || 10} candidates).`}
-          </span>
+                  ? 'Zadnja posodobitev: čaka na prenos'
+                  : 'Last update: awaiting sync'}
+            </b>
+            {isStale && (
+              <span className="mono text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-[var(--amber)]/15 text-[var(--amber)]">
+                {sl ? 'zastarelo' : 'stale'}
+              </span>
+            )}
+          </div>
+          <div className="text-xs text-[var(--mut)] mt-0.5 leading-snug">
+            {liveError && !lastUpdatedIso ? liveError : summaryParts.join(' · ')}
+          </div>
         </div>
-        {state.updated && (
-          <span className="text-xs mono text-[var(--dim)] whitespace-nowrap">
-            {sl ? 'Osveženo:' : 'Updated:'} {formatDateTime(state.updated, lang)}
-          </span>
-        )}
-      </div>
+        <ArrowRight className="w-4 h-4 text-[var(--mut)] group-hover:text-[var(--acc)] group-hover:translate-x-0.5 transition-all shrink-0" />
+      </button>
 
       {/* Hero Split */}
       <div className="grid lg:grid-cols-12 gap-6 items-center">

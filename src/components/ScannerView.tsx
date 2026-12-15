@@ -36,16 +36,15 @@ import {
   TAG_LABELS,
 } from '../lib/i18n';
 import { ClubCrest, FormChips, ProbRing } from './Visuals';
+import { MatchDeepStats } from './MatchDeepStats';
 
 interface ScannerViewProps {
   state: EdgeState;
   lang: Lang;
   oddsFmt: OddsFormat;
-  source?: 'live' | 'demo';
   filters: ScannerFilters;
   onChangeFilters: (f: ScannerFilters) => void;
   onPlaceBet: (m: MatchData, k: MarketKey, customOdds: number, trackedOnly: boolean, bk?: string) => void;
-  onSwitchToDemo?: () => void;
   onEditMatch: (m: MatchData) => void;
   onNewMatch: () => void;
   onOpenStarterGuide: () => void;
@@ -55,11 +54,9 @@ export const ScannerView: React.FC<ScannerViewProps> = ({
   state,
   lang,
   oddsFmt,
-  source = 'demo',
   filters,
   onChangeFilters,
   onPlaceBet,
-  onSwitchToDemo,
   onEditMatch,
   onNewMatch,
   onOpenStarterGuide,
@@ -365,31 +362,26 @@ export const ScannerView: React.FC<ScannerViewProps> = ({
           <div className="text-base font-bold text-[var(--txt)]">
             {state.matches.length === 0
               ? sl
-                ? 'V podatkih v živo trenutno ni prihajajočih tekem'
-                : 'No upcoming fixtures in live feed yet'
+                ? 'Danes ni najdenih kandidatov v naslednjih 24 urah'
+                : 'No candidates found in the next 24 hours'
               : sl
                 ? 'Nobena tekma ne ustreza izbranim filtrom'
                 : 'No matches match your filters'}
           </div>
           <p className="text-sm text-[var(--mut)] max-w-lg mx-auto">
             {state.matches.length === 0
-              ? sl
-                ? 'Znova poženi Edge 1X2 skener na GitHubu (Actions → Run workflow) ali preklopi na DEMO za takojšen ogled vzorčnih tekem in Top 10 stavnic.'
-                : 'Re-run the Edge 1X2 scanner on GitHub Actions or switch to DEMO to preview sample fixtures and Top 10 bookmakers.'
+              ? state.scanSummary
+                ? sl
+                  ? `Pregledanih ${state.scanSummary.leaguesScanned ?? 8} lig (${state.scanSummary.fixtures24h ?? 0} tekem v naslednjih 24 h), prenesenih ${state.scanSummary.transferred ?? 0} kandidatov. Tekmo lahko kadarkoli ročno vneseš v analizator.`
+                  : `Scanned ${state.scanSummary.leaguesScanned ?? 8} leagues (${state.scanSummary.fixtures24h ?? 0} fixtures in next 24h), transferred ${state.scanSummary.transferred ?? 0} candidates. You can add any fixture manually in the analyzer.`
+                : sl
+                  ? 'V zadnjem prenosu za naslednjih 24 ur ni bilo tekem, ki bi ustrezale pogojem. Tekmo lahko kadarkoli ročno vneseš v analizator.'
+                  : 'No fixtures met the criteria in the last 24h scan. You can add any fixture manually in the analyzer.'
               : sl
                 ? 'Izklopi filter »Samo kvalificirane«, znižaj prag ali dodaj novo tekmo.'
                 : 'Disable Qualified Only, relax thresholds, or add a new fixture.'}
           </p>
           <div className="flex flex-wrap justify-center gap-2 pt-1">
-            {state.matches.length === 0 && source === 'live' && onSwitchToDemo && (
-              <button
-                type="button"
-                onClick={onSwitchToDemo}
-                className="px-4 py-2 rounded-xl border border-[var(--line2)] bg-[var(--panel2)] text-xs font-bold cursor-pointer hover:border-[var(--acc)]"
-              >
-                {sl ? 'Preklopi na DEMO vzorec' : 'Switch to DEMO sample'}
-              </button>
-            )}
             {filters.q && state.matches.length > 0 && (
               <button
                 type="button"
@@ -455,12 +447,20 @@ export const ScannerView: React.FC<ScannerViewProps> = ({
                         {m.home}
                       </div>
                       <div className="text-[11px] mono text-[var(--mut)]">
+                        {m.stats?.homeRank != null ? `#${m.stats.homeRank} · ${m.stats.homePts}t · ` : ''}
                         GD {m.gh > 0 ? `+${m.gh}` : m.gh}
                       </div>
                     </div>
 
-                    <div className="mono text-xs font-bold text-[var(--mut)] px-2.5 py-1 rounded-lg bg-[var(--panel2)] border border-[var(--line)]">
-                      VS
+                    <div className="text-center space-y-1">
+                      <div className="mono text-xs font-bold text-[var(--mut)] px-2.5 py-1 rounded-lg bg-[var(--panel2)] border border-[var(--line)]">
+                        VS
+                      </div>
+                      {m.stats?.matchday && (
+                        <div className="mono text-[10px] text-[var(--dim)]">
+                          {sl ? `${m.stats.matchday}. krog` : `MD ${m.stats.matchday}`}
+                        </div>
+                      )}
                     </div>
 
                     <div className="flex flex-col items-center text-center gap-1.5">
@@ -469,6 +469,7 @@ export const ScannerView: React.FC<ScannerViewProps> = ({
                         {m.away}
                       </div>
                       <div className="text-[11px] mono text-[var(--mut)]">
+                        {m.stats?.awayRank != null ? `#${m.stats.awayRank} · ${m.stats.awayPts}t · ` : ''}
                         GD {m.ga > 0 ? `+${m.ga}` : m.ga}
                       </div>
                     </div>
@@ -601,6 +602,8 @@ export const ScannerView: React.FC<ScannerViewProps> = ({
                       </p>
                     </div>
                   </details>
+
+                  <MatchDeepStats match={m} lang={lang} oddsFmt={oddsFmt} />
 
                   {/* Top-10 Bookmaker Odds Comparison (GoalCompound-style) */}
                   {(() => {

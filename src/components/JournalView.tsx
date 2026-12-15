@@ -4,6 +4,7 @@ import {
   BetResult,
   computeStats,
   EdgeState,
+  emptyLiveState,
   formatOdds,
   Lang,
   MK,
@@ -11,7 +12,6 @@ import {
   OddsFormat,
   parseOddsInput,
   round2,
-  seedDemoState,
   TAGS,
 } from '../lib/edgeEngine';
 import { formatDateTime, formatEur, STATUS_LABELS, TAG_LABELS } from '../lib/i18n';
@@ -488,10 +488,10 @@ export const JournalView: React.FC<JournalViewProps> = ({
             type="button"
             onClick={() => {
               if (armReset) {
-                onUpdateState(seedDemoState(), { resetAt: new Date().toISOString() });
+                onUpdateState(emptyLiveState(), { resetAt: new Date().toISOString() });
                 setArmReset(false);
                 setIoText('');
-                setIoMsg(sl ? 'Vzorčni podatki obnovljeni.' : 'Demo data restored.');
+                setIoMsg(sl ? 'Dnevnik je ponastavljen.' : 'Journal reset.');
               } else {
                 setArmReset(true);
               }
@@ -509,8 +509,8 @@ export const JournalView: React.FC<JournalViewProps> = ({
                   ? 'Klikni še enkrat za potrditev'
                   : 'Click again to confirm'
                 : sl
-                  ? 'Ponastavi na vzorčne podatke'
-                  : 'Reset to demo'}
+                  ? 'Ponastavi dnevnik'
+                  : 'Reset journal'}
             </span>
           </button>
         </div>

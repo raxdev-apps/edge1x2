@@ -13,9 +13,7 @@ import {
   TrendingUp,
 } from 'lucide-react';
 import {
-  BetRecord,
   computeStats,
-  DataSource,
   EdgeState,
   formatOdds,
   Lang,
@@ -33,12 +31,11 @@ interface LandingViewProps {
   lang: Lang;
   mode: 'dark' | 'light';
   oddsFmt: OddsFormat;
-  source: DataSource;
   glowOn: boolean;
   onToggleGlow: () => void;
   onToggleMode: () => void;
   onChangeLang: (l: Lang) => void;
-  onEnterApp: (tab?: 'home' | 'scanner' | 'analyzer' | 'journal' | 'results' | 'calculator', useDemo?: boolean) => void;
+  onEnterApp: (tab?: 'home' | 'scanner' | 'analyzer' | 'journal' | 'results' | 'calculator') => void;
 }
 
 export const LandingView: React.FC<LandingViewProps> = ({
@@ -183,7 +180,7 @@ export const LandingView: React.FC<LandingViewProps> = ({
             </button>
             <button
               type="button"
-              onClick={() => onEnterApp('analyzer', true)}
+              onClick={() => onEnterApp('analyzer')}
               className="px-6 py-3.5 rounded-2xl border border-[var(--line2)] bg-[var(--card)] font-bold text-sm sm:text-base text-[var(--txt)] hover:border-[var(--acc)] transition-colors inline-flex items-center gap-2 cursor-pointer whitespace-nowrap shrink-0"
             >
               <Play className="w-4 h-4 text-[var(--acc)]" />

@@ -1,16 +1,79 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#191B1E"/>
-      <stop offset="1" stop-color="#0E0F11"/>
+    <linearGradient id="bg" x1="6" y1="4" x2="58" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#17181B"/>
+      <stop offset="0.55" stop-color="#101114"/>
+      <stop offset="1" stop-color="#08090B"/>
     </linearGradient>
-    <linearGradient id="accent" x1="10" y1="8" x2="54" y2="56" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#FF9D47"/>
-      <stop offset="1" stop-color="#E05A00"/>
+    <radialGradient id="aura" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(32 28) rotate(90) scale(31)">
+      <stop offset="0" stop-color="#FF7A1A" stop-opacity="0.22"/>
+      <stop offset="0.65" stop-color="#C94B00" stop-opacity="0.06"/>
+      <stop offset="1" stop-color="#090A0C" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="rim" x1="6" y1="6" x2="58" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FF9A42" stop-opacity="0.72"/>
+      <stop offset="0.5" stop-color="#FF7A1A" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#B84400" stop-opacity="0.65"/>
     </linearGradient>
+    <linearGradient id="shieldL" x1="13" y1="11" x2="32" y2="54" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#28160B"/>
+      <stop offset="0.55" stop-color="#17100C"/>
+      <stop offset="1" stop-color="#0E0D0F"/>
+    </linearGradient>
+    <linearGradient id="shieldR" x1="32" y1="11" x2="51" y2="54" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#1D110A"/>
+      <stop offset="0.55" stop-color="#110D0C"/>
+      <stop offset="1" stop-color="#09090B"/>
+    </linearGradient>
+    <radialGradient id="shieldInnerGlow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(32 29) rotate(90) scale(23)">
+      <stop offset="0" stop-color="#FF7A1A" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#0C0D10" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="shieldStroke" x1="15" y1="10" x2="49" y2="54" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFB26B"/>
+      <stop offset="0.45" stop-color="#FF7A1A"/>
+      <stop offset="1" stop-color="#CC4D00"/>
+    </linearGradient>
+    <linearGradient id="txtGrad" x1="32" y1="25" x2="32" y2="39" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="0.78" stop-color="#F7EFE8"/>
+      <stop offset="1" stop-color="#FFD8B8"/>
+    </linearGradient>
+    <pattern id="shieldTex" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="4" stroke="#FF8A2E" stroke-opacity="0.09" stroke-width="1"/>
+      <line x1="2" y1="0" x2="2" y2="4" stroke="#000000" stroke-opacity="0.35" stroke-width="1"/>
+    </pattern>
+    <clipPath id="shieldClip">
+      <path d="M32 10.5L50.5 18V32.2C50.5 43.1 42.5 50.9 32 54.6C21.5 50.9 13.5 43.1 13.5 32.2V18L32 10.5Z"/>
+    </clipPath>
   </defs>
+
+  <!-- Dark Obsidian Squircle Tile + Orange Rim -->
   <rect width="64" height="64" rx="16" fill="url(#bg)"/>
-  <rect x="1.5" y="1.5" width="61" height="61" rx="14.5" stroke="#FF7A1A" stroke-opacity="0.4" stroke-width="1.5"/>
-  <path d="M32 10L50 18.5V33C50 43.2 42.2 50.6 32 54C21.8 50.6 14 43.2 14 33V18.5L32 10Z" fill="url(#accent)" fill-opacity="0.16" stroke="url(#accent)" stroke-width="2.4" stroke-linejoin="round"/>
-  <text x="32" y="37" text-anchor="middle" fill="#F4F4F5" font-family="system-ui,-apple-system,sans-serif" font-weight="800" font-size="14" letter-spacing="-0.4">1X2</text>
+  <rect width="64" height="64" rx="16" fill="url(#aura)"/>
+  <rect x="1.2" y="1.2" width="61.6" height="61.6" rx="14.8" stroke="url(#rim)" stroke-width="1.6"/>
+
+  <!-- Dark Textured Shield Interior -->
+  <g clip-path="url(#shieldClip)">
+    <path d="M32 10.5L13.5 18V32.2C13.5 43.1 21.5 50.9 32 54.6V10.5Z" fill="url(#shieldL)"/>
+    <path d="M32 10.5L50.5 18V32.2C50.5 43.1 42.5 50.9 32 54.6V10.5Z" fill="url(#shieldR)"/>
+    <rect x="12" y="10" width="40" height="46" fill="url(#shieldTex)"/>
+    <rect x="12" y="10" width="40" height="46" fill="url(#shieldInnerGlow)"/>
+  </g>
+
+  <!-- Crisp Signal Orange Shield Frame + Inner Hairline -->
+  <path d="M32 10.5L50.5 18V32.2C50.5 43.1 42.5 50.9 32 54.6C21.5 50.9 13.5 43.1 13.5 32.2V18L32 10.5Z" stroke="url(#shieldStroke)" stroke-width="2.8" stroke-linejoin="round"/>
+  <path d="M32 14.5L46.8 20.4V32C46.8 40.3 40.3 46.6 32 49.8C23.7 46.6 17.2 40.3 17.2 32V20.4L32 14.5Z" stroke="#FF8A2E" stroke-opacity="0.22" stroke-width="1" stroke-linejoin="round"/>
+
+  <!-- Crisp 1X2 Drop Shadow & Emblem -->
+  <g transform="translate(0 1.2)" fill="#000000" opacity="0.82">
+    <path d="M18.6 28.1L21.5 25.5H23.6V38.6H21.0V28.9L19.3 30.2Z"/>
+    <path d="M26.6 25.5H29.7L31.5 29.6L33.3 25.5H36.4L33.2 32L36.6 38.6H33.5L31.5 34.2L29.5 38.6H26.4L29.8 32Z"/>
+    <path d="M38.3 29.5C38.3 27.0 39.7 25.3 42.0 25.3C44.3 25.3 45.6 26.8 45.6 29.0C45.6 31.1 44.3 32.4 42.2 34.3L40.6 35.7L40.4 36.2H45.6V38.6H37.9V36.5L41.4 32.9C42.7 31.5 43.1 30.5 43.1 29.3C43.1 28.2 42.6 27.6 41.8 27.6C41.0 27.6 40.6 28.3 40.6 29.5H38.3Z"/>
+  </g>
+  <g fill="url(#txtGrad)">
+    <path d="M18.6 28.1L21.5 25.5H23.6V38.6H21.0V28.9L19.3 30.2Z"/>
+    <path d="M26.6 25.5H29.7L31.5 29.6L33.3 25.5H36.4L33.2 32L36.6 38.6H33.5L31.5 34.2L29.5 38.6H26.4L29.8 32Z"/>
+    <path d="M38.3 29.5C38.3 27.0 39.7 25.3 42.0 25.3C44.3 25.3 45.6 26.8 45.6 29.0C45.6 31.1 44.3 32.4 42.2 34.3L40.6 35.7L40.4 36.2H45.6V38.6H37.9V36.5L41.4 32.9C42.7 31.5 43.1 30.5 43.1 29.3C43.1 28.2 42.6 27.6 41.8 27.6C41.0 27.6 40.6 28.3 40.6 29.5H38.3Z"/>
+  </g>
 </svg>
