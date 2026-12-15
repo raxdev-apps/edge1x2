@@ -68,11 +68,11 @@ jobs:
           node scripts/run.mjs "$MODE"
 
       - name: Commit updated data.json
-        if: github.event_name != 'push'
-        run: |
-          git config user.name "edge1x2-bot"
-          git config user.email "edge1x2-bot@users.noreply.github.com"
-          if ! git diff --quiet public/data.json; then
+        if ! git diff --quiet public/data.json; then
+            git stash push -m "edge-data" public/data.json
+            git pull --rebase origin main
+            git checkout stash@{0} -- public/data.json
+            git stash drop || true
             git add public/data.json
             git commit -m "data: posodobitev $(date -u +%Y-%m-%dT%H:%MZ)"
             git push
