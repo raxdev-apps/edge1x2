@@ -129,74 +129,85 @@ export const EdgeLogo: React.FC<{ size?: number }> = ({ size = 40 }) => {
         width: size,
         height: size,
         borderRadius: Math.round(size * 0.25),
-        boxShadow: '0 8px 20px -8px rgba(255,122,26,0.48), 0 2px 6px rgba(0,0,0,0.45)',
+        boxShadow: '0 8px 20px -8px rgba(255,122,26,0.42), 0 2px 6px rgba(0,0,0,0.55)',
       }}
     >
       <svg viewBox="0 0 64 64" width={size} height={size} fill="none" aria-hidden="true">
         <defs>
           <linearGradient id={`${uid}-bg`} x1="6" y1="4" x2="58" y2="60" gradientUnits="userSpaceOnUse">
-            <stop offset="0" stopColor="#28160C" />
-            <stop offset="0.52" stopColor="#131316" />
-            <stop offset="1" stopColor="#09090B" />
+            <stop offset="0" stopColor="#17181B" />
+            <stop offset="0.55" stopColor="#101114" />
+            <stop offset="1" stopColor="#08090B" />
           </linearGradient>
-          <radialGradient id={`${uid}-aura`} cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(32 25) rotate(90) scale(34)">
-            <stop offset="0" stopColor="#FF8A2E" stopOpacity="0.54" />
-            <stop offset="0.55" stopColor="#E05A00" stopOpacity="0.20" />
-            <stop offset="1" stopColor="#0E0F11" stopOpacity="0" />
+          <radialGradient id={`${uid}-aura`} cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(32 28) rotate(90) scale(31)">
+            <stop offset="0" stopColor="#FF7A1A" stopOpacity="0.22" />
+            <stop offset="0.65" stopColor="#C94B00" stopOpacity="0.06" />
+            <stop offset="1" stopColor="#090A0C" stopOpacity="0" />
           </radialGradient>
-          <linearGradient id={`${uid}-rim`} x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
-            <stop offset="0" stopColor="#FFB570" stopOpacity="0.48" />
-            <stop offset="0.5" stopColor="#FF7A1A" stopOpacity="0.30" />
-            <stop offset="1" stopColor="#A83E00" stopOpacity="0.38" />
+          <linearGradient id={`${uid}-rim`} x1="6" y1="6" x2="58" y2="58" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stopColor="#FF9A42" stopOpacity="0.72" />
+            <stop offset="0.5" stopColor="#FF7A1A" stopOpacity="0.55" />
+            <stop offset="1" stopColor="#B84400" stopOpacity="0.65" />
           </linearGradient>
           <linearGradient id={`${uid}-shieldL`} x1="13" y1="11" x2="32" y2="54" gradientUnits="userSpaceOnUse">
-            <stop offset="0" stopColor="#FF973D" stopOpacity="0.56" />
-            <stop offset="0.5" stopColor="#E05A00" stopOpacity="0.36" />
-            <stop offset="1" stopColor="#7A2800" stopOpacity="0.46" />
+            <stop offset="0" stopColor="#28160B" />
+            <stop offset="0.55" stopColor="#17100C" />
+            <stop offset="1" stopColor="#0E0D0F" />
           </linearGradient>
           <linearGradient id={`${uid}-shieldR`} x1="32" y1="11" x2="51" y2="54" gradientUnits="userSpaceOnUse">
-            <stop offset="0" stopColor="#E05A00" stopOpacity="0.38" />
-            <stop offset="0.55" stopColor="#9A3600" stopOpacity="0.42" />
-            <stop offset="1" stopColor="#4A1700" stopOpacity="0.60" />
+            <stop offset="0" stopColor="#1D110A" />
+            <stop offset="0.55" stopColor="#110D0C" />
+            <stop offset="1" stopColor="#09090B" />
           </linearGradient>
-          <linearGradient id={`${uid}-shieldGloss`} x1="32" y1="12" x2="32" y2="30" gradientUnits="userSpaceOnUse">
-            <stop offset="0" stopColor="#FFD6A8" stopOpacity="0.24" />
-            <stop offset="1" stopColor="#FF7A1A" stopOpacity="0" />
-          </linearGradient>
+          <radialGradient id={`${uid}-shieldGlow`} cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(32 29) rotate(90) scale(23)">
+            <stop offset="0" stopColor="#FF7A1A" stopOpacity="0.22" />
+            <stop offset="1" stopColor="#0C0D10" stopOpacity="0" />
+          </radialGradient>
           <linearGradient id={`${uid}-shieldStroke`} x1="15" y1="10" x2="49" y2="54" gradientUnits="userSpaceOnUse">
-            <stop offset="0" stopColor="#FFD4A3" />
-            <stop offset="0.45" stopColor="#FF7E1F" />
-            <stop offset="1" stopColor="#B84200" />
+            <stop offset="0" stopColor="#FFB26B" />
+            <stop offset="0.45" stopColor="#FF7A1A" />
+            <stop offset="1" stopColor="#CC4D00" />
           </linearGradient>
           <linearGradient id={`${uid}-txtGrad`} x1="32" y1="25" x2="32" y2="39" gradientUnits="userSpaceOnUse">
             <stop offset="0" stopColor="#FFFFFF" />
-            <stop offset="0.72" stopColor="#FFF2E6" />
-            <stop offset="1" stopColor="#FFD0A6" />
+            <stop offset="0.78" stopColor="#F7EFE8" />
+            <stop offset="1" stopColor="#FFD8B8" />
           </linearGradient>
+          <pattern id={`${uid}-tex`} width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <line x1="0" y1="0" x2="0" y2="4" stroke="#FF8A2E" strokeOpacity="0.09" strokeWidth="1" />
+            <line x1="2" y1="0" x2="2" y2="4" stroke="#000000" strokeOpacity="0.35" strokeWidth="1" />
+          </pattern>
+          <clipPath id={`${uid}-clip`}>
+            <path d="M32 10.5L50.5 18V32.2C50.5 43.1 42.5 50.9 32 54.6C21.5 50.9 13.5 43.1 13.5 32.2V18L32 10.5Z" />
+          </clipPath>
         </defs>
 
         <rect width="64" height="64" rx="16" fill={`url(#${uid}-bg)`} />
         <rect width="64" height="64" rx="16" fill={`url(#${uid}-aura)`} />
-        <rect x="1.1" y="1.1" width="61.8" height="61.8" rx="14.9" stroke={`url(#${uid}-rim)`} strokeWidth="1.4" />
+        <rect x="1.2" y="1.2" width="61.6" height="61.6" rx="14.8" stroke={`url(#${uid}-rim)`} strokeWidth="1.6" />
 
-        <path d="M32 10L13 17.6V32.2C13 43.4 21.2 51.4 32 55.2V10Z" fill={`url(#${uid}-shieldL)`} />
-        <path d="M32 10L51 17.6V32.2C51 43.4 42.8 51.4 32 55.2V10Z" fill={`url(#${uid}-shieldR)`} />
-        <path d="M32 13L47.5 19.2V26.2C40.5 23.8 23.5 23.8 16.5 26.8V19.2L32 13Z" fill={`url(#${uid}-shieldGloss)`} />
+        <g clipPath={`url(#${uid}-clip)`}>
+          <path d="M32 10.5L13.5 18V32.2C13.5 43.1 21.5 50.9 32 54.6V10.5Z" fill={`url(#${uid}-shieldL)`} />
+          <path d="M32 10.5L50.5 18V32.2C50.5 43.1 42.5 50.9 32 54.6V10.5Z" fill={`url(#${uid}-shieldR)`} />
+          <rect x="12" y="10" width="40" height="46" fill={`url(#${uid}-tex)`} />
+          <rect x="12" y="10" width="40" height="46" fill={`url(#${uid}-shieldGlow)`} />
+        </g>
+
         <path
-          d="M32 10L51 17.6V32.2C51 43.4 42.8 51.4 32 55.2C21.2 51.4 13 43.4 13 32.2V17.6L32 10Z"
+          d="M32 10.5L50.5 18V32.2C50.5 43.1 42.5 50.9 32 54.6C21.5 50.9 13.5 43.1 13.5 32.2V18L32 10.5Z"
           stroke={`url(#${uid}-shieldStroke)`}
-          strokeWidth="2.7"
+          strokeWidth="2.8"
           strokeLinejoin="round"
         />
         <path
-          d="M32 14L47 20V32C47 40.6 40.5 47.1 32 50.4C23.5 47.1 17 40.6 17 32V20L32 14Z"
-          stroke="#FFC078"
-          strokeOpacity="0.24"
+          d="M32 14.5L46.8 20.4V32C46.8 40.3 40.3 46.6 32 49.8C23.7 46.6 17.2 40.3 17.2 32V20.4L32 14.5Z"
+          stroke="#FF8A2E"
+          strokeOpacity="0.22"
           strokeWidth="1"
           strokeLinejoin="round"
         />
 
-        <g transform="translate(0 1.2)" fill="#240B00" opacity="0.72">
+        <g transform="translate(0 1.2)" fill="#000000" opacity="0.82">
           <path d="M18.6 28.1L21.5 25.5H23.6V38.6H21.0V28.9L19.3 30.2Z" />
           <path d="M26.6 25.5H29.7L31.5 29.6L33.3 25.5H36.4L33.2 32L36.6 38.6H33.5L31.5 34.2L29.5 38.6H26.4L29.8 32Z" />
           <path d="M38.3 29.5C38.3 27.0 39.7 25.3 42.0 25.3C44.3 25.3 45.6 26.8 45.6 29.0C45.6 31.1 44.3 32.4 42.2 34.3L40.6 35.7L40.4 36.2H45.6V38.6H37.9V36.5L41.4 32.9C42.7 31.5 43.1 30.5 43.1 29.3C43.1 28.2 42.6 27.6 41.8 27.6C41.0 27.6 40.6 28.3 40.6 29.5H38.3Z" />
