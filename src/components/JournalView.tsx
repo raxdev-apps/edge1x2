@@ -4,10 +4,10 @@ import {
   BetResult,
   computeStats,
   EdgeState,
-  emptyLiveState,
   formatOdds,
   Lang,
   MK,
+  MODEL_VERSION,
   num,
   OddsFormat,
   parseOddsInput,
@@ -99,7 +99,7 @@ export const JournalView: React.FC<JournalViewProps> = ({
         x.pm ?? '',
         x.evAdj ?? '',
         x.sc ?? '',
-        x.modelVersion ?? '1.0.0',
+        x.modelVersion ?? MODEL_VERSION,
       ].join(';')
     );
     const csv = [header, ...rows].join('\n');
@@ -147,10 +147,15 @@ export const JournalView: React.FC<JournalViewProps> = ({
           evAdj: num(x.evAdj),
           edge: num(x.edge),
           sc: num(x.sc),
-          modelVersion: String(x.modelVersion || '1.0.0'),
+          score: typeof x.score === 'string' ? x.score : undefined,
+          oddsType: x.oddsType === 'fair' || x.oddsType === 'bookmaker' ? x.oddsType : undefined,
+          modelVersion: String(x.modelVersion || MODEL_VERSION),
         })),
+        modelBets: Array.isArray(d.modelBets) ? d.modelBets : state.modelBets,
         months: d.months || {},
-        updated: d.updated || new Date().toISOString(),
+        updated: d.updated || state.updated || new Date().toISOString(),
+        scanSummary: state.scanSummary,
+        updateLog: state.updateLog,
       };
       onUpdateState(normalized);
       setIoMsg(sl ? 'Podatki uspešno uvoženi.' : 'Data imported successfully.');
@@ -173,12 +178,12 @@ export const JournalView: React.FC<JournalViewProps> = ({
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[var(--txt)]">
-            {sl ? 'Dnevnik stav in denarnica' : 'Betting Journal & Wallet'}
+            {sl ? 'Tvoj dnevnik stav in denarnica' : 'Your Betting Journal & Wallet'}
           </h2>
-          <p className="text-sm text-[var(--mut)] mt-0.5">
+          <p className="text-sm text-[var(--mut)] mt-0.5 max-w-3xl leading-relaxed">
             {sl
-              ? 'Spremljanje bankrolla, 1R enote, CLV zaključnih kvot in izvoz kalibracijskih zapisov.'
-              : 'Track bankroll, 1R unit size, CLV closing odds, and export calibration logs.'}
+              ? 'Osebna evidenca tvojih stav in bankrolla – vsak igralec začne s praznim dnevnikom in beleži svoje stave neodvisno (samodejna evidenca sistema je v zavihku Rezultati).'
+              : 'Your private betting ledger and bankroll — every new player starts empty and tracks bets independently (the automatic system record lives in Results).'}
           </p>
         </div>
       </div>
@@ -241,10 +246,10 @@ export const JournalView: React.FC<JournalViewProps> = ({
         </div>
 
         {visibleBets.length === 0 ? (
-          <p className="text-sm text-[var(--mut)] py-6 text-center">
+          <p className="text-sm text-[var(--mut)] py-6 text-center max-w-lg mx-auto leading-relaxed">
             {sl
-              ? 'Dnevnik je prazen. Dodaj stavo s kartice v zavihku Kandidati ali Analiza.'
-              : 'Your journal is empty. Log a bet from Candidates or Analyzer.'}
+              ? 'Tvoj osebni dnevnik je trenutno prazen. Ko v zavihku Kandidati ali Analiza klikneš »Zabeleži stavo« ali »Spremljaj«, se bo zapisala tukaj v tvojo denarnico.'
+              : 'Your personal journal is currently empty. When you click "Log bet" or "Track" in Candidates or Analyzer, it will appear here in your private wallet.'}
           </p>
         ) : (
           <div className="divide-y divide-[var(--line)]">
@@ -257,6 +262,9 @@ export const JournalView: React.FC<JournalViewProps> = ({
                     <div className="min-w-0">
                       <div className="flex items-center gap-2 flex-wrap">
                         <b className="text-sm sm:text-base text-[var(--txt)]">{b.name}</b>
+                        {b.score && (
+                          <span className="mono text-xs font-bold text-[var(--soft)]">{b.score}</span>
+                        )}
                         <span className="text-xs mono font-bold text-[var(--amber)]">
                           {b.k} @ {formatOdds(b.odds, oddsFmt)}
                         </span>
@@ -346,7 +354,7 @@ export const JournalView: React.FC<JournalViewProps> = ({
                       </span>
                     )}
                     <span className="text-[var(--dim)] ml-auto mono text-[11px]">
-                      {b.modelVersion || '1.0.0'}
+                      v{b.modelVersion || MODEL_VERSION}
                     </span>
                   </div>
                 </div>
@@ -488,10 +496,19 @@ export const JournalView: React.FC<JournalViewProps> = ({
             type="button"
             onClick={() => {
               if (armReset) {
-                onUpdateState(emptyLiveState(), { resetAt: new Date().toISOString() });
+                onUpdateState(
+                  {
+                    ...state,
+                    start: 1000,
+                    unit: 1,
+                    bets: [],
+                    months: {},
+                  },
+                  { resetAt: new Date().toISOString() }
+                );
                 setArmReset(false);
                 setIoText('');
-                setIoMsg(sl ? 'Dnevnik je ponastavljen.' : 'Journal reset.');
+                setIoMsg(sl ? 'Osebni dnevnik je ponastavljen.' : 'Personal journal reset.');
               } else {
                 setArmReset(true);
               }

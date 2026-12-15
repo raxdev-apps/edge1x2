@@ -125,38 +125,63 @@ export function extractWalletFromState(
 }
 
 export function mergeFeedWithWallet(feed: EdgeState, wallet: UserWallet | null): EdgeState {
-  if (!wallet) return ensureMonthBucket(feed);
+  const publicModelBets = Array.isArray(feed.modelBets) ? feed.modelBets : [];
+
+  // New player: starts with a clean, empty personal wallet & journal (bets: [])
+  if (!wallet) {
+    return ensureMonthBucket({
+      ...feed,
+      start: 1000,
+      unit: 1,
+      bets: [],
+      modelBets: publicModelBets,
+      months: {},
+    });
+  }
 
   const customIds = new Set(wallet.customMatches.map((m) => m.id));
   const deletedMatchIds = new Set(wallet.deletedMatchIds || []);
-  const deletedBetIds = new Set(wallet.deletedBetIds || []);
 
   const mergedMatches = [
     ...wallet.customMatches,
     ...feed.matches.filter((m) => !customIds.has(m.id) && !deletedMatchIds.has(m.id)),
   ];
 
-  // Start from user's saved bets, and reflect automated settlements from feed if still pending locally
-  const feedBetMap = new Map(feed.bets.map((b) => [b.id, b]));
-  const userBetIds = new Set(wallet.bets.map((b) => b.id));
+  // Auto-settle any pending personal bet whose fixture (fd) + market (k) has finished in feed.modelBets
+  const settledByFd = new Map<string, BetRecord>();
+  const settledById = new Map<string, BetRecord>();
+  for (const mb of publicModelBets) {
+    settledById.set(mb.id, mb);
+    if (mb.fd != null && mb.res !== 'pending') {
+      settledByFd.set(`${mb.fd}:${mb.k}`, mb);
+    }
+  }
+
   const updatedUserBets = wallet.bets.map((b) => {
-    const fb = feedBetMap.get(b.id);
-    if (fb && b.res === 'pending' && fb.res !== 'pending') {
-      return { ...b, res: fb.res, settledMonth: fb.settledMonth, closing: fb.closing ?? b.closing };
+    if (b.res !== 'pending') return b;
+    const matchById = settledById.get(b.id);
+    const matchByFd = b.fd != null ? settledByFd.get(`${b.fd}:${b.k}`) : undefined;
+    const settled = matchById && matchById.res !== 'pending' ? matchById : matchByFd;
+    if (settled && settled.res !== 'pending') {
+      return {
+        ...b,
+        res: settled.res,
+        score: settled.score ?? b.score,
+        settledMonth: settled.settledMonth || new Date().toISOString().slice(0, 7),
+        closing: settled.closing ?? b.closing,
+      };
     }
     return b;
   });
-
-  // Include newly published feed bets not yet seen or explicitly deleted
-  const newFeedBets = feed.bets.filter((b) => !userBetIds.has(b.id) && !deletedBetIds.has(b.id));
 
   return ensureMonthBucket({
     ...feed,
     start: wallet.start,
     unit: wallet.unit,
-    months: Object.keys(wallet.months).length ? wallet.months : feed.months,
+    months: Object.keys(wallet.months).length ? wallet.months : {},
     matches: mergedMatches,
-    bets: [...updatedUserBets, ...newFeedBets],
+    bets: updatedUserBets,
+    modelBets: publicModelBets,
   });
 }
 
@@ -177,7 +202,7 @@ export function initRxCloud(): void {
       const w = safeJson<UserWallet>(snap[WALLET_KEY]);
       if (!w) return true;
       if (w.resetAt) return false;
-      return !Array.isArray(w.bets);
+      return (!Array.isArray(w.bets) || w.bets.length === 0) && (!Array.isArray(w.customMatches) || w.customMatches.length === 0) && w.start === 1000 && w.unit === 1;
     },
     describe: (snap) => {
       const w = safeJson<UserWallet>(snap[WALLET_KEY]);
@@ -189,6 +214,7 @@ export function initRxCloud(): void {
         maxPicks: 5,
         matches: w.customMatches || [],
         bets: w.bets || [],
+        modelBets: [],
         months: w.months || {},
       };
       const bal = round2(computeBankroll(fakeState));

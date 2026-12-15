@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-const MODEL_VERSION = '1.0.0';
+const MODEL_VERSION = '2.9.0';
 const resolveDataPath = (name) => {
   const inPublic = path.join('public', name);
   if (fs.existsSync(inPublic)) return inPublic;
@@ -16,15 +16,14 @@ const mode = process.argv[2] || 'morning';
 const {
   PROPLINE_API_KEY: PK = '',
   FOOTBALL_DATA_KEY: FK = '',
-  ODDS_API_KEY: OK = '',
 } = process.env;
 
 if (!FK) {
   console.log('FOOTBALL_DATA_KEY še ni nastavljen, preskakujem.');
   process.exit(0);
 }
-if (mode === 'morning' && !PK && !OK) {
-  console.log('PROPLINE_API_KEY (ali rezervni ODDS_API_KEY) še ni nastavljen, preskakujem jutranji sken.');
+if (mode === 'morning' && !PK) {
+  console.log('PROPLINE_API_KEY še ni nastavljen, preskakujem jutranji sken.');
   process.exit(0);
 }
 
@@ -177,34 +176,86 @@ const unwrapEvents = (res) => {
   return [];
 };
 
+// Filter izključno za evropske in britanske (EU/UK) stavnice — izloči ameriške/Vegas/AU stavnice
+const BLOCKED_US_AU_BOOKS = [
+  'betmgm', 'mgm', 'vegas', 'draftkings', 'fanduel', 'caesars', 'betrivers', 'pointsbet',
+  'bovada', 'betus', 'mybookie', 'betonline', 'lowvig', 'wynnbet', 'barstool', 'espnbet',
+  'hardrock', 'fliff', 'fanatics', 'superbook', 'circa', 'betanysports', 'sugarhouse',
+  'foxbet', 'twinspires', 'sisportsbook', 'ballybet', 'playup', 'sportsbet', 'tab', 'neds',
+  'bluebet', 'topsport', 'boom', 'playr', 'underdog', 'prizepicks', 'kalshi', 'polymarket',
+  'novig', 'prophetx', 'rebet', 'thrillzz', 'betparx', 'betfred_us', 'tipico_us',
+  'unibet_us', 'williamhill_us', 'bet365_us', 'betway_us', 'ladbrokes_au', 'unibet_au',
+  'betfair_ex_au', 'pointsbetau', 'betr', 'dabble', 'bookmaker_eu_us', 'heritage', 'gtbets',
+];
+
+const ALLOWED_EU_UK_BOOKS = [
+  'pinnacle', 'bet365', 'williamhill', 'unibet', 'betfair', 'marathonbet', '1xbet', 'onexbet',
+  'betsson', 'nordicbet', 'bwin', '888sport', 'sport888', 'tipico', 'betclic', 'winamax',
+  'coolbet', 'matchbook', 'smarkets', 'paddypower', 'skybet', 'coral', 'ladbrokes', 'betway',
+  'betvictor', 'boylesports', 'virginbet', 'livescorebet', 'casumo', 'leovegas', 'grosvenor',
+  'kwiff', 'netbet', 'parimatch', 'betfred', 'betuk', 'mrgreen', 'betano', 'superbet',
+  'admiral', 'fortuna', 'tipsport', 'efbet', 'favbet', '22bet', 'melbet', 'codere', 'sisal',
+  'snai', 'eurobet', 'goldbet', 'lottomatica', 'pmu', 'fdj', 'parionssport', 'zebet',
+  'interwetten', 'stoiximan', 'novibet', 'mozzart', 'meridianbet', 'maxbet', 'betathome',
+  'sportium', 'luckia', 'kirolbet', 'versus', 'suprabets', 'expekt', 'betsafe', 'rizk',
+  'comeon', 'paf', 'veikkaus', 'svenskaspel', 'atg', 'norsktipping', 'danskespil', 'toto',
+  'hollandcasino', 'circus', 'betcity', 'starsports', 'tote', 'spreadex', 'quinnbet',
+  'midnite', 'akbets', 'fitzdares', 'sbk', '10bet', 'dafabet', 'vbet', 'tonybet', 'ivibet',
+  'rabona', 'fezbet', 'sportaza', 'powbet', 'wazamba', 'mystake', 'stake', 'cloudbet',
+  'betwinner', 'linebet', 'megapari', 'mostbet', 'sportingbet', 'betonline_eu', 'bet99',
+  'betnacional', 'betsson_eu', 'unibet_nl', 'unibet_se', 'unibet_fr', 'unibet_it', 'unibet_uk',
+  'unibet_eu', 'winamax_fr', 'winamax_de', 'betclic_fr', 'betfair_ex_eu', 'betfair_ex_uk',
+  'betfair_sb_uk', 'williamhill_uk', 'tipico_de', 'paddypower_uk',
+];
+
+function isAllowedEuUkBookmaker(bk) {
+  const rawKey = String(bk?.key || '').toLowerCase().trim();
+  const rawTitle = String(bk?.title || '').toLowerCase().trim();
+  const normKey = rawKey.replace(/[^a-z0-9]/g, '');
+  const normTitle = rawTitle.replace(/[^a-z0-9]/g, '');
+  const region = String(bk?.region || bk?.country || '').toLowerCase().trim();
+
+  if (region && !['eu', 'uk', 'gb', 'europe'].includes(region)) return false;
+  if (rawKey.endsWith('_us') || rawKey.endsWith('_au') || rawTitle.includes('(us)') || rawTitle.includes('(au)')) {
+    return false;
+  }
+  for (const bad of BLOCKED_US_AU_BOOKS) {
+    const nb = bad.replace(/[^a-z0-9]/g, '');
+    if (rawKey === bad || normKey === nb || normKey.includes(nb) || normTitle.includes(nb)) {
+      return false;
+    }
+  }
+  if (region && ['eu', 'uk', 'gb', 'europe'].includes(region)) return true;
+  return ALLOWED_EU_UK_BOOKS.some((ok) => {
+    const nk = ok.replace(/[^a-z0-9]/g, '');
+    return rawKey === ok || normKey === nk || normKey.startsWith(nk) || normTitle.includes(nk);
+  });
+}
+
 async function fetchOddsEvents(sportKey) {
-  if (PK) {
-    const hdrs = { Authorization: `Bearer ${PK}`, 'X-API-Key': PK };
-    for (const url of [
-      `https://api.prop-line.com/v1/sports/${sportKey}/odds?markets=h2h&oddsFormat=decimal`,
-      `https://api.prop-line.com/v1/sports/${sportKey}/odds?markets=h2h`,
-    ]) {
+  if (!PK) return { events: [], source: 'PropLine (EU)' };
+  const hdrs = { Authorization: `Bearer ${PK}`, 'X-API-Key': PK };
+  const primaryUrl = `https://api.prop-line.com/v1/sports/${sportKey}/odds?regions=eu&markets=h2h&oddsFormat=decimal`;
+  try {
+    const res = await get(primaryUrl, hdrs);
+    return { events: unwrapEvents(res), source: 'PropLine (EU)' };
+  } catch (e) {
+    const msg = String(e?.message || '');
+    console.log('PropLine napaka:', sportKey, msg);
+    // Fallback samo če API zavrne parameter regions=eu (400/422), sicer ne trošimo dodatnih klicev
+    if (msg.startsWith('400 ') || msg.startsWith('422 ')) {
       try {
-        const res = await get(url, hdrs);
-        const events = unwrapEvents(res);
-        if (events.length) return { events, source: 'PropLine' };
-      } catch (e) {
-        console.log('PropLine napaka:', sportKey, e.message);
+        const res = await get(
+          `https://api.prop-line.com/v1/sports/${sportKey}/odds?markets=h2h&oddsFormat=decimal`,
+          hdrs
+        );
+        return { events: unwrapEvents(res), source: 'PropLine (EU)' };
+      } catch (e2) {
+        console.log('PropLine fallback napaka:', sportKey, e2.message);
       }
     }
   }
-  if (OK) {
-    try {
-      const res = await get(
-        `https://api.the-odds-api.com/v4/sports/${sportKey}/odds?apiKey=${OK}&regions=eu&markets=h2h&oddsFormat=decimal`
-      );
-      const events = unwrapEvents(res);
-      if (events.length) return { events, source: 'The Odds API' };
-    } catch (e) {
-      console.log('Odds API napaka:', sportKey, e.message);
-    }
-  }
-  return { events: [], source: PK ? 'PropLine' : 'The Odds API' };
+  return { events: [], source: 'PropLine (EU)' };
 }
 
 let D = fs.existsSync(dataPath) ? read(dataPath) : {};
@@ -270,11 +321,13 @@ for (const b of pendingBets) {
       k: b.k,
       result: 'void',
       r: 0,
+      trackedOnly: Boolean(b.trackedOnly),
     });
   } else if (m.status === 'FINISHED') {
     const { home: h, away: a } = m.score.fullTime;
     if (h != null && a != null) {
       b.res = { '1': h > a, '2': a > h, '1X': h >= a, X2: a >= h }[b.k] ? 'won' : 'lost';
+      b.score = `${h}–${a}`;
       b.settledMonth = new Date().toISOString().slice(0, 7);
       settledNow++;
       const rNet = b.res === 'won' ? +(b.R * (b.odds - 1)).toFixed(2) : +(-b.R).toFixed(2);
@@ -288,6 +341,7 @@ for (const b of pendingBets) {
         score: `${h}–${a}`,
         result: b.res,
         r: rNet,
+        trackedOnly: Boolean(b.trackedOnly),
       });
     }
   }
@@ -548,8 +602,9 @@ if (mode === 'morning') {
   const now = Date.now();
   const HORIZON_MS = 864e5;
   const scannedMatches = [];
-  let usedSource = PK ? 'PropLine' : 'The Odds API';
-  const diag = { leaguesWithFixtures: 0, fixtures: 0, oddsEvents: 0, noMatch: 0, noBooks: 0, shortForm: 0 };
+  const noOddsFormMatches = [];
+  let usedSource = 'PropLine (EU)';
+  const diag = { leaguesWithFixtures: 0, fixtures: 0, oddsEvents: 0, noMatch: 0, noBooks: 0, shortForm: 0, filteredNonEuBooks: 0 };
 
   const tablesByLeague = {};
 
@@ -571,21 +626,48 @@ if (mode === 'morning') {
     if (source) usedSource = source;
     diag.oddsEvents += ev.length;
     if (!ev.length) {
-      console.log('Brez dogodkov kvot za ligo:', c, SPORT[c]);
-      continue;
+      console.log('Brez dogodkov kvot za ligo (spremljanje po pošteni kvoti):', c, SPORT[c]);
     }
 
     for (const m of next) {
-      const e = ev
-        .filter((evItem) => Math.abs(Date.parse(evItem.commence_time) - Date.parse(m.utcDate)) < 72e5)
-        .map((evItem) => ({
-          e: evItem,
-          n: Math.min(sim(evItem.home_team, m.homeTeam.name), sim(evItem.away_team, m.awayTeam.name)),
-        }))
-        .sort((a, b) => b.n - a.n)[0];
+      const h = m.homeTeam.id;
+      const a = m.awayTeam.id;
+      const F = [form(fd[c], h), form(fd[c], h, 'home'), form(fd[c], a), form(fd[c], a, 'away')];
+      if (F.some((f) => f.s.length < 4)) {
+        diag.shortForm++;
+        continue;
+      }
+
+      const baseMatch = {
+        id: 'f' + m.id,
+        fd: m.id,
+        lc: c,
+        lg: m.competition.name,
+        home: m.homeTeam.shortName || m.homeTeam.name,
+        away: m.awayTeam.shortName || m.awayTeam.name,
+        t: m.utcDate,
+        h: F[0].s,
+        hs: F[1].s,
+        a: F[2].s,
+        as: F[3].s,
+        gh: F[0].gd,
+        ga: F[2].gd,
+      };
+
+      const e = ev.length
+        ? ev
+            .filter((evItem) => Math.abs(Date.parse(evItem.commence_time) - Date.parse(m.utcDate)) < 72e5)
+            .map((evItem) => ({
+              e: evItem,
+              n: Math.min(sim(evItem.home_team, m.homeTeam.name), sim(evItem.away_team, m.awayTeam.name)),
+            }))
+            .sort((a, b) => b.n - a.n)[0]
+        : null;
+
       if (!e || !e.n) {
         diag.noMatch++;
-        console.log('Brez ujemanja kvot:', m.homeTeam.name, 'vs', m.awayTeam.name);
+        noOddsFormMatches.push(baseMatch);
+        console.log('Brez ujemanja kvot (spremljam po pošteni kvoti):', m.homeTeam.name, 'vs', m.awayTeam.name);
         continue;
       }
 
@@ -596,6 +678,10 @@ if (mode === 'morning') {
       let n = 0;
 
       for (const bk of e.e.bookmakers || []) {
+        if (!isAllowedEuUkBookmaker(bk)) {
+          diag.filteredNonEuBooks++;
+          continue;
+        }
         const o = bk.markets?.find((x) => x.key === 'h2h')?.outcomes;
         if (!o || o.length < 3) continue;
         const pickOut = (names, teamRef) => {
@@ -631,6 +717,7 @@ if (mode === 'morning') {
       }
       if (n < 1) {
         diag.noBooks++;
+        noOddsFormMatches.push(baseMatch);
         continue;
       }
 
@@ -661,33 +748,13 @@ if (mode === 'morning') {
       }
       best.X = +(1 / (sum.X / n)).toFixed(2);
 
-      const h = m.homeTeam.id;
-      const a = m.awayTeam.id;
-      const F = [form(fd[c], h), form(fd[c], h, 'home'), form(fd[c], a), form(fd[c], a, 'away')];
-      if (F.some((f) => f.s.length < 4)) {
-        diag.shortForm++;
-        continue;
-      }
-
       const table = tablesByLeague[c];
       const hTab = table?.get(h);
       const aTab = table?.get(a);
       const h2hList = h2hHistory(fd[c], h, a, 4);
 
       scannedMatches.push({
-        id: 'f' + m.id,
-        fd: m.id,
-        lc: c,
-        lg: m.competition.name,
-        home: m.homeTeam.shortName || m.homeTeam.name,
-        away: m.awayTeam.shortName || m.awayTeam.name,
-        t: m.utcDate,
-        h: F[0].s,
-        hs: F[1].s,
-        a: F[2].s,
-        as: F[3].s,
-        gh: F[0].gd,
-        ga: F[2].gd,
+        ...baseMatch,
         o: best,
         pm: { '1': sum['1'] / n, X: sum.X / n, '2': sum['2'] / n },
         books,
@@ -708,7 +775,7 @@ if (mode === 'morning') {
     }
   }
 
-  console.log('Diagnostika (24h):', JSON.stringify(diag), 'ujetih:', scannedMatches.length);
+  console.log('Diagnostika (24h):', JSON.stringify(diag), 'ujetih z EU/UK kvotami:', scannedMatches.length, 'brez kvot (fair):', noOddsFormMatches.length);
 
   // Najprej izberemo do 10 najboljših kandidatov (kvalificirani, najvišji EVadj in Score), nato jih razvrstimo po uri začetka
   const limitedCandidates = scannedMatches
@@ -741,7 +808,8 @@ if (mode === 'morning') {
     }
   }
 
-  const qualifiedCount = pick(limitedCandidates, maxPicks).length;
+  const qualifiedList = pick(limitedCandidates, maxPicks);
+  const qualifiedCount = qualifiedList.length;
 
   D.matches = limitedCandidates;
   D.maxPicks = maxPicks;
@@ -765,16 +833,43 @@ if (mode === 'morning') {
     settledNow,
   };
 
+  // Avtomatsko beleženje Edge 1X2 (javni rezultati modela):
+  // 1) Kvalificirano -> Edge ODIGRA po najvišji najdeni EU/UK kvoti (do maxPicks/dan)
+  // 2) Nekvalificirano z EU/UK kvotami -> Edge SPREMLJA po najvišji najdeni EU/UK kvoti
+  // 3) Brez najdenih EU/UK kvot -> Edge SPREMLJA po pošteni kvoti modela (1 / p)
   const day = new Date().toISOString().slice(0, 10);
-  const profit = D.bets.reduce(
-    (s, b) => s + b.R * b.ur * (b.res === 'won' ? b.odds - 1 : b.res === 'lost' ? -1 : 0),
-    0
-  );
-  const left = maxPicks - D.bets.filter((b) => b.at.startsWith(day)).length;
-  const fresh = limitedCandidates.filter((m) => !D.bets.some((b) => b.fd === m.fd));
-  for (const { m, c, v, f } of pick(fresh, Math.max(0, left))) {
-    const bestBook = m.books?.[c.k]?.find((x) => !x.sus)?.b;
-    D.bets.unshift({
+  const profit = D.bets
+    .filter((b) => !b.trackedOnly)
+    .reduce((s, b) => s + b.R * b.ur * (b.res === 'won' ? b.odds - 1 : b.res === 'lost' ? -1 : 0), 0);
+  const currentUnitEur = +((D.start + profit) * (D.unit / 100)).toFixed(2);
+  let playedLeft = maxPicks - D.bets.filter((b) => !b.trackedOnly && String(b.at || '').startsWith(day)).length;
+
+  const upsertSystemBet = (record) => {
+    const idx = D.bets.findIndex((b) => b.fd === record.fd);
+    if (idx === -1) {
+      D.bets.unshift(record);
+      return;
+    }
+    const existing = D.bets[idx];
+    if (existing.res !== 'pending') return;
+    // Nadgradi obstoječ spremljani zapis, če je tekma zdaj kvalificirana ali je dobila prave EU/UK kvote
+    const upgradingToPlayed = existing.trackedOnly && !record.trackedOnly;
+    const upgradingFromFair = existing.oddsType === 'fair' && record.oddsType === 'bookmaker';
+    if (upgradingToPlayed || upgradingFromFair) {
+      D.bets[idx] = { ...record, at: existing.at };
+    }
+  };
+
+  const qualifiedFdSet = new Set();
+  for (const { m, c, v, f } of qualifiedList) {
+    const alreadyPlayed = D.bets.some((b) => b.fd === m.fd && !b.trackedOnly);
+    if (alreadyPlayed) {
+      qualifiedFdSet.add(m.fd);
+      continue;
+    }
+    if (playedLeft <= 0) continue;
+    const bestBook = m.books?.[c.k]?.find((x) => !x.sus)?.b || m.books?.[c.k]?.[0]?.b;
+    upsertSystemBet({
       id: `b-${m.fd}-${c.k}`,
       mid: m.id,
       fd: m.fd,
@@ -784,8 +879,10 @@ if (mode === 'morning') {
       k: c.k,
       odds: c.o,
       R: c.R,
-      ur: (D.start + profit) * (D.unit / 100),
+      ur: currentUnitEur,
       ...(bestBook ? { bk: bestBook } : {}),
+      oddsType: 'bookmaker',
+      trackedOnly: false,
       tags: c.tags,
       res: 'pending',
       at: new Date().toISOString(),
@@ -795,6 +892,83 @@ if (mode === 'morning') {
       evAdj: +v.toFixed(4),
       edge: +c.edge.toFixed(2),
       sc: c.sc,
+      modelVersion: MODEL_VERSION,
+    });
+    qualifiedFdSet.add(m.fd);
+    playedLeft--;
+  }
+
+  // 2) Ostale pregledane tekme z EU/UK kvotami -> spremljano po najvišji najdeni EU/UK kvoti
+  for (const m of scannedMatches) {
+    if (qualifiedFdSet.has(m.fd)) continue;
+    const { best } = rankCandidate(m);
+    if (!best?.c || !(best.c.o > 1)) continue;
+    const bestBook = m.books?.[best.c.k]?.find((x) => !x.sus)?.b || m.books?.[best.c.k]?.[0]?.b;
+    const reasons = [...best.c.why];
+    if (best.c.ok && best.v < 0.02) reasons.push('prilag. EV pod +2 %');
+    upsertSystemBet({
+      id: `t-${m.fd}-${best.c.k}`,
+      mid: m.id,
+      fd: m.fd,
+      lc: m.lc,
+      lg: m.lg,
+      name: m.home + ' : ' + m.away,
+      k: best.c.k,
+      odds: best.c.o,
+      R: 1,
+      ur: currentUnitEur,
+      ...(bestBook ? { bk: bestBook } : {}),
+      oddsType: 'bookmaker',
+      trackedOnly: true,
+      ...(reasons.length ? { missReasons: reasons } : {}),
+      tags: best.c.tags,
+      res: 'pending',
+      at: new Date().toISOString(),
+      p: +best.c.p.toFixed(4),
+      pm: +(best.f || best.c.pb).toFixed(4),
+      evModel: +best.c.ev.toFixed(2),
+      evAdj: +best.v.toFixed(4),
+      edge: +best.c.edge.toFixed(2),
+      sc: best.c.sc,
+      modelVersion: MODEL_VERSION,
+    });
+  }
+
+  // 3) Tekme brez najdenih EU/UK kvot -> spremljano po pošteni kvoti modela (1 / p)
+  for (const m of noOddsFormMatches) {
+    const evals = MK.map((k) => {
+      const dummy = { ...m, o: { '1': '', X: '', '2': '', '1X': '', X2: '' } };
+      const c0 = calc(dummy, k);
+      const fairO = +(1 / Math.max(0.25, c0.p)).toFixed(2);
+      const withFair = calc({ ...m, o: { '1': '', X: '', '2': '', '1X': '', X2: '', [k]: fairO } }, k);
+      return { c: withFair, fairO };
+    }).sort((a, b) => b.c.sc - a.c.sc || b.c.p - a.c.p);
+    const top = evals[0];
+    if (!top) continue;
+    upsertSystemBet({
+      id: `f-${m.fd}-${top.c.k}`,
+      mid: m.id,
+      fd: m.fd,
+      lc: m.lc,
+      lg: m.lg,
+      name: m.home + ' : ' + m.away,
+      k: top.c.k,
+      odds: top.fairO,
+      R: 1,
+      ur: currentUnitEur,
+      bk: 'Poštena kvota',
+      oddsType: 'fair',
+      trackedOnly: true,
+      missReasons: ['brez EU/UK kvot — spremljano po pošteni kvoti'],
+      tags: top.c.tags,
+      res: 'pending',
+      at: new Date().toISOString(),
+      p: +top.c.p.toFixed(4),
+      pm: +top.c.p.toFixed(4),
+      evModel: 0,
+      evAdj: 0,
+      edge: 0,
+      sc: top.c.sc,
       modelVersion: MODEL_VERSION,
     });
   }
@@ -868,7 +1042,7 @@ if (mode === 'morning' || settledNow > 0 || !D.updated) {
 console.log(
   mode,
   'vir kvot:',
-  D.oddsSource || (PK ? 'PropLine' : 'The Odds API'),
+  D.oddsSource || 'PropLine (EU)',
   'kandidatov:',
   D.matches.length,
   'obračunanih zdaj:',
