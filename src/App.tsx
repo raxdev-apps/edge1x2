@@ -14,8 +14,8 @@ import {
 import {
   buildBetRecord,
   computeBankroll,
-  DataSource,
   EdgeState,
+  emptyLiveState,
   ensureMonthBucket,
   Lang,
   MatchData,
@@ -24,7 +24,6 @@ import {
   pick,
   round2,
   ScannerFilters,
-  seedDemoState,
 } from './lib/edgeEngine';
 import {
   CLOUD_RESTORE_EVENT,
@@ -42,7 +41,7 @@ import { CalculatorView } from './components/CalculatorView';
 import { HomeView } from './components/HomeView';
 import { JournalView } from './components/JournalView';
 import { LandingView } from './components/LandingView';
-import { GuideModal, SettingsModal } from './components/Modals';
+import { GuideModal, NewsModal, SettingsModal } from './components/Modals';
 import { ResultsView } from './components/ResultsView';
 import { OfflineIndicator, PWAInstallButton } from './components/PWACards';
 import { RxLoginSlot } from './components/RxAuthCard';
@@ -52,14 +51,10 @@ import { BackgroundFx, EdgeLogo } from './components/Visuals';
 
 type TabKey = 'home' | 'scanner' | 'analyzer' | 'journal' | 'results' | 'calculator';
 
-const STORAGE_KEY = 'edge1x2-v2';
-
 interface UiPrefs {
   lang: Lang;
   mode: 'dark' | 'light' | 'auto';
   oddsFmt: OddsFormat;
-  source: DataSource;
-  sourceExplicit?: boolean;
   glowOn: boolean;
 }
 
@@ -67,46 +62,25 @@ const DEFAULT_UI: UiPrefs = {
   lang: 'sl',
   mode: 'dark',
   oddsFmt: 'dec',
-  source: 'demo',
   glowOn: true,
 };
 
 function loadUi(): UiPrefs {
   try {
     const raw = JSON.parse(localStorage.getItem(UI_KEY) || '{}');
-    return { ...DEFAULT_UI, ...raw };
+    return {
+      lang: raw.lang === 'en' ? 'en' : 'sl',
+      mode: raw.mode === 'light' || raw.mode === 'auto' ? raw.mode : 'dark',
+      oddsFmt: raw.oddsFmt === 'frac' || raw.oddsFmt === 'us' ? raw.oddsFmt : 'dec',
+      glowOn: typeof raw.glowOn === 'boolean' ? raw.glowOn : true,
+    };
   } catch {
     return DEFAULT_UI;
   }
 }
 
 function loadInitialState(): EdgeState {
-  const wallet = loadUserWallet();
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('edge1x2-v1');
-    if (raw) {
-      const parsed = JSON.parse(raw);
-      if (parsed && Array.isArray(parsed.matches) && Array.isArray(parsed.bets)) {
-        return mergeFeedWithWallet(
-          {
-            start: Number(parsed.start) || 1000,
-            unit: Number(parsed.unit) || 1,
-            maxPicks: Number(parsed.maxPicks) || 5,
-            maxCandidates: Number(parsed.maxCandidates) || 10,
-            oddsSource: typeof parsed.oddsSource === 'string' ? parsed.oddsSource : undefined,
-            matches: parsed.matches,
-            bets: parsed.bets,
-            months: parsed.months || {},
-            updated: parsed.updated,
-          },
-          wallet
-        );
-      }
-    }
-  } catch {
-    // fallback to seeded state
-  }
-  return mergeFeedWithWallet(seedDemoState(), wallet);
+  return mergeFeedWithWallet(emptyLiveState(), loadUserWallet());
 }
 
 const blankDraft = (): MatchData => {
@@ -152,6 +126,7 @@ export default function App() {
   });
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [guideOpen, setGuideOpen] = useState(false);
+  const [newsOpen, setNewsOpen] = useState(false);
   const [starterGuideOpen, setStarterGuideOpen] = useState(false);
   const liveFeedRef = useRef<EdgeState | null>(null);
 
@@ -185,7 +160,7 @@ export default function App() {
     const onRestore = () => {
       setUi(loadUi());
       const wallet = loadUserWallet();
-      setState(mergeFeedWithWallet(liveFeedRef.current || seedDemoState(), wallet));
+      setState(mergeFeedWithWallet(liveFeedRef.current || emptyLiveState(), wallet));
     };
     window.addEventListener(CLOUD_RESTORE_EVENT, onRestore);
     return () => {
@@ -197,36 +172,6 @@ export default function App() {
   useEffect(() => {
     mountRxCloud();
   }, [showLanding, tab]);
-
-  // Persist EdgeState in demo/local mode
-  useEffect(() => {
-    if (ui.source === 'live') return;
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-    } catch {
-      // ignore quota errors
-    }
-  }, [state, ui.source]);
-
-  // Auto-detect populated live data.json on GitHub Pages unless user manually chose demo/live
-  useEffect(() => {
-    if (ui.sourceExplicit || ui.source === 'live') return;
-    let cancelled = false;
-    fetch(`data.json?t=${Date.now()}`, { cache: 'no-store' })
-      .then((r) => (r.ok ? r.json() : null))
-      .then((d) => {
-        if (cancelled) return;
-        if (d && Array.isArray(d.matches) && Array.isArray(d.bets) && d.updated) {
-          setUi((prev) => ({ ...prev, source: 'live' }));
-        }
-      })
-      .catch(() => {
-        // remain in demo cleanly
-      });
-    return () => {
-      cancelled = true;
-    };
-  }, [ui.sourceExplicit, ui.source]);
 
   // Open 5-card starter guide once on first entry into main workspace
   useEffect(() => {
@@ -240,12 +185,8 @@ export default function App() {
     }
   }, [showLanding]);
 
-  // Fetch data.json when switching to LIVE
+  // Always fetch live data.json
   useEffect(() => {
-    if (ui.source !== 'live') {
-      setLiveError(null);
-      return;
-    }
     let cancelled = false;
     fetch(`data.json?t=${Date.now()}`, { cache: 'no-store' })
       .then((r) => {
@@ -265,6 +206,8 @@ export default function App() {
             bets: d.bets,
             months: d.months || {},
             updated: d.updated,
+            scanSummary: d.scanSummary && typeof d.scanSummary === 'object' ? d.scanSummary : undefined,
+            updateLog: Array.isArray(d.updateLog) ? d.updateLog : undefined,
           });
           liveFeedRef.current = feedState;
           setState(mergeFeedWithWallet(feedState, loadUserWallet()));
@@ -272,8 +215,8 @@ export default function App() {
         } else {
           setLiveError(
             ui.lang === 'sl'
-              ? 'data.json je še prazen (API ključi še niso pognani). Prikazujem zadnje lokalne podatke; za testiranje preklopi na DEMO.'
-              : 'data.json is currently empty. Showing local data; switch to DEMO for sample fixtures.'
+              ? 'Podatki v živo (data.json) še čakajo na naslednji zagon skenerja (08:08 ali 14:14).'
+              : 'Live data (data.json) is waiting for the next scanner run (08:08 or 14:14).'
           );
         }
       })
@@ -281,23 +224,20 @@ export default function App() {
         if (cancelled) return;
         setLiveError(
           ui.lang === 'sl'
-            ? 'Live data.json ni dosegljiv v tem predogledu. Preklopi na DEMO ali naloži data.json.'
-            : 'Live data.json unavailable in preview. Switch to DEMO or publish data.json.'
+            ? 'Live data.json trenutno ni dosegljiv.'
+            : 'Live data.json is currently unavailable.'
         );
       });
     return () => {
       cancelled = true;
     };
-  }, [ui.source, ui.lang]);
+  }, [ui.lang]);
 
-  const enterApp = (targetTab: TabKey = 'home', useDemo?: boolean) => {
+  const enterApp = (targetTab: TabKey = 'home') => {
     try {
       sessionStorage.setItem('edge1x2.entered', '1');
     } catch {
       // ignore
-    }
-    if (useDemo) {
-      setUi((prev) => ({ ...prev, source: 'demo', sourceExplicit: true }));
     }
     setShowLanding(false);
     setTab(targetTab);
@@ -397,14 +337,13 @@ export default function App() {
           lang={ui.lang}
           mode={resolvedMode}
           oddsFmt={ui.oddsFmt}
-          source={ui.source}
           glowOn={ui.glowOn}
           onToggleGlow={() => setUi((prev) => ({ ...prev, glowOn: !prev.glowOn }))}
           onToggleMode={() =>
             setUi((prev) => ({ ...prev, mode: resolvedMode === 'dark' ? 'light' : 'dark' }))
           }
           onChangeLang={(l) => setUi((prev) => ({ ...prev, lang: l }))}
-          onEnterApp={(target, useDemo) => enterApp(target || 'home', useDemo)}
+          onEnterApp={(target) => enterApp(target || 'home')}
         />
       ) : (
         <>
@@ -538,11 +477,9 @@ export default function App() {
                 state={state}
                 lang={ui.lang}
                 oddsFmt={ui.oddsFmt}
-                source={ui.source}
                 liveError={liveError}
                 glowOn={ui.glowOn}
                 onToggleGlow={() => setUi((prev) => ({ ...prev, glowOn: !prev.glowOn }))}
-                onChangeSource={(s) => setUi((prev) => ({ ...prev, source: s, sourceExplicit: true }))}
                 onNavigate={(t) => {
                   setTab(t);
                   window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -553,6 +490,7 @@ export default function App() {
                   window.scrollTo({ top: 0, behavior: 'smooth' });
                 }}
                 onOpenStarterGuide={() => setStarterGuideOpen(true)}
+                onOpenNews={() => setNewsOpen(true)}
               />
             )}
 
@@ -561,11 +499,9 @@ export default function App() {
                 state={state}
                 lang={ui.lang}
                 oddsFmt={ui.oddsFmt}
-                source={ui.source}
                 filters={filters}
                 onChangeFilters={setFilters}
                 onPlaceBet={handlePlaceBet}
-                onSwitchToDemo={() => setUi((prev) => ({ ...prev, source: 'demo', sourceExplicit: true }))}
                 onEditMatch={(m) => {
                   setDraft(JSON.parse(JSON.stringify(m)));
                   setTab('analyzer');
@@ -681,8 +617,24 @@ export default function App() {
         onChangeMode={(m) => setUi((prev) => ({ ...prev, mode: m }))}
         oddsFmt={ui.oddsFmt}
         onChangeOddsFmt={(f) => setUi((prev) => ({ ...prev, oddsFmt: f }))}
-        source={ui.source}
-        onChangeSource={(s) => setUi((prev) => ({ ...prev, source: s, sourceExplicit: true }))}
+      />
+
+      <NewsModal
+        open={newsOpen}
+        onClose={() => setNewsOpen(false)}
+        state={state}
+        lang={ui.lang}
+        oddsFmt={ui.oddsFmt}
+        liveError={liveError}
+        onAnalyzeCandidate={(match) => {
+          setDraft(match);
+          setTab('analyzer');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }}
+        onOpenScanner={() => {
+          setTab('scanner');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }}
       />
 
       <GuideModal

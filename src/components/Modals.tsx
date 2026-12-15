@@ -1,6 +1,17 @@
 import React from 'react';
-import { X } from 'lucide-react';
-import { DataSource, Lang, OddsFormat } from '../lib/edgeEngine';
+import { ArrowRight, X } from 'lucide-react';
+import {
+  calc,
+  EdgeState,
+  formatOdds,
+  Lang,
+  MatchData,
+  OddsFormat,
+  pick,
+  UpdateLogCandidate,
+  UpdateLogEntry,
+} from '../lib/edgeEngine';
+import { MARKET_LABELS } from '../lib/i18n';
 
 interface SettingsModalProps {
   open: boolean;
@@ -11,8 +22,6 @@ interface SettingsModalProps {
   onChangeMode: (m: 'dark' | 'light' | 'auto') => void;
   oddsFmt: OddsFormat;
   onChangeOddsFmt: (f: OddsFormat) => void;
-  source: DataSource;
-  onChangeSource: (s: DataSource) => void;
 }
 
 export const SettingsModal: React.FC<SettingsModalProps> = ({
@@ -24,8 +33,6 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
   onChangeMode,
   oddsFmt,
   onChangeOddsFmt,
-  source,
-  onChangeSource,
 }) => {
   if (!open) return null;
   const sl = lang === 'sl';
@@ -54,26 +61,6 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
         </div>
 
         <div className="space-y-4">
-          {/* Source */}
-          <div>
-            <div className="text-xs font-bold text-[var(--mut)] mb-1.5">
-              {sl ? 'Vir podatkov' : 'Data source'}
-            </div>
-            <div className="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-[var(--panel2)] border border-[var(--line2)] text-xs font-bold">
-              {(['live', 'demo'] as DataSource[]).map((s) => (
-                <button
-                  key={s}
-                  type="button"
-                  onClick={() => onChangeSource(s)}
-                  className={`py-2 rounded-lg uppercase mono cursor-pointer ${
-                    source === s ? 'edge-btn-primary' : 'text-[var(--mut)] hover:text-[var(--txt)]'
-                  }`}
-                >
-                  {s}
-                </button>
-              ))}
-            </div>
-          </div>
 
           {/* Mode */}
           <div>
@@ -254,6 +241,368 @@ export const GuideModal: React.FC<GuideModalProps> = ({ open, onClose, onStartGu
               <dd>{sl ? 'Pričakovani donos ob združitvi 40 % modela + 60 % povprečja trga. Za top-5 mora biti ≥ +2 %.' : 'Expected value blending 40% model + 60% market fair odds (≥ +2% for Top 5).'}</dd>
             </dl>
           </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+interface NewsModalProps {
+  open: boolean;
+  onClose: () => void;
+  state: EdgeState;
+  lang: Lang;
+  oddsFmt: OddsFormat;
+  liveError: string | null;
+  onAnalyzeCandidate: (match: MatchData) => void;
+  onOpenScanner: () => void;
+}
+
+export const NewsModal: React.FC<NewsModalProps> = ({
+  open,
+  onClose,
+  state,
+  lang,
+  oddsFmt,
+  liveError,
+  onAnalyzeCandidate,
+  onOpenScanner,
+}) => {
+  if (!open) return null;
+  const sl = lang === 'sl';
+
+  const formatLogDate = (iso: string) => {
+    try {
+      return new Date(iso).toLocaleString(sl ? 'sl-SI' : 'en-GB', {
+        weekday: 'short',
+        day: 'numeric',
+        month: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit',
+      });
+    } catch {
+      return iso;
+    }
+  };
+
+  // Fallback synthetic entry when viewing a feed generated before updateLog existed
+  const entries: UpdateLogEntry[] = (() => {
+    if (state.updateLog && state.updateLog.length > 0) return state.updateLog;
+    const at = state.scanSummary?.scannedAt || state.updated;
+    if (!at && !state.scanSummary) return [];
+    const topPicks = pick(state.matches, state.maxPicks || 5, lang);
+    const liveCandidates: UpdateLogCandidate[] = state.matches.map((m) => {
+      const best = ['1', '2', '1X', 'X2']
+        .map((k) => calc(m, k as '1' | '2' | '1X' | 'X2', lang))
+        .sort((a, b) => Number(b.ok) - Number(a.ok) || b.sc - a.sc || b.ev - a.ev)[0];
+      return {
+        id: m.id,
+        fd: m.fd,
+        lg: m.lg,
+        home: m.home,
+        away: m.away,
+        t: m.t,
+        k: best.k,
+        odds: best.o,
+        sc: best.sc,
+        ok: best.ok,
+        evAdj: +best.ev.toFixed(1),
+      };
+    });
+    return [
+      {
+        at: at || new Date().toISOString(),
+        mode: 'morning',
+        leaguesScanned: state.scanSummary?.leaguesScanned ?? 8,
+        fixtures24h: state.scanSummary?.fixtures24h,
+        oddsEvents: state.scanSummary?.oddsEvents,
+        candidatesCount: state.scanSummary?.transferred ?? state.matches.length,
+        qualifiedCount: state.scanSummary?.qualified ?? topPicks.length,
+        openCount: state.bets.filter((b) => b.res === 'pending').length,
+        settledCount: state.bets.filter((b) => b.res === 'won' || b.res === 'lost').length,
+        wonCount: state.bets.filter((b) => b.res === 'won').length,
+        lostCount: state.bets.filter((b) => b.res === 'lost').length,
+        noMatch: state.scanSummary?.noMatch,
+        noBooks: state.scanSummary?.noBooks,
+        shortForm: state.scanSummary?.shortForm,
+        candidates: liveCandidates,
+        results: [],
+      },
+    ];
+  })();
+
+  const resolveMatchForCandidate = (cand: UpdateLogCandidate): MatchData => {
+    const existing = state.matches.find(
+      (m) =>
+        m.id === cand.id ||
+        (cand.fd != null && m.fd === cand.fd) ||
+        (m.home === cand.home && m.away === cand.away)
+    );
+    if (existing) return JSON.parse(JSON.stringify(existing));
+    return {
+      id: cand.id || `cand-${Date.now()}`,
+      fd: cand.fd,
+      lg: cand.lg,
+      home: cand.home,
+      away: cand.away,
+      t: cand.t || new Date().toISOString(),
+      h: 'DDDDDD',
+      hs: 'DDDDDD',
+      a: 'DDDDDD',
+      as: 'DDDDDD',
+      o: {
+        '1': cand.k === '1' && cand.odds ? cand.odds : '',
+        X: '',
+        '2': cand.k === '2' && cand.odds ? cand.odds : '',
+        '1X': cand.k === '1X' && cand.odds ? cand.odds : '',
+        X2: cand.k === 'X2' && cand.odds ? cand.odds : '',
+      },
+      gh: 0,
+      ga: 0,
+    };
+  };
+
+  return (
+    <div
+      className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm p-3 sm:p-4 overflow-y-auto flex items-start justify-center"
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
+      role="dialog"
+      aria-modal="true"
+    >
+      <div className="edge-card w-full max-w-xl p-5 sm:p-6 my-4 sm:my-8 space-y-4 bg-[var(--solid)]">
+        <div className="flex items-start justify-between gap-3">
+          <div>
+            <h2 className="text-xl sm:text-2xl font-extrabold text-[var(--txt)]">
+              {sl ? 'Novosti' : 'Updates'}
+            </h2>
+            <p className="text-xs sm:text-sm text-[var(--mut)] mt-0.5">
+              {sl
+                ? 'Zadnje posodobitve, pregledane tekme in obračunani rezultati.'
+                : 'Latest updates, scanned fixtures, and settled results.'}
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={onClose}
+            className="px-3.5 py-1.5 rounded-xl border border-[var(--line2)] bg-[var(--panel2)] hover:border-[var(--acc)] text-xs font-bold text-[var(--txt)] cursor-pointer shrink-0"
+          >
+            {sl ? 'Zapri' : 'Close'}
+          </button>
+        </div>
+
+        {liveError && (
+          <div className="rounded-xl border border-[var(--amber)]/35 bg-[var(--amber)]/10 px-3.5 py-2.5 text-xs text-[var(--amber)]">
+            {liveError}
+          </div>
+        )}
+
+        <div className="space-y-3 max-h-[68vh] overflow-y-auto pr-0.5">
+          {entries.length === 0 ? (
+            <div className="edge-surface p-4 text-xs sm:text-sm text-[var(--mut)]">
+              {sl
+                ? 'Še ni zabeleženih posodobitev. Prvi sken se samodejno izvede ob 08:08 in 14:14.'
+                : 'No updates recorded yet. Automated scans run at 08:08 and 14:14.'}
+            </div>
+          ) : (
+            entries.map((entry, idx) => {
+              const cands = entry.candidates || [];
+              const results = entry.results || [];
+              const modeLabel =
+                entry.mode === 'settle'
+                  ? sl
+                    ? 'Obračun rezultatov'
+                    : 'Result settlement'
+                  : sl
+                    ? 'Rezultati + sken tekem'
+                    : 'Results + fixture scan';
+
+              const metaParts = [
+                modeLabel,
+                entry.leaguesScanned != null
+                  ? sl
+                    ? `Pregledano ${entry.leaguesScanned} lig (${entry.fixtures24h ?? 0} tekem)`
+                    : `Scanned ${entry.leaguesScanned} leagues (${entry.fixtures24h ?? 0} fixtures)`
+                  : null,
+                sl
+                  ? `${entry.candidatesCount} kandidatov (${entry.qualifiedCount} predlogov)`
+                  : `${entry.candidatesCount} candidates (${entry.qualifiedCount} picks)`,
+                sl ? `${entry.openCount} odprtih` : `${entry.openCount} open`,
+              ].filter(Boolean);
+
+              return (
+                <div
+                  key={`${entry.at}-${idx}`}
+                  className="rounded-2xl border border-[var(--line)] bg-[var(--panel2)]/55 p-4 space-y-2.5"
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <b className="text-sm font-extrabold text-[var(--txt)]">
+                      {formatLogDate(entry.at)}
+                    </b>
+                    {idx === 0 && cands.length > 0 && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          onClose();
+                          onOpenScanner();
+                        }}
+                        className="text-[11px] font-bold text-[var(--acc)] hover:underline cursor-pointer"
+                      >
+                        {sl ? 'Odpri skener →' : 'Open scanner →'}
+                      </button>
+                    )}
+                  </div>
+
+                  <div className="text-xs text-[var(--mut)] leading-relaxed">
+                    {metaParts.join(' · ')}
+                  </div>
+
+                  {entry.mode === 'morning' && entry.candidatesCount === 0 && (
+                    <div className="text-xs text-[var(--soft)] leading-relaxed">
+                      {(entry.fixtures24h ?? 0) === 0
+                        ? sl
+                          ? `V pregledanih ${entry.leaguesScanned ?? 8} ligah v naslednjih 24 urah ni bilo razpisanih tekem.`
+                          : `No fixtures scheduled across the ${entry.leaguesScanned ?? 8} tracked leagues in the next 24 hours.`
+                        : sl
+                          ? `V 24 h je bilo ${entry.fixtures24h} tekem, a brez ustreznih kvot in forme (brez kvot: ${entry.noMatch ?? 0}, brez stavnic: ${entry.noBooks ?? 0}, premalo forme: ${entry.shortForm ?? 0}).`
+                          : `Found ${entry.fixtures24h} fixtures in 24h, none matched odds + 4-game form criteria (no odds: ${entry.noMatch ?? 0}, no books: ${entry.noBooks ?? 0}, short form: ${entry.shortForm ?? 0}).`}
+                    </div>
+                  )}
+
+                  {cands.length > 0 && (
+                    <div className="space-y-1.5 pt-1">
+                      <div className="text-[11px] font-bold uppercase tracking-wider text-[var(--mut)]">
+                        {sl ? 'Najdeni kandidati (klikni za analizo)' : 'Found candidates (click to analyze)'}
+                      </div>
+                      {cands.map((c) => (
+                        <button
+                          key={`${entry.at}-${c.id}-${c.k}`}
+                          type="button"
+                          onClick={() => {
+                            const fullMatch = resolveMatchForCandidate(c);
+                            onClose();
+                            onAnalyzeCandidate(fullMatch);
+                          }}
+                          className={`w-full flex items-center justify-between gap-2.5 px-3 py-2 rounded-xl border text-left transition-colors cursor-pointer ${
+                            c.ok
+                              ? 'border-[var(--acc)]/55 bg-[var(--hl)] hover:border-[var(--acc)]'
+                              : 'border-[var(--line2)] bg-[var(--card)] hover:border-[var(--acc)]'
+                          }`}
+                        >
+                          <div className="min-w-0 flex-1">
+                            <div className="flex items-center gap-2 min-w-0">
+                              <span className="mono text-xs font-extrabold text-[var(--amber)] shrink-0">
+                                {c.k}
+                              </span>
+                              <span className="font-bold text-xs sm:text-sm text-[var(--txt)] truncate">
+                                {c.home} – {c.away}
+                              </span>
+                            </div>
+                            <div className="text-[11px] text-[var(--mut)] truncate mt-0.5">
+                              {c.lg} · {MARKET_LABELS[lang][c.k]} · Score {c.sc}/100
+                            </div>
+                          </div>
+                          <div className="flex items-center gap-2.5 shrink-0">
+                            <span className="mono text-xs sm:text-sm font-extrabold text-[var(--amber)]">
+                              @ {formatOdds(c.odds, oddsFmt)}
+                            </span>
+                            <span className="text-[11px] font-bold text-[var(--acc)] inline-flex items-center gap-1">
+                              <span>{sl ? 'Analiza' : 'Analyze'}</span>
+                              <ArrowRight className="w-3 h-3" />
+                            </span>
+                          </div>
+                        </button>
+                      ))}
+                    </div>
+                  )}
+
+                  {results.length > 0 ? (
+                    <div className="space-y-1.5 pt-1">
+                      {results.map((r) => {
+                        const matchedBet = state.bets.find(
+                          (b) =>
+                            b.id === r.id ||
+                            (r.fd != null && b.fd === r.fd) ||
+                            b.name === `${r.home} : ${r.away}`
+                        );
+                        const played = matchedBet ? !matchedBet.trackedOnly : false;
+                        const icon = r.result === 'won' ? '✓' : r.result === 'lost' ? '✗' : '–';
+                        const rVal = r.r ?? 0;
+
+                        return (
+                          <div
+                            key={`${entry.at}-res-${r.id}`}
+                            className={`flex items-center justify-between gap-2 px-3 py-2 rounded-xl border text-xs ${
+                              played
+                                ? 'border-[#3CCB7F]/55 bg-[#3CCB7F]/8'
+                                : 'border-[var(--line)] bg-[var(--bg)]/60'
+                            }`}
+                          >
+                            <div className="flex items-center gap-2 min-w-0">
+                              <span
+                                className={`mono font-bold shrink-0 ${
+                                  r.result === 'won'
+                                    ? 'text-[#3CCB7F]'
+                                    : r.result === 'lost'
+                                      ? 'text-[#F04B4B]'
+                                      : 'text-[var(--mut)]'
+                                }`}
+                              >
+                                {icon}
+                              </span>
+                              <span className="font-semibold text-[var(--txt)] truncate">
+                                {r.home}
+                                {r.away ? ` – ${r.away}` : ''}
+                                {r.score ? (
+                                  <i className="ml-1.5 not-italic mono text-[var(--mut)]">{r.score}</i>
+                                ) : null}
+                              </span>
+                            </div>
+                            <div className="flex items-center gap-2 shrink-0">
+                              {r.r != null && (
+                                <b
+                                  className={`mono ${
+                                    rVal > 0
+                                      ? 'text-[#3CCB7F]'
+                                      : rVal < 0
+                                        ? 'text-[var(--txt)]'
+                                        : 'text-[var(--mut)]'
+                                  }`}
+                                >
+                                  {rVal >= 0 ? '+' : ''}
+                                  {rVal.toFixed(2)}R
+                                </b>
+                              )}
+                              <span className="mono text-[10px] uppercase tracking-wider text-[var(--mut)]">
+                                {played
+                                  ? sl
+                                    ? 'IGRANO'
+                                    : 'PLAYED'
+                                  : sl
+                                    ? 'SPREMLJANO'
+                                    : 'TRACKED'}
+                              </span>
+                            </div>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  ) : (
+                    <div className="text-xs text-[var(--mut)]">
+                      {entry.settledCount > 0
+                        ? sl
+                          ? `Zaključenih ${entry.settledCount} (${entry.wonCount} ✓ / ${entry.lostCount} ✗).`
+                          : `Settled ${entry.settledCount} (${entry.wonCount} ✓ / ${entry.lostCount} ✗).`
+                        : sl
+                          ? 'Brez novih rezultatov.'
+                          : 'No new results.'}
+                    </div>
+                  )}
+                </div>
+              );
+            })
+          )}
         </div>
       </div>
     </div>

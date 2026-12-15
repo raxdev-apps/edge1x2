@@ -2,7 +2,6 @@ export type MarketKey = '1' | '2' | '1X' | 'X2';
 export type SignalTag = 'AWAY_DOMINANCE' | 'HOME_FORTRESS' | 'UNBEATEN_VALUE' | 'OPPONENT_SLUMP';
 export type BetResult = 'pending' | 'won' | 'lost' | 'void';
 export type OddsFormat = 'dec' | 'frac' | 'us';
-export type DataSource = 'demo' | 'live';
 export type Lang = 'sl' | 'en';
 
 export const MODEL_VERSION = '1.0.0';
@@ -29,6 +28,70 @@ export interface BookmakerOdd {
   sus?: boolean;
 }
 
+export interface RecentFixtureStat {
+  date: string;
+  opp: string;
+  score: string;
+  res: 'W' | 'D' | 'L';
+  home: boolean;
+}
+
+export interface TeamGoalStats {
+  gfAvg: number;
+  gaAvg: number;
+  venueGfAvg: number;
+  venueGaAvg: number;
+  csPct: number;
+  bttsPct: number;
+  n: number;
+}
+
+export interface H2HFixtureStat {
+  date: string;
+  home: string;
+  away: string;
+  score: string;
+  matchday?: number;
+}
+
+export interface MarketSpreadItem {
+  high: number;
+  avg: number;
+  low: number;
+  count: number;
+}
+
+export interface EspnTeamMetrics {
+  shots: number;
+  onTarget: number;
+  poss: number;
+  corners: number;
+  games: number;
+}
+
+export interface MatchStats {
+  matchday?: number;
+  homeRank?: number;
+  homePts?: number;
+  homePlayed?: number;
+  homeGd?: number;
+  awayRank?: number;
+  awayPts?: number;
+  awayPlayed?: number;
+  awayGd?: number;
+  homeGoals?: TeamGoalStats;
+  awayGoals?: TeamGoalStats;
+  recentHome?: RecentFixtureStat[];
+  recentAway?: RecentFixtureStat[];
+  h2h?: H2HFixtureStat[];
+  avgVigPct?: number;
+  spread?: Partial<Record<'1' | 'X' | '2' | '1X' | 'X2', MarketSpreadItem>>;
+  espn?: {
+    home?: EspnTeamMetrics;
+    away?: EspnTeamMetrics;
+  };
+}
+
 export interface MatchData {
   id: string;
   fd?: number;
@@ -47,6 +110,7 @@ export interface MatchData {
   pm?: MarketProbs;
   books?: Partial<Record<MarketKey, BookmakerOdd[]>>;
   oddsAt?: string;
+  stats?: MatchStats;
 }
 
 export interface CalcResult {
@@ -109,6 +173,71 @@ export interface MonthBucket {
   opened: string;
 }
 
+export interface ScanSummary {
+  mode?: string;
+  scannedAt?: string;
+  lastSettleAt?: string;
+  windowHours?: number;
+  leaguesScanned?: number;
+  leagueCodes?: string[];
+  leaguesWithFixtures?: number;
+  fixtures24h?: number;
+  oddsEvents?: number;
+  matchedRaw?: number;
+  transferred?: number;
+  qualified?: number;
+  noMatch?: number;
+  noBooks?: number;
+  shortForm?: number;
+  settledNow?: number;
+}
+
+export interface UpdateLogCandidate {
+  id: string;
+  fd?: number;
+  lg: string;
+  home: string;
+  away: string;
+  t?: string;
+  k: MarketKey;
+  odds: number;
+  sc: number;
+  ok: boolean;
+  evAdj?: number;
+}
+
+export interface UpdateLogResult {
+  id: string;
+  fd?: number;
+  home: string;
+  away?: string;
+  lg?: string;
+  k?: MarketKey;
+  score?: string;
+  result: BetResult;
+  r?: number;
+}
+
+export interface UpdateLogEntry {
+  at: string;
+  mode: 'morning' | 'settle';
+  leaguesScanned?: number;
+  fixtures24h?: number;
+  oddsEvents?: number;
+  candidatesCount: number;
+  qualifiedCount: number;
+  openCount: number;
+  settledCount: number;
+  wonCount: number;
+  lostCount: number;
+  voidCount?: number;
+  noMatch?: number;
+  noBooks?: number;
+  shortForm?: number;
+  candidates?: UpdateLogCandidate[];
+  results?: UpdateLogResult[];
+}
+
 export interface EdgeState {
   start: number;
   unit: number; // % of bankroll for 1R (default 1)
@@ -119,6 +248,28 @@ export interface EdgeState {
   matches: MatchData[];
   months: Record<string, MonthBucket>;
   updated?: string;
+  scanSummary?: ScanSummary;
+  updateLog?: UpdateLogEntry[];
+}
+
+export function emptyLiveState(): EdgeState {
+  const mk = monthKey();
+  return {
+    start: 1000,
+    unit: 1,
+    maxPicks: 5,
+    maxCandidates: 10,
+    oddsSource: 'PropLine',
+    matches: [],
+    bets: [],
+    months: {
+      [mk]: {
+        startEur: 1000,
+        unitEur: 10,
+        opened: new Date().toISOString(),
+      },
+    },
+  };
 }
 
 export interface ScannerFilters {
