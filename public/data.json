@@ -1,1 +1,57 @@
-{}
+{
+  "start": 1000,
+  "unit": 1,
+  "maxPicks": 5,
+  "maxCandidates": 10,
+  "matches": [],
+  "bets": [],
+  "oddsSource": "PropLine",
+  "scanSummary": {
+    "mode": "morning",
+    "scannedAt": "2026-12-15T11:02:06.502Z",
+    "windowHours": 24,
+    "leaguesScanned": 8,
+    "leagueCodes": [
+      "PL",
+      "ELC",
+      "PD",
+      "SA",
+      "BL1",
+      "FL1",
+      "DED",
+      "PPL"
+    ],
+    "leaguesWithFixtures": 0,
+    "fixtures24h": 0,
+    "oddsEvents": 0,
+    "matchedRaw": 0,
+    "transferred": 0,
+    "qualified": 0,
+    "noMatch": 0,
+    "noBooks": 0,
+    "shortForm": 0,
+    "settledNow": 0
+  },
+  "updateLog": [
+    {
+      "at": "2026-12-15T11:02:06.502Z",
+      "mode": "morning",
+      "leaguesScanned": 8,
+      "fixtures24h": 0,
+      "oddsEvents": 0,
+      "candidatesCount": 0,
+      "qualifiedCount": 0,
+      "openCount": 0,
+      "settledCount": 0,
+      "wonCount": 0,
+      "lostCount": 0,
+      "voidCount": 0,
+      "noMatch": 0,
+      "noBooks": 0,
+      "shortForm": 0,
+      "candidates": [],
+      "results": []
+    }
+  ],
+  "updated": "2026-12-15T11:02:06.502Z"
+}
