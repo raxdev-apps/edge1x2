@@ -4491,7 +4491,7 @@
       "tags": [
         "HOME_FORTRESS"
       ],
-      "res": "pending",
+      "res": "lost",
       "at": "2026-12-17T18:24:24.098Z",
       "p": 0.3289,
       "pm": 0.3055,
@@ -4499,7 +4499,9 @@
       "evAdj": 0.0391,
       "edge": 2.59,
       "sc": 50,
-      "modelVersion": "2.9.0"
+      "modelVersion": "2.9.0",
+      "score": "2–6",
+      "settledMonth": "2026-12"
     }
   ],
   "oddsSource": "PropLine (EU)",
@@ -4527,9 +4529,37 @@
     "noMatch": 13,
     "noBooks": 0,
     "shortForm": 0,
-    "settledNow": 0
+    "settledNow": 1,
+    "lastSettleAt": "2026-12-18T20:02:03.932Z"
   },
   "updateLog": [
+    {
+      "at": "2026-12-18T20:02:03.932Z",
+      "mode": "settle",
+      "leaguesScanned": 8,
+      "fixtures24h": 33,
+      "candidatesCount": 10,
+      "qualifiedCount": 1,
+      "openCount": 33,
+      "settledCount": 1,
+      "wonCount": 0,
+      "lostCount": 1,
+      "voidCount": 0,
+      "results": [
+        {
+          "id": "t-558482-1",
+          "fd": 558482,
+          "home": "Frosinone",
+          "away": "Lazio",
+          "lg": "Serie A",
+          "k": "1",
+          "score": "2–6",
+          "result": "lost",
+          "r": -1,
+          "trackedOnly": true
+        }
+      ]
+    },
     {
       "at": "2026-12-18T18:05:51.599Z",
       "mode": "morning",
@@ -5172,5 +5202,5 @@
       "results": []
     }
   ],
-  "updated": "2026-12-18T18:05:51.599Z"
+  "updated": "2026-12-18T20:02:03.933Z"
 }
