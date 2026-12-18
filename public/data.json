@@ -4368,7 +4368,7 @@
         "brez EU/UK kvot — spremljano po pošteni kvoti"
       ],
       "tags": [],
-      "res": "pending",
+      "res": "won",
       "at": "2026-12-18T07:09:36.513Z",
       "p": 0.6367,
       "pm": 0.6367,
@@ -4376,7 +4376,9 @@
       "evAdj": 0,
       "edge": 0,
       "sc": 43,
-      "modelVersion": "2.9.0"
+      "modelVersion": "2.9.0",
+      "score": "2–0",
+      "settledMonth": "2026-12"
     },
     {
       "id": "t-558794-2",
@@ -4431,7 +4433,7 @@
         "score pod 68"
       ],
       "tags": [],
-      "res": "pending",
+      "res": "lost",
       "at": "2026-12-18T07:09:36.513Z",
       "p": 0.25,
       "pm": 0.1311,
@@ -4439,7 +4441,9 @@
       "evAdj": 0.5721,
       "edge": 13.64,
       "sc": 35,
-      "modelVersion": "2.9.0"
+      "modelVersion": "2.9.0",
+      "score": "2–0",
+      "settledMonth": "2026-12"
     },
     {
       "id": "t-558486-1",
@@ -4461,7 +4465,7 @@
         "score pod 68"
       ],
       "tags": [],
-      "res": "pending",
+      "res": "lost",
       "at": "2026-12-18T07:09:36.513Z",
       "p": 0.2511,
       "pm": 0.1054,
@@ -4469,7 +4473,9 @@
       "evAdj": 0.8007,
       "edge": 16.02,
       "sc": 24,
-      "modelVersion": "2.9.0"
+      "modelVersion": "2.9.0",
+      "score": "1–5",
+      "settledMonth": "2026-12"
     },
     {
       "id": "t-558482-1",
@@ -4531,10 +4537,61 @@
     "noMatch": 13,
     "noBooks": 0,
     "shortForm": 0,
-    "settledNow": 1,
-    "lastSettleAt": "2026-12-18T21:02:09.282Z"
+    "settledNow": 3,
+    "lastSettleAt": "2026-12-18T22:02:27.218Z"
   },
   "updateLog": [
+    {
+      "at": "2026-12-18T22:02:27.218Z",
+      "mode": "settle",
+      "leaguesScanned": 8,
+      "fixtures24h": 33,
+      "candidatesCount": 10,
+      "qualifiedCount": 1,
+      "openCount": 29,
+      "settledCount": 3,
+      "wonCount": 1,
+      "lostCount": 2,
+      "voidCount": 0,
+      "results": [
+        {
+          "id": "f-562021-1X",
+          "fd": 562021,
+          "home": "West Brom",
+          "away": "Sheffield Utd",
+          "lg": "Championship",
+          "k": "1X",
+          "score": "2–0",
+          "result": "won",
+          "r": 0.57,
+          "trackedOnly": true
+        },
+        {
+          "id": "t-565894-2",
+          "fd": 565894,
+          "home": "Bayern",
+          "away": "Bremen",
+          "lg": "Bundesliga",
+          "k": "2",
+          "score": "2–0",
+          "result": "lost",
+          "r": -1,
+          "trackedOnly": true
+        },
+        {
+          "id": "t-558486-1",
+          "fd": 558486,
+          "home": "Lecce",
+          "away": "Inter",
+          "lg": "Serie A",
+          "k": "1",
+          "score": "1–5",
+          "result": "lost",
+          "r": -1,
+          "trackedOnly": true
+        }
+      ]
+    },
     {
       "at": "2026-12-18T21:02:09.282Z",
       "mode": "settle",
@@ -5231,5 +5288,5 @@
       "results": []
     }
   ],
-  "updated": "2026-12-18T21:02:09.283Z"
+  "updated": "2026-12-18T22:02:27.219Z"
 }
