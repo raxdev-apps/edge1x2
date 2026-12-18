@@ -4399,7 +4399,7 @@
       "tags": [
         "OPPONENT_SLUMP"
       ],
-      "res": "pending",
+      "res": "lost",
       "at": "2026-12-18T07:09:36.513Z",
       "p": 0.3094,
       "pm": 0.2181,
@@ -4407,7 +4407,9 @@
       "evAdj": 0.2223,
       "edge": 10.11,
       "sc": 48,
-      "modelVersion": "2.9.0"
+      "modelVersion": "2.9.0",
+      "score": "2–0",
+      "settledMonth": "2026-12"
     },
     {
       "id": "t-565894-2",
@@ -4530,9 +4532,36 @@
     "noBooks": 0,
     "shortForm": 0,
     "settledNow": 1,
-    "lastSettleAt": "2026-12-18T20:02:03.932Z"
+    "lastSettleAt": "2026-12-18T21:02:09.282Z"
   },
   "updateLog": [
+    {
+      "at": "2026-12-18T21:02:09.282Z",
+      "mode": "settle",
+      "leaguesScanned": 8,
+      "fixtures24h": 33,
+      "candidatesCount": 10,
+      "qualifiedCount": 1,
+      "openCount": 32,
+      "settledCount": 1,
+      "wonCount": 0,
+      "lostCount": 1,
+      "voidCount": 0,
+      "results": [
+        {
+          "id": "t-558794-2",
+          "fd": 558794,
+          "home": "Telstar",
+          "away": "Willem II",
+          "lg": "Eredivisie",
+          "k": "2",
+          "score": "2–0",
+          "result": "lost",
+          "r": -1,
+          "trackedOnly": true
+        }
+      ]
+    },
     {
       "at": "2026-12-18T20:02:03.932Z",
       "mode": "settle",
@@ -5202,5 +5231,5 @@
       "results": []
     }
   ],
-  "updated": "2026-12-18T20:02:03.933Z"
+  "updated": "2026-12-18T21:02:09.283Z"
 }
