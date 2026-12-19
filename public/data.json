@@ -4370,7 +4370,7 @@
       "tags": [
         "OPPONENT_SLUMP"
       ],
-      "res": "pending",
+      "res": "lost",
       "at": "2026-12-18T13:15:49.813Z",
       "p": 0.5156,
       "pm": 0.5156,
@@ -4378,7 +4378,9 @@
       "evAdj": 0,
       "edge": 0,
       "sc": 77,
-      "modelVersion": "2.9.0"
+      "modelVersion": "2.9.0",
+      "score": "3–2",
+      "settledMonth": "2026-12"
     },
     {
       "id": "f-562023-1X",
@@ -4400,7 +4402,7 @@
       "tags": [
         "OPPONENT_SLUMP"
       ],
-      "res": "pending",
+      "res": "won",
       "at": "2026-12-18T13:15:49.813Z",
       "p": 0.6633,
       "pm": 0.6633,
@@ -4408,7 +4410,9 @@
       "evAdj": 0,
       "edge": 0,
       "sc": 62,
-      "modelVersion": "2.9.0"
+      "modelVersion": "2.9.0",
+      "score": "1–1",
+      "settledMonth": "2026-12"
     },
     {
       "id": "f-562022-1",
@@ -4428,7 +4432,7 @@
         "brez EU/UK kvot — spremljano po pošteni kvoti"
       ],
       "tags": [],
-      "res": "pending",
+      "res": "lost",
       "at": "2026-12-18T13:15:49.813Z",
       "p": 0.4106,
       "pm": 0.4106,
@@ -4436,7 +4440,9 @@
       "evAdj": 0,
       "edge": 0,
       "sc": 40,
-      "modelVersion": "2.9.0"
+      "modelVersion": "2.9.0",
+      "score": "0–2",
+      "settledMonth": "2026-12"
     },
     {
       "id": "f-562016-1X",
@@ -4456,7 +4462,7 @@
         "brez EU/UK kvot — spremljano po pošteni kvoti"
       ],
       "tags": [],
-      "res": "pending",
+      "res": "won",
       "at": "2026-12-18T13:15:49.813Z",
       "p": 0.6267,
       "pm": 0.6267,
@@ -4464,7 +4470,9 @@
       "evAdj": 0,
       "edge": 0,
       "sc": 40,
-      "modelVersion": "2.9.0"
+      "modelVersion": "2.9.0",
+      "score": "1–1",
+      "settledMonth": "2026-12"
     },
     {
       "id": "f-562014-X2",
@@ -4486,7 +4494,7 @@
       "tags": [
         "OPPONENT_SLUMP"
       ],
-      "res": "pending",
+      "res": "won",
       "at": "2026-12-18T13:15:49.813Z",
       "p": 0.65,
       "pm": 0.65,
@@ -4494,7 +4502,9 @@
       "evAdj": 0,
       "edge": 0,
       "sc": 40,
-      "modelVersion": "2.9.0"
+      "modelVersion": "2.9.0",
+      "score": "1–4",
+      "settledMonth": "2026-12"
     },
     {
       "id": "t-564797-2",
@@ -4515,7 +4525,7 @@
         "score pod 68"
       ],
       "tags": [],
-      "res": "pending",
+      "res": "lost",
       "at": "2026-12-18T13:15:49.812Z",
       "p": 0.3211,
       "pm": 0.1787,
@@ -4523,7 +4533,9 @@
       "evAdj": 0.4045,
       "edge": 15.33,
       "sc": 36,
-      "modelVersion": "2.9.0"
+      "modelVersion": "2.9.0",
+      "score": "4–0",
+      "settledMonth": "2026-12"
     },
     {
       "id": "t-560695-2",
@@ -4543,7 +4555,7 @@
         "score pod 68"
       ],
       "tags": [],
-      "res": "pending",
+      "res": "won",
       "at": "2026-12-18T13:15:49.812Z",
       "p": 0.3483,
       "pm": 0.2646,
@@ -4551,7 +4563,9 @@
       "evAdj": 0.1506,
       "edge": 8.93,
       "sc": 46,
-      "modelVersion": "2.9.0"
+      "modelVersion": "2.9.0",
+      "score": "1–4",
+      "settledMonth": "2026-12"
     },
     {
       "id": "f-562021-1X",
@@ -4740,9 +4754,109 @@
     "noMatch": 7,
     "noBooks": 0,
     "shortForm": 0,
-    "settledNow": 0
+    "settledNow": 7,
+    "lastSettleAt": "2026-12-19T15:02:09.424Z"
   },
   "updateLog": [
+    {
+      "at": "2026-12-19T15:02:09.424Z",
+      "mode": "settle",
+      "leaguesScanned": 8,
+      "fixtures24h": 29,
+      "candidatesCount": 10,
+      "qualifiedCount": 3,
+      "openCount": 29,
+      "settledCount": 7,
+      "wonCount": 4,
+      "lostCount": 3,
+      "voidCount": 0,
+      "results": [
+        {
+          "id": "f-562024-2",
+          "fd": 562024,
+          "home": "Watford",
+          "away": "Bolton",
+          "lg": "Championship",
+          "k": "2",
+          "score": "3–2",
+          "result": "lost",
+          "r": -1,
+          "trackedOnly": true
+        },
+        {
+          "id": "f-562023-1X",
+          "fd": 562023,
+          "home": "Swansea",
+          "away": "Preston NE",
+          "lg": "Championship",
+          "k": "1X",
+          "score": "1–1",
+          "result": "won",
+          "r": 0.51,
+          "trackedOnly": true
+        },
+        {
+          "id": "f-562022-1",
+          "fd": 562022,
+          "home": "Birmingham",
+          "away": "West Ham",
+          "lg": "Championship",
+          "k": "1",
+          "score": "0–2",
+          "result": "lost",
+          "r": -1,
+          "trackedOnly": true
+        },
+        {
+          "id": "f-562016-1X",
+          "fd": 562016,
+          "home": "Millwall",
+          "away": "Charlton",
+          "lg": "Championship",
+          "k": "1X",
+          "score": "1–1",
+          "result": "won",
+          "r": 0.6,
+          "trackedOnly": true
+        },
+        {
+          "id": "f-562014-X2",
+          "fd": 562014,
+          "home": "Bristol City",
+          "away": "Cardiff",
+          "lg": "Championship",
+          "k": "X2",
+          "score": "1–4",
+          "result": "won",
+          "r": 0.54,
+          "trackedOnly": true
+        },
+        {
+          "id": "t-564797-2",
+          "fd": 564797,
+          "home": "Sevilla FC",
+          "away": "Santander",
+          "lg": "Primera Division",
+          "k": "2",
+          "score": "4–0",
+          "result": "lost",
+          "r": -1,
+          "trackedOnly": true
+        },
+        {
+          "id": "t-560695-2",
+          "fd": 560695,
+          "home": "Brentford",
+          "away": "Newcastle",
+          "lg": "Premier League",
+          "k": "2",
+          "score": "1–4",
+          "result": "won",
+          "r": 2.86,
+          "trackedOnly": true
+        }
+      ]
+    },
     {
       "at": "2026-12-19T13:15:41.345Z",
       "mode": "morning",
@@ -5900,26 +6014,7 @@
       "shortForm": 0,
       "candidates": [],
       "results": []
-    },
-    {
-      "at": "2026-12-15T21:07:19.012Z",
-      "mode": "morning",
-      "leaguesScanned": 8,
-      "fixtures24h": 0,
-      "oddsEvents": 0,
-      "candidatesCount": 0,
-      "qualifiedCount": 0,
-      "openCount": 0,
-      "settledCount": 0,
-      "wonCount": 0,
-      "lostCount": 0,
-      "voidCount": 0,
-      "noMatch": 0,
-      "noBooks": 0,
-      "shortForm": 0,
-      "candidates": [],
-      "results": []
     }
   ],
-  "updated": "2026-12-19T13:15:41.345Z"
+  "updated": "2026-12-19T15:02:09.425Z"
 }
