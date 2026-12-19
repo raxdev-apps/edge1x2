@@ -4139,7 +4139,7 @@
         "score pod 68"
       ],
       "tags": [],
-      "res": "pending",
+      "res": "lost",
       "at": "2026-12-18T18:05:51.598Z",
       "p": 0.3522,
       "pm": 0.2614,
@@ -4147,7 +4147,9 @@
       "evAdj": 0.3398,
       "edge": 13,
       "sc": 46,
-      "modelVersion": "2.9.0"
+      "modelVersion": "2.9.0",
+      "score": "4–1",
+      "settledMonth": "2026-12"
     },
     {
       "id": "t-564792-1",
@@ -4754,10 +4756,37 @@
     "noMatch": 7,
     "noBooks": 0,
     "shortForm": 0,
-    "settledNow": 7,
-    "lastSettleAt": "2026-12-19T15:02:09.424Z"
+    "settledNow": 1,
+    "lastSettleAt": "2026-12-19T16:02:06.871Z"
   },
   "updateLog": [
+    {
+      "at": "2026-12-19T16:02:06.871Z",
+      "mode": "settle",
+      "leaguesScanned": 8,
+      "fixtures24h": 29,
+      "candidatesCount": 10,
+      "qualifiedCount": 3,
+      "openCount": 28,
+      "settledCount": 1,
+      "wonCount": 0,
+      "lostCount": 1,
+      "voidCount": 0,
+      "results": [
+        {
+          "id": "t-558480-2",
+          "fd": 558480,
+          "home": "Sassuolo",
+          "away": "Parma",
+          "lg": "Serie A",
+          "k": "2",
+          "score": "4–1",
+          "result": "lost",
+          "r": -1,
+          "trackedOnly": true
+        }
+      ]
+    },
     {
       "at": "2026-12-19T15:02:09.424Z",
       "mode": "settle",
@@ -5995,26 +6024,7 @@
       "shortForm": 0,
       "candidates": [],
       "results": []
-    },
-    {
-      "at": "2026-12-16T06:32:26.491Z",
-      "mode": "morning",
-      "leaguesScanned": 8,
-      "fixtures24h": 0,
-      "oddsEvents": 0,
-      "candidatesCount": 0,
-      "qualifiedCount": 0,
-      "openCount": 0,
-      "settledCount": 0,
-      "wonCount": 0,
-      "lostCount": 0,
-      "voidCount": 0,
-      "noMatch": 0,
-      "noBooks": 0,
-      "shortForm": 0,
-      "candidates": [],
-      "results": []
     }
   ],
-  "updated": "2026-12-19T15:02:09.425Z"
+  "updated": "2026-12-19T16:02:06.872Z"
 }
