@@ -4306,7 +4306,7 @@
         "brez EU/UK kvot — spremljano po pošteni kvoti"
       ],
       "tags": [],
-      "res": "pending",
+      "res": "won",
       "at": "2026-12-18T18:05:51.598Z",
       "p": 0.69,
       "pm": 0.69,
@@ -4314,7 +4314,9 @@
       "evAdj": 0,
       "edge": 0,
       "sc": 59,
-      "modelVersion": "2.9.0"
+      "modelVersion": "2.9.0",
+      "score": "1–1",
+      "settledMonth": "2026-12"
     },
     {
       "id": "f-562017-X2",
@@ -4366,7 +4368,7 @@
       "tags": [
         "OPPONENT_SLUMP"
       ],
-      "res": "pending",
+      "res": "lost",
       "at": "2026-12-18T18:05:51.598Z",
       "p": 0.67,
       "pm": 0.67,
@@ -4374,7 +4376,9 @@
       "evAdj": 0,
       "edge": 0,
       "sc": 51,
-      "modelVersion": "2.9.0"
+      "modelVersion": "2.9.0",
+      "score": "3–1",
+      "settledMonth": "2026-12"
     },
     {
       "id": "f-562013-1X",
@@ -5270,9 +5274,49 @@
     "noMatch": 0,
     "noBooks": 0,
     "shortForm": 0,
-    "settledNow": 8
+    "settledNow": 2,
+    "lastSettleAt": "2026-12-19T18:02:18.982Z"
   },
   "updateLog": [
+    {
+      "at": "2026-12-19T18:02:18.982Z",
+      "mode": "settle",
+      "leaguesScanned": 8,
+      "fixtures24h": 25,
+      "candidatesCount": 10,
+      "qualifiedCount": 2,
+      "openCount": 29,
+      "settledCount": 2,
+      "wonCount": 1,
+      "lostCount": 1,
+      "voidCount": 0,
+      "results": [
+        {
+          "id": "f-562018-1X",
+          "fd": 562018,
+          "home": "Derby County",
+          "away": "Lincoln City",
+          "lg": "Championship",
+          "k": "1X",
+          "score": "1–1",
+          "result": "won",
+          "r": 0.45,
+          "trackedOnly": true
+        },
+        {
+          "id": "f-562015-X2",
+          "fd": 562015,
+          "home": "Norwich",
+          "away": "Wolverhampton",
+          "lg": "Championship",
+          "k": "X2",
+          "score": "3–1",
+          "result": "lost",
+          "r": -1,
+          "trackedOnly": true
+        }
+      ]
+    },
     {
       "at": "2026-12-19T17:37:08.581Z",
       "mode": "morning",
@@ -6802,26 +6846,7 @@
       "shortForm": 0,
       "candidates": [],
       "results": []
-    },
-    {
-      "at": "2026-12-16T17:54:42.886Z",
-      "mode": "morning",
-      "leaguesScanned": 8,
-      "fixtures24h": 0,
-      "oddsEvents": 0,
-      "candidatesCount": 0,
-      "qualifiedCount": 0,
-      "openCount": 0,
-      "settledCount": 0,
-      "wonCount": 0,
-      "lostCount": 0,
-      "voidCount": 0,
-      "noMatch": 0,
-      "noBooks": 0,
-      "shortForm": 0,
-      "candidates": [],
-      "results": []
     }
   ],
-  "updated": "2026-12-19T17:37:08.581Z"
+  "updated": "2026-12-19T18:02:18.983Z"
 }
