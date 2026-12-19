@@ -1,5 +1,7 @@
 import React, { useState } from 'react';
 import {
+  BetRecord,
+  requiredOdds,
   computeModelStats,
   computeStats,
   computeOddsBands,
@@ -11,8 +13,8 @@ import {
   MODEL_VERSION,
   OddsFormat,
 } from '../lib/edgeEngine';
-import { formatDateTime, STATUS_LABELS } from '../lib/i18n';
-import { Sparkline } from './Visuals';
+import { formatDateTime, MARKET_LABELS, STATUS_LABELS } from '../lib/i18n';
+import { ClubCrest, Sparkline } from './Visuals';
 
 interface ResultsViewProps {
   state: EdgeState;
@@ -36,6 +38,196 @@ function inPeriod(iso: string, per: PeriodKey): boolean {
   const mon = new Date(n.getFullYear(), n.getMonth(), n.getDate() - ((n.getDay() + 6) % 7));
   return d >= localDate(mon) && d <= today;
 }
+
+const GREEN = '#3CCB7F';
+const RED = '#F04B4B';
+const BLUE = '#6EA8FE';
+
+const TIPS: Record<Lang, Record<string, string>> = {
+  sl: {
+    odds: 'Kvota, po kateri je bila stava zabeležena (najvišja najdena EU/UK kvota ali poštena kvota 1/p, kadar stavnice ni).',
+    req: 'Najnižja kvota, pri kateri ima stava še vsaj +3 % prednosti pred modelom (in najmanj 2.00). Nižja kvota = samo spremljanje.',
+    pModel: 'Verjetnost izida po našem modelu: utežena forma zadnjih 6 tekem (40 % splošno, 60 % doma/gostje), PPG in gol razlika.',
+    pMarket: 'Verjetnost, ki jo izid ima po kvotah stavnic, ko odstranimo njihovo maržo.',
+    edge: 'Prednost = za koliko je verjetnost modela višja od verjetnosti, ki jo kaže kvota. Za igro mora biti vsaj +3 %.',
+    ev: 'Prilagojen pričakovani donos: 40 % model + 60 % trg, pomnoženo s kvoto. Za igro mora biti vsaj +2 %.',
+    score: 'Edge Score 0–100: skupna moč signala (forma, doma/gostje, PPG, gol razlika, EV). Prag za igro je 68.',
+    src: 'Od kod je kvota: ime stavnice ali poštena kvota (1/p), kadar za tekmo ni bilo kvot stavnic.',
+    verdict: 'Ali je stava ob zapisu izpolnjevala pogoje za igro: kvota ≥ zahtevana in Edge Score ≥ 68.',
+    stake: 'Vložek v enotah R. 1R = 1 % bankrolla na začetku meseca.',
+  },
+  en: {
+    odds: 'Odds the bet was recorded at (highest EU/UK price found, or fair odds 1/p when no bookmaker).',
+    req: 'Lowest odds that still give at least +3% edge over the model (and at least 2.00). Lower = track only.',
+    pModel: 'Probability of the outcome according to our model: weighted last-6 form (40% overall, 60% venue), PPG and goal difference.',
+    pMarket: 'Probability implied by bookmaker odds after removing their margin.',
+    edge: 'Edge = how much the model probability exceeds the probability implied by the odds. Needs ≥ +3% to play.',
+    ev: 'Adjusted expected value: 40% model + 60% market, times the odds. Needs ≥ +2% to play.',
+    score: 'Edge Score 0–100: overall signal strength (form, venue, PPG, goal difference, EV). Play threshold is 68.',
+    src: 'Where the price came from: bookmaker name, or fair odds (1/p) when no bookmaker odds existed.',
+    verdict: 'Whether the bet met play criteria when recorded: odds ≥ required and Edge Score ≥ 68.',
+    stake: 'Stake in R units. 1R = 1% of the bankroll at the start of the month.',
+  },
+};
+
+/** Label that explains itself on hover (desktop) or tap (touch). */
+const InfoLabel: React.FC<{ label: string; tip: string }> = ({ label, tip }) => {
+  const [open, setOpen] = useState(false);
+  return (
+    <span className="relative inline-block">
+      <button
+        type="button"
+        onClick={(e) => {
+          e.stopPropagation();
+          setOpen((o) => !o);
+        }}
+        onMouseEnter={() => setOpen(true)}
+        onMouseLeave={() => setOpen(false)}
+        className="text-[var(--mut)] underline decoration-dotted decoration-[var(--dim)] underline-offset-2 cursor-help text-left"
+      >
+        {label}
+      </button>
+      {open && (
+        <span className="absolute z-30 left-0 top-full mt-1.5 w-64 max-w-[78vw] rounded-xl border border-[var(--line2)] bg-[var(--solid)] p-2.5 text-[11px] leading-relaxed text-[var(--soft)] shadow-2xl">
+          {tip}
+        </span>
+      )}
+    </span>
+  );
+};
+
+const LedgerRow: React.FC<{ b: BetRecord; lang: Lang; oddsFmt: OddsFormat }> = ({ b, lang, oddsFmt }) => {
+  const sl = lang === 'sl';
+  const [open, setOpen] = useState(false);
+  const t = TIPS[lang];
+  const played = !b.trackedOnly;
+  const u = b.res === 'won' ? b.R * (b.odds - 1) : b.res === 'lost' ? -b.R : 0;
+  const isFair = b.oddsType === 'fair' || b.bk === 'Poštena kvota';
+  const src = isFair ? (sl ? 'Poštena kvota (1/p)' : 'Fair odds (1/p)') : b.bk || (sl ? 'EU/UK stavnica' : 'EU/UK bookmaker');
+  const req = b.p ? requiredOdds(b.p) : 0;
+  const oddsOk = req > 0 && b.odds >= req - 1e-9 && !isFair;
+  const scoreOk = (b.sc || 0) >= 68;
+  const qualified = played || (oddsOk && scoreOk);
+  const [home, away] = b.name.split(' : ');
+  const backed = b.k === '1' || b.k === '1X' ? home : away || home;
+  const resColor = b.res === 'won' ? GREEN : b.res === 'lost' ? RED : 'var(--mut)';
+  const edgePct = b.edge ?? (b.p && b.odds ? (b.p * b.odds - 1) * 100 : 0);
+  const evPct = (b.evAdj || 0) * 100;
+
+  const metric = (label: string, tip: string, value: React.ReactNode, color?: string) => (
+    <div className="flex items-center justify-between gap-2 py-1.5">
+      <InfoLabel label={label} tip={tip} />
+      <b className="mono text-right" style={color ? { color } : undefined}>
+        {value}
+      </b>
+    </div>
+  );
+
+  return (
+    <div
+      className="transition-colors"
+      style={
+        played
+          ? {
+              borderLeft: `3px solid ${GREEN}`,
+              background: `linear-gradient(90deg, ${GREEN}22, transparent 70%)`,
+            }
+          : { borderLeft: '3px solid transparent' }
+      }
+    >
+      <button
+        type="button"
+        onClick={() => setOpen(!open)}
+        aria-expanded={open}
+        className="w-full flex items-center gap-3 px-3 py-3 text-left cursor-pointer"
+      >
+        <ClubCrest name={backed} size="sm" highlighted={played} />
+        <div className="min-w-0 flex-1">
+          <div className="font-bold text-sm truncate" style={{ color: played ? GREEN : 'var(--txt)' }}>
+            {home}
+            {away ? ` – ${away}` : ''}
+          </div>
+          <div className="text-xs text-[var(--mut)] mono truncate">
+            {formatDateTime(b.at, lang)} · <span className="text-[var(--soft)]">{MARKET_LABELS[lang][b.k]}</span> ·{' '}
+            <span className="text-[var(--amber)]">@{formatOdds(b.odds, oddsFmt)}</span>
+            {b.score ? (
+              <>
+                {' · '}
+                <b style={{ color: resColor }}>{b.score}</b>
+              </>
+            ) : null}
+          </div>
+        </div>
+        <div className="text-right shrink-0 space-y-1">
+          <div className="mono font-extrabold text-sm" style={{ color: resColor }}>
+            {b.res === 'pending'
+              ? sl
+                ? 'odprto'
+                : 'open'
+              : b.res === 'void'
+                ? 'void'
+                : `${u >= 0 ? '+' : ''}${u.toFixed(2)}R`}
+          </div>
+          {played ? (
+            <span
+              className="inline-block mono text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full"
+              style={{ backgroundColor: GREEN, color: '#06210F' }}
+            >
+              ● {sl ? 'Igrano' : 'Played'}
+            </span>
+          ) : (
+            <span className="inline-block mono text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full border border-[var(--line2)] text-[var(--mut)]">
+              {sl ? 'Spremljano ✓' : 'Tracked ✓'}
+            </span>
+          )}
+        </div>
+        <span className="mono text-lg text-[var(--mut)] w-4 text-center shrink-0">{open ? '−' : '+'}</span>
+      </button>
+
+      {open && (
+        <div className="px-3 pb-3 text-xs">
+          <div className="grid sm:grid-cols-2 gap-x-8 border-t border-[var(--line)] pt-1.5">
+            {metric(sl ? 'Kvota ob stavi' : 'Odds at bet', t.odds, formatOdds(b.odds, oddsFmt), oddsOk ? GREEN : undefined)}
+            {metric(
+              sl ? 'Zahtevana kvota' : 'Required odds',
+              t.req,
+              req ? formatOdds(req, oddsFmt) : '—'
+            )}
+            {metric(sl ? 'Verjetnost modela' : 'Model probability', t.pModel, b.p ? `${(b.p * 100).toFixed(1)} %` : '—', b.p && b.pm && b.p > b.pm ? GREEN : undefined)}
+            {metric(sl ? 'Verjetnost trga' : 'Market probability', t.pMarket, b.pm ? `${(b.pm * 100).toFixed(1)} %` : '—')}
+            {metric(
+              sl ? 'Prednost' : 'Edge',
+              t.edge,
+              `${edgePct >= 0 ? '+' : ''}${edgePct.toFixed(1)} %`,
+              edgePct >= 3 ? GREEN : edgePct < 0 ? RED : 'var(--amber)'
+            )}
+            {metric(
+              sl ? 'Prilagojen EV' : 'Adjusted EV',
+              t.ev,
+              `${evPct >= 0 ? '+' : ''}${evPct.toFixed(1)} %`,
+              evPct >= 2 ? GREEN : evPct < 0 ? RED : 'var(--amber)'
+            )}
+            {metric('Edge Score', t.score, `${b.sc || '—'} / 100`, scoreOk ? GREEN : b.sc && b.sc < 50 ? RED : 'var(--amber)')}
+            {played && metric(sl ? 'Vložek' : 'Stake', t.stake, `${b.R.toFixed(2)} R`)}
+            {metric(sl ? 'Vir kvote' : 'Odds source', t.src, src, isFair ? 'var(--amber)' : undefined)}
+            {metric(
+              sl ? 'Ocena' : 'Verdict',
+              t.verdict,
+              qualified ? (sl ? 'ustrezala' : 'qualified') : sl ? 'ni ustrezala' : 'not qualified',
+              qualified ? GREEN : RED
+            )}
+          </div>
+          {b.trackedOnly && b.missReasons && b.missReasons.length > 0 && (
+            <div className="mt-1.5 text-[11px] text-[var(--mut)]">
+              <b className="text-[var(--soft)]">{sl ? 'Zakaj samo spremljano:' : 'Why tracked only:'}</b>{' '}
+              {b.missReasons.join(' · ')}
+            </div>
+          )}
+        </div>
+      )}
+    </div>
+  );
+};
 
 export const ResultsView: React.FC<ResultsViewProps> = ({ state, lang, oddsFmt, signedIn = false, onOpenJournal }) => {
   const sl = lang === 'sl';
@@ -382,123 +574,38 @@ export const ResultsView: React.FC<ResultsViewProps> = ({ state, lang, oddsFmt, 
               : 'No automatically recorded examples in this period yet. The system logs every scanned fixture on the next run.'}
           </p>
         ) : (
-          <div className="divide-y divide-[var(--line)]">
-            {visibleBets.map((b) => {
-              const u = b.res === 'won' ? b.R * (b.odds - 1) : b.res === 'lost' ? -b.R : 0;
-              const isFair = b.oddsType === 'fair' || b.bk === 'Poštena kvota';
-              const oddsSourceLabel = isFair
-                ? sl
-                  ? 'Poštena kvota (1/p)'
-                  : 'Fair odds (1/p)'
-                : b.bk || (sl ? 'EU/UK stavnica' : 'EU/UK bookmaker');
-
+          <div className="space-y-6">
+            {(['played', 'tracked'] as const).map((grp) => {
+              const list = visibleBets.filter((b) => (grp === 'played' ? !b.trackedOnly : Boolean(b.trackedOnly)));
+              if (list.length === 0) return null;
+              const isPlayed = grp === 'played';
+              const settled = list.filter((b) => b.res === 'won' || b.res === 'lost');
+              const w = settled.filter((b) => b.res === 'won').length;
+              const r = settled.reduce((acc, b) => acc + (b.res === 'won' ? b.R * (b.odds - 1) : -b.R), 0);
               return (
-                <details key={b.id} className="py-3 group">
-                  <summary className="flex items-center justify-between gap-3 cursor-pointer list-none">
-                    <div className="min-w-0">
-                      <div className="flex items-center gap-2 flex-wrap">
-                        <span className="font-bold text-sm text-[var(--txt)] truncate">
-                          {b.name}
-                        </span>
-                        {b.score && (
-                          <span className="mono text-xs font-bold text-[var(--soft)]">
-                            {b.score}
-                          </span>
-                        )}
-                        <span className="mono text-xs text-[var(--amber)] font-bold">
-                          ({b.k} @ {formatOdds(b.odds, oddsFmt)})
-                        </span>
-                      </div>
-                      <div className="text-xs text-[var(--mut)] mono mt-0.5 flex flex-wrap items-center gap-x-1.5">
-                        <span
-                          className={`font-extrabold uppercase tracking-wider text-[10px] ${
-                            !b.trackedOnly
-                              ? 'text-[var(--acc)]'
-                              : isFair
-                                ? 'text-[var(--amber)]'
-                                : 'text-[var(--soft)]'
-                          }`}
-                        >
-                          {!b.trackedOnly
-                            ? sl
-                              ? 'IGRANO'
-                              : 'PLAYED'
-                            : isFair
-                              ? sl
-                                ? 'SPREMLJANO · POŠTENA KVOTA'
-                                : 'TRACKED · FAIR ODDS'
-                              : sl
-                                ? 'SPREMLJANO'
-                                : 'TRACKED'}
-                        </span>
-                        <span>·</span>
-                        <span>{oddsSourceLabel}</span>
-                        <span>·</span>
-                        <span>{formatDateTime(b.at, lang)}</span>
-                        {!b.trackedOnly && (
-                          <>
-                            <span>·</span>
-                            <span>{b.R.toFixed(2)}R</span>
-                          </>
-                        )}
-                        {b.sc ? (
-                          <>
-                            <span>·</span>
-                            <span>Score {b.sc}</span>
-                          </>
-                        ) : null}
-                      </div>
-                    </div>
-                    <div className="mono font-extrabold text-sm shrink-0">
-                      {b.res === 'pending' ? (
-                        <span className="text-[var(--mut)]">{sl ? 'V teku' : 'Open'}</span>
-                      ) : b.res === 'void' ? (
-                        <span className="text-[var(--mut)]">Void</span>
-                      ) : (
-                        <span className={u >= 0 ? 'text-[#3CCB7F]' : 'text-[#F04B4B]'}>
-                          {u >= 0 ? '+' : ''}
-                          {u.toFixed(2)}R
-                        </span>
-                      )}
-                    </div>
-                  </summary>
-                  <div className="mt-2.5 pt-2.5 border-t border-dashed border-[var(--line)] space-y-2 text-xs">
-                    <div className="grid grid-cols-2 sm:grid-cols-6 gap-2">
-                      <div>
-                        <span className="text-[var(--mut)] block">{sl ? 'Verjetnost modela' : 'Model prob'}</span>
-                        <b className="mono">{b.p ? `${(b.p * 100).toFixed(1)} %` : '—'}</b>
-                      </div>
-                      <div>
-                        <span className="text-[var(--mut)] block">{sl ? 'Verjetnost trga' : 'Market prob'}</span>
-                        <b className="mono">{b.pm ? `${(b.pm * 100).toFixed(1)} %` : '—'}</b>
-                      </div>
-                      <div>
-                        <span className="text-[var(--mut)] block">{sl ? 'Prilagojen EV' : 'Adjusted EV'}</span>
-                        <b className="mono">{b.evAdj != null ? `${(b.evAdj * 100).toFixed(1)} %` : '—'}</b>
-                      </div>
-                      <div>
-                        <span className="text-[var(--mut)] block">Edge Score</span>
-                        <b className="mono">{b.sc || '—'} / 100</b>
-                      </div>
-                      <div>
-                        <span className="text-[var(--mut)] block">{sl ? 'Vir kvote' : 'Odds source'}</span>
-                        <b className="mono">{oddsSourceLabel}</b>
-                      </div>
-                      <div>
-                        <span className="text-[var(--mut)] block">{sl ? 'Verzija modela' : 'Model version'}</span>
-                        <b className="mono">v{b.modelVersion || MODEL_VERSION}</b>
-                      </div>
-                    </div>
-                    {b.trackedOnly && b.missReasons && b.missReasons.length > 0 && (
-                      <div className="text-[11px] text-[var(--mut)]">
-                        <b className="text-[var(--soft)]">
-                          {sl ? 'Razlog spremljanja (brez igre):' : 'Tracked reason (not played):'}
-                        </b>{' '}
-                        {b.missReasons.join(' · ')}
-                      </div>
-                    )}
+                <section key={grp} className="space-y-1">
+                  <div className="flex flex-wrap items-end justify-between gap-2 pb-2 border-b border-[var(--line2)]">
+                    <h4
+                      className="text-sm sm:text-base font-extrabold inline-flex items-center gap-2"
+                      style={{ color: isPlayed ? GREEN : BLUE }}
+                    >
+                      <span className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: isPlayed ? GREEN : BLUE }} />
+                      {isPlayed ? (sl ? 'Igrano' : 'Played') : sl ? 'Spremljano' : 'Tracked'} ({list.length})
+                    </h4>
+                    <span className="mono text-xs text-[var(--mut)]">
+                      {w} / {settled.length - w} ·{' '}
+                      <b style={{ color: r >= 0 ? GREEN : RED }}>
+                        {r >= 0 ? '+' : ''}
+                        {r.toFixed(2)}R
+                      </b>
+                    </span>
                   </div>
-                </details>
+                  <div className="divide-y divide-[var(--line)]">
+                    {list.map((b) => (
+                      <LedgerRow key={b.id} b={b} lang={lang} oddsFmt={oddsFmt} />
+                    ))}
+                  </div>
+                </section>
               );
             })}
           </div>
