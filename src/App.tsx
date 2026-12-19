@@ -9,7 +9,6 @@ import {
   Settings,
   SlidersHorizontal,
   Sun,
-  Target,
   TrendingUp,
 } from 'lucide-react';
 import {
@@ -49,12 +48,11 @@ import { GuideModal, NewsModal, SettingsModal } from './components/Modals';
 import { ResultsView } from './components/ResultsView';
 import { OfflineIndicator, PWAInstallButton } from './components/PWACards';
 import { RxLoginSlot, rxSignIn, useRxUser } from './components/RxAuthCard';
-import { TodayView } from './components/TodayView';
 import { ScannerView } from './components/ScannerView';
 import { StarterGuideModal } from './components/StarterGuideModal';
 import { BackgroundFx, EdgeLogo, LangFlag } from './components/Visuals';
 
-type TabKey = 'home' | 'today' | 'scanner' | 'analyzer' | 'journal' | 'results' | 'calculator';
+type TabKey = 'home' | 'scanner' | 'analyzer' | 'journal' | 'results' | 'calculator';
 
 interface UiPrefs {
   lang: Lang;
@@ -385,8 +383,7 @@ export default function App() {
 
   const navItems: { key: TabKey; label: string; icon: React.ComponentType<{ className?: string }>; badge?: number }[] = [
     { key: 'home', label: sl ? 'Domov' : 'Home', icon: Home },
-    { key: 'today', label: sl ? 'Danes' : 'Today', icon: Target, badge: toPlayCount || undefined },
-    { key: 'scanner', label: sl ? 'Kandidati' : 'Candidates', icon: Radar },
+    { key: 'scanner', label: sl ? 'Kandidati' : 'Candidates', icon: Radar, badge: toPlayCount || undefined },
     { key: 'analyzer', label: sl ? 'Analiza' : 'Analyzer', icon: SlidersHorizontal },
     { key: 'journal', label: sl ? 'Dnevnik' : 'Journal', icon: NotebookPen },
     { key: 'results', label: sl ? 'Rezultati' : 'Results', icon: BarChart3 },
@@ -553,6 +550,7 @@ export default function App() {
                 glowOn={ui.glowOn}
                 onToggleGlow={() => setUi((prev) => ({ ...prev, glowOn: !prev.glowOn }))}
                 onNavigate={(t) => {
+                  if (t === 'scanner') setFilters((f) => ({ ...f, q: false, search: '' }));
                   setTab(t);
                   window.scrollTo({ top: 0, behavior: 'smooth' });
                 }}
@@ -564,27 +562,6 @@ export default function App() {
                 onOpenStarterGuide={() => setStarterGuideOpen(true)}
                 onOpenNews={openNews}
                 hasNewUpdate={hasNewUpdate}
-              />
-            )}
-
-            {tab === 'today' && (
-              <TodayView
-                state={state}
-                lang={ui.lang}
-                oddsFmt={ui.oddsFmt}
-                signedIn={rx.signedIn}
-                cloudAvailable={rx.available}
-                onPlaceBet={handlePlaceBet}
-                onAnalyze={(m) => {
-                  setFilters((f) => ({ ...f, q: false, m: 'Vsi', tag: 'Vsi', search: m.home }));
-                  goTab('scanner');
-                }}
-                onOpenScanner={() => {
-                  setFilters((f) => ({ ...f, search: '' }));
-                  goTab('scanner');
-                }}
-                onOpenJournal={() => goTab('journal')}
-                onSignIn={rxSignIn}
               />
             )}
 
@@ -676,7 +653,7 @@ export default function App() {
 
           {/* Mobile Bottom Floating Pill Nav */}
           <nav
-            className="lg:hidden fixed bottom-3 left-1/2 -translate-x-1/2 z-40 w-[min(560px,calc(100%-20px))] grid grid-cols-7 gap-0.5 p-1.5 rounded-2xl border border-[var(--line2)] backdrop-blur-lg shadow-2xl"
+            className="lg:hidden fixed bottom-3 left-1/2 -translate-x-1/2 z-40 w-[min(560px,calc(100%-20px))] grid grid-cols-6 gap-1 p-1.5 rounded-2xl border border-[var(--line2)] backdrop-blur-lg shadow-2xl"
             style={{ backgroundColor: 'color-mix(in srgb, var(--solid) 92%, transparent)' }}
             aria-label={sl ? 'Mobilna navigacija' : 'Mobile navigation'}
           >
@@ -691,7 +668,7 @@ export default function App() {
                     setTab(item.key);
                     window.scrollTo({ top: 0, behavior: 'smooth' });
                   }}
-                  className={`relative flex flex-col items-center justify-center gap-0.5 py-2 px-0.5 rounded-xl text-[9.5px] font-bold transition-colors cursor-pointer ${
+                  className={`relative flex flex-col items-center justify-center gap-0.5 py-2 px-1 rounded-xl text-[10px] font-bold transition-colors cursor-pointer ${
                     active ? 'edge-btn-primary' : 'text-[var(--mut)] hover:text-[var(--txt)]'
                   }`}
                 >
@@ -736,7 +713,10 @@ export default function App() {
           setTab('scanner');
           window.scrollTo({ top: 0, behavior: 'smooth' });
         }}
-        onOpenToday={() => goTab('today')}
+        onOpenToday={() => {
+          setFilters((f) => ({ ...f, q: false, search: '' }));
+          goTab('scanner');
+        }}
       />
 
       {loginPromptOpen && (

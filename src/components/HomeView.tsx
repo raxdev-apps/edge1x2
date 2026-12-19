@@ -25,7 +25,7 @@ interface HomeViewProps {
   liveError: string | null;
   glowOn: boolean;
   onToggleGlow: () => void;
-  onNavigate: (tab: 'home' | 'today' | 'scanner' | 'analyzer' | 'journal' | 'results' | 'calculator') => void;
+  onNavigate: (tab: 'home' | 'scanner' | 'analyzer' | 'journal' | 'results' | 'calculator') => void;
   onStartNewMatch: () => void;
   onOpenStarterGuide: () => void;
   onOpenNews: () => void;
@@ -164,11 +164,11 @@ export const HomeView: React.FC<HomeViewProps> = ({
           <div className="flex flex-wrap gap-3">
             <button
               type="button"
-              onClick={() => onNavigate('today')}
+              onClick={() => onNavigate('scanner')}
               className="edge-btn-primary px-5 py-3 rounded-xl text-sm font-extrabold inline-flex items-center gap-2 cursor-pointer whitespace-nowrap"
             >
               <Radar className="w-4 h-4" />
-              <span>{sl ? `Danes igraj (${toPlayCount})` : `Play today (${toPlayCount})`}</span>
+              <span>{sl ? `Kandidati · ${toPlayCount} za igro` : `Candidates · ${toPlayCount} to play`}</span>
               <ArrowRight className="w-4 h-4" />
             </button>
             <button

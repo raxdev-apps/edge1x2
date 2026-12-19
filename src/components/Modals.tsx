@@ -434,7 +434,7 @@ export const NewsModal: React.FC<NewsModalProps> = ({
               </div>
             </div>
             <span className="edge-btn-primary px-3.5 py-2 rounded-xl text-xs font-extrabold inline-flex items-center gap-1.5 shrink-0">
-              {sl ? 'Nasveti in analize' : 'Tips & analysis'}
+              {sl ? 'Odpri kandidate' : 'Open candidates'}
               <ArrowRight className="w-3.5 h-3.5" />
             </span>
           </div>

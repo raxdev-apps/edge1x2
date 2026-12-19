@@ -2,6 +2,7 @@ import React, { useMemo, useState } from 'react';
 import {
   Check,
   ChevronDown,
+  CircleDot,
   Eye,
   Pencil,
   Plus,
@@ -26,6 +27,8 @@ import {
   ppg,
   requiredOdds,
   ScannerFilters,
+  notStarted,
+  DailyPick,
   userBetFor,
   SignalTag,
   TAGS,
@@ -69,6 +72,8 @@ export const ScannerView: React.FC<ScannerViewProps> = ({
   const [selectedMarketMap, setSelectedMarketMap] = useState<Record<string, MarketKey>>({});
   const [expandedBooksMap, setExpandedBooksMap] = useState<Record<string, boolean>>({});
   const [showHow, setShowHow] = useState(false);
+  const [showFilters, setShowFilters] = useState(false);
+  const [openMap, setOpenMap] = useState<Record<string, boolean>>({});
 
   // Matches the player already played or tracked leave the candidate list (they live in Journal / Results)
   const handledCount = useMemo(
@@ -89,6 +94,12 @@ export const ScannerView: React.FC<ScannerViewProps> = ({
 
   const cards = useMemo(() => {
     const q = filters.search.trim().toLowerCase();
+    // Qualified for PLAY = model's daily picks (passed all filters + adj. EV >= 2 %) that haven't kicked off.
+    // Everything else is qualified for TRACKING only.
+    const playMap = new Map<string, DailyPick>();
+    for (const dp of pick(state.matches, state.maxPicks || 5, lang)) {
+      if (notStarted(dp.m)) playMap.set(dp.m.id, dp);
+    }
     return state.matches
       .map((m) => {
         if (userBetFor(state.bets, m)) return null;
@@ -104,15 +115,30 @@ export const ScannerView: React.FC<ScannerViewProps> = ({
           })
           .sort((a, b) => Number(b.ok) - Number(a.ok) || Number(b.o >= filters.min) - Number(a.o >= filters.min) || b.sc - a.sc);
 
-        const preferred = selectedMarketMap[m.id];
+        const dp = playMap.get(m.id);
+        const preferred = selectedMarketMap[m.id] || dp?.c.k;
         const chosen =
           (preferred && evaluated.find((c) => c.k === preferred)) || evaluated[0];
         if (!chosen) return null;
-        return { m, chosen, evaluated };
+        const cat: 'play' | 'track' = dp ? 'play' : 'track';
+        return { m, chosen, evaluated, dp, cat };
       })
-      .filter((x): x is { m: MatchData; chosen: ReturnType<typeof calc>; evaluated: ReturnType<typeof calc>[] } => x !== null)
-      .sort((a, b) => Date.parse(a.m.t) - Date.parse(b.m.t));
-  }, [state.matches, state.bets, filters, lang, selectedMarketMap]);
+      .filter(
+        (x): x is {
+          m: MatchData;
+          chosen: ReturnType<typeof calc>;
+          evaluated: ReturnType<typeof calc>[];
+          dp: DailyPick | undefined;
+          cat: 'play' | 'track';
+        } => x !== null
+      )
+      .sort(
+        (a, b) =>
+          Number(b.cat === 'play') - Number(a.cat === 'play') ||
+          Number(notStarted(b.m)) - Number(notStarted(a.m)) ||
+          Date.parse(a.m.t) - Date.parse(b.m.t)
+      );
+  }, [state.matches, state.bets, state.maxPicks, filters, lang, selectedMarketMap]);
 
   const hasBet = (mid: string, k: MarketKey) =>
     state.bets.some((b) => b.mid === mid && b.k === k && !b.trackedOnly);
@@ -152,132 +178,24 @@ export const ScannerView: React.FC<ScannerViewProps> = ({
         </div>
       </div>
 
-      {/* Collapsible Step-by-Step Guide & Metric Legend */}
-      <div className="edge-card overflow-hidden">
+      {/* Filters Toolbar (collapsed by default) */}
+      <div className="edge-card px-4 py-3">
         <button
           type="button"
-          onClick={() => setShowHow(!showHow)}
-          className="w-full px-4 py-3 flex items-center justify-between text-sm font-bold text-[var(--acc)] cursor-pointer"
+          onClick={() => setShowFilters(!showFilters)}
+          className="w-full flex items-center justify-between gap-2 text-xs font-bold uppercase tracking-wider text-[var(--mut)] cursor-pointer"
         >
-          <span>
-            {sl
-              ? 'Kaj pomenijo Score 83/100, 1.19 R (12.45 €), Rob in EV?'
-              : 'What do Score 83/100, 1.19 R (€12.45), Edge & EV mean?'}
+          <span className="inline-flex items-center gap-2">
+            <SlidersHorizontal className="w-3.5 h-3.5 text-[var(--acc)]" />
+            {sl ? 'Filtri' : 'Filters'}
+            {(filters.search || filters.m !== 'Vsi' || filters.tag !== 'Vsi' || filters.q) && (
+              <span className="normal-case tracking-normal text-[var(--acc)]">· {sl ? 'aktivni' : 'active'}</span>
+            )}
           </span>
-          <ChevronDown className={`w-4 h-4 transition-transform ${showHow ? 'rotate-180' : ''}`} />
+          <ChevronDown className={`w-4 h-4 transition-transform ${showFilters ? 'rotate-180' : ''}`} />
         </button>
-        {showHow && (
-          <div className="px-5 pb-4 space-y-3 text-xs sm:text-sm text-[var(--soft)] border-t border-[var(--line)] pt-3">
-            <div className="grid sm:grid-cols-2 gap-3">
-              <div className="edge-surface p-3 space-y-1">
-                <b className="text-[var(--txt)] block">
-                  {sl ? 'Edge Score (npr. 83 / 100)' : 'Edge Score (e.g. 83 / 100)'}
-                </b>
-                <p className="text-xs text-[var(--mut)]">
-                  {sl
-                    ? 'Skupna ocena moči signala (0–100) iz forme zadnjih 6 tekem, doma/gostje, PPG, gol razlike in EV. Prag za igro je 68.'
-                    : 'Composite 0–100 rating from 6-match form, venue split, PPG, GD, and EV. Threshold is 68.'}
-                </p>
-              </div>
-              <div className="edge-surface p-3 space-y-1">
-                <b className="text-[var(--txt)] block">
-                  {sl ? 'KVALIFICIRAN SIGNAL · 1.19 R (12.45 €)' : 'QUALIFIED SIGNAL · 1.19 R (€12.45)'}
-                </b>
-                <p className="text-xs text-[var(--mut)]">
-                  {sl
-                    ? 'Stava je prestala vseh 5 pogojev. Vložek v R (0.75–1.50 R) raste glede na Score; znesek v € je pomnožen s tvojim 1R (1 % bankrolla).'
-                    : 'Passed all 5 filters. Stake in R (0.75–1.50 R) scales with Score, converted to EUR via your 1R (1% of bankroll).'}
-                </p>
-              </div>
-              <div className="edge-surface p-3 space-y-1">
-                <b className="text-[var(--txt)] block">
-                  {sl ? 'Poštena kvota & Rob modela' : 'Fair odds & Model edge'}
-                </b>
-                <p className="text-xs text-[var(--mut)]">
-                  {sl
-                    ? 'Poštena kvota = 1 / verjetnost modela. Če stavnica ponuja višjo kvoto, imaš pozitiven rob (zahtevano vsaj +3 %).'
-                    : 'Fair odds = 1 / model probability. Above this price you have positive edge (min +3% required).'}
-                </p>
-              </div>
-              <div className="edge-surface p-3 space-y-1">
-                <b className="text-[var(--txt)] block">
-                  {sl ? 'Prilagojen EV (40 % model + 60 % trg)' : 'Adjusted EV (40% model + 60% market)'}
-                </b>
-                <p className="text-xs text-[var(--mut)]">
-                  {sl
-                    ? 'Kombinacija našega modela in tržnih kvot brez marže. V Današnji izbor gre do 5 tekem z vrednostjo ≥ +2.0 %.'
-                    : 'Blends model probability with vig-free market odds. Top 5 picks require ≥ +2.0% adjusted EV.'}
-                </p>
-              </div>
-            </div>
-          </div>
-        )}
-      </div>
-
-      {/* Daily Top-5 Selection Strip */}
-      <div className="edge-card p-5">
-        <div className="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b border-dashed border-[var(--line2)]">
-          <div>
-            <h3 className="text-base font-extrabold text-[var(--txt)]">
-              {sl ? `Današnji izbor (največ ${state.maxPicks || 5})` : `Today's Top ${state.maxPicks || 5}`}
-            </h3>
-            <p className="text-xs text-[var(--mut)]">
-              {sl
-                ? '40 % verjetnost modela + 60 % povprečje trga · prag prilagojenega EV ≥ +2.0 %'
-                : '40% model probability + 60% market fair probability · min adjusted EV +2.0%'}
-            </p>
-          </div>
-          <span className="mono text-xs font-bold text-[var(--acc)]">
-            {topPicks.length} / {state.maxPicks || 5}
-          </span>
-        </div>
-
-        {topPicks.length > 0 ? (
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
-            {topPicks.map((p, idx) => (
-              <div
-                key={p.m.id}
-                className="edge-surface p-3 flex items-center justify-between gap-3"
-              >
-                <div className="min-w-0">
-                  <div className="text-[11px] text-[var(--mut)] mono truncate">
-                    #{idx + 1} · {p.m.lg}
-                    {p.m.books?.[p.c.k]?.find((x) => !x.sus)?.b
-                      ? ` · ${p.m.books[p.c.k]!.find((x) => !x.sus)!.b}`
-                      : ''}
-                  </div>
-                  <div className="font-bold text-sm text-[var(--txt)] truncate">
-                    {p.m.home} : {p.m.away}
-                  </div>
-                  <div className="text-xs text-[#3CCB7F] mono mt-0.5">
-                    EV +{(p.v * 100).toFixed(1)}% · Score {p.c.sc}
-                  </div>
-                </div>
-                <div className="text-right shrink-0">
-                  <div className="mono font-extrabold text-base text-[var(--amber)]">
-                    {p.c.k} @ {formatOdds(p.c.o, oddsFmt)}
-                  </div>
-                  <div className="mono text-xs text-[var(--txt)] font-semibold">
-                    {p.c.R.toFixed(2)} R
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        ) : (
-          <p className="text-sm text-[var(--mut)]">
-            {sl ? 'Danes ni stave z dovolj prednosti.' : 'No match clears the adjusted EV threshold today.'}
-          </p>
-        )}
-      </div>
-
-      {/* Filters Toolbar */}
-      <div className="edge-card p-4">
-        <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[var(--mut)] mb-3">
-          <SlidersHorizontal className="w-3.5 h-3.5 text-[var(--acc)]" />
-          <span>{sl ? 'Filtri skenerja' : 'Scanner filters'}</span>
-        </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3 items-end">
+        {showFilters && (
+        <div className="mt-3 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3 items-end">
           <label className="block text-xs text-[var(--mut)] lg:col-span-2">
             {sl ? 'Iskanje ekipe ali lige' : 'Search team or league'}
             <div className="relative mt-1">
@@ -366,6 +284,7 @@ export const ScannerView: React.FC<ScannerViewProps> = ({
             <span>{sl ? 'Samo kvalificirane' : 'Qualified only'}</span>
           </label>
         </div>
+        )}
       </div>
 
       {handledCount > 0 && (
@@ -432,8 +351,41 @@ export const ScannerView: React.FC<ScannerViewProps> = ({
           </div>
         </div>
       ) : (
-        <div className="grid lg:grid-cols-2 gap-4">
-          {cards.map(({ m, chosen, evaluated }) => {
+        <div className="space-y-7">
+          {(['play', 'track'] as const).map((cat) => {
+            const list = cards.filter((x) => x.cat === cat);
+            if (list.length === 0) return null;
+            const isPlay = cat === 'play';
+            return (
+              <section key={cat} className="space-y-2.5">
+                <div className="flex items-end justify-between gap-2 px-1">
+                  <div>
+                    <h3
+                      className="text-base sm:text-lg font-extrabold inline-flex items-center gap-2"
+                      style={{ color: isPlay ? '#3CCB7F' : '#6EA8FE' }}
+                    >
+                      {isPlay ? <CircleDot className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                      {isPlay
+                        ? sl
+                          ? `Kvalificirano za igro (${list.length})`
+                          : `Qualified to play (${list.length})`
+                        : sl
+                          ? `Samo za spremljanje (${list.length})`
+                          : `Track only (${list.length})`}
+                    </h3>
+                    <p className="text-xs text-[var(--mut)]">
+                      {isPlay
+                        ? sl
+                          ? 'Te stave danes igraj (pri kvoti ≥ zahtevani). Klikni dogodek za nasvet in analizo.'
+                          : 'Play these today (at odds ≥ required). Tap an event for the tip and analysis.'
+                        : sl
+                          ? 'Ne igraj — samo spremljaj za statistiko. Klikni dogodek za podrobnosti.'
+                          : 'Don’t play — track for statistics only. Tap an event for details.'}
+                    </p>
+                  </div>
+                </div>
+                <div className="space-y-2.5">
+          {list.map(({ m, chosen, evaluated, dp }) => {
             const c = chosen;
             const rawInput = customOddsMap[`${m.id}:${c.k}`] ?? (c.o ? c.o.toFixed(2) : '');
             const parsedOdd = parseOddsInput(rawInput);
@@ -445,15 +397,92 @@ export const ScannerView: React.FC<ScannerViewProps> = ({
             const backedHome = c.k === '1' || c.k === '1X';
             const played = hasBet(m.id, c.k);
             const tracked = hasTracked(m.id, c.k);
+            const isOpen = Boolean(openMap[m.id]);
+            const started = !notStarted(m);
+            const catColor = isPlay ? '#3CCB7F' : '#6EA8FE';
+            const bestRow = (m.books?.[c.k] || []).filter((r) => !r.sus).sort((x, y) => y.o - x.o)[0];
 
             return (
               <article
                 key={m.id}
-                className={`edge-card overflow-hidden flex flex-col justify-between ${
-                  liveCalc.ok ? 'border-[var(--acc)]/55' : 'opacity-90'
-                }`}
+                className="edge-card overflow-hidden flex flex-col"
+                style={{ borderLeft: `4px solid ${catColor}`, ...(isPlay ? { borderColor: `${catColor}88`, borderLeftColor: catColor } : {}) }}
               >
-                <div className="p-5 space-y-4">
+                {/* Collapsed summary row — click to open */}
+                <button
+                  type="button"
+                  onClick={() => setOpenMap({ ...openMap, [m.id]: !isOpen })}
+                  aria-expanded={isOpen}
+                  className="w-full px-4 py-3 flex items-center gap-3 text-left cursor-pointer hover:bg-[var(--panel2)]/60 transition-colors"
+                >
+                  <div className="min-w-0 flex-1 space-y-1">
+                    <div className="flex items-center gap-2 text-[11px] text-[var(--mut)] min-w-0">
+                      <span
+                        className="mono text-[10px] font-extrabold uppercase tracking-wider px-1.5 py-0.5 rounded shrink-0"
+                        style={{
+                          backgroundColor: isPlay ? catColor : 'transparent',
+                          color: isPlay ? '#06210F' : catColor,
+                          border: isPlay ? 'none' : `1px solid ${catColor}`,
+                        }}
+                      >
+                        {isPlay ? (sl ? 'Igraj' : 'Play') : sl ? 'Spremljaj' : 'Track'}
+                      </span>
+                      {started && (
+                        <span className="mono text-[10px] font-bold uppercase text-[var(--dim)] shrink-0">
+                          {sl ? 'začeto' : 'started'}
+                        </span>
+                      )}
+                      <span className="mono shrink-0">{formatDateTime(m.t, lang)}</span>
+                      <span className="truncate">· {m.lg}</span>
+                    </div>
+                    <div className="font-bold text-sm text-[var(--txt)] truncate">
+                      {m.home} – {m.away}
+                    </div>
+                  </div>
+                  <div className="text-right shrink-0">
+                    <div className="mono font-extrabold text-sm sm:text-base" style={{ color: isPlay ? 'var(--amber)' : 'var(--soft)' }}>
+                      {c.k} @ {c.o ? formatOdds(isPlay && bestRow ? bestRow.o : c.o, oddsFmt) : '—'}
+                    </div>
+                    <div className="mono text-[11px] text-[var(--mut)]">
+                      {isPlay ? `${c.R.toFixed(2)} R` : `Score ${c.sc}`}
+                    </div>
+                  </div>
+                  <ChevronDown className={`w-4 h-4 text-[var(--mut)] shrink-0 transition-transform ${isOpen ? 'rotate-180' : ''}`} />
+                </button>
+
+                {isOpen && (<>
+                <div className="p-5 pt-3 space-y-4 border-t border-[var(--line)]">
+                  {/* Tip box */}
+                  <div
+                    className="rounded-xl p-3.5 space-y-1 text-xs leading-relaxed"
+                    style={{ backgroundColor: `${catColor}14`, border: `1px solid ${catColor}55` }}
+                  >
+                    <div className="mono text-[11px] font-extrabold uppercase tracking-wider" style={{ color: catColor }}>
+                      {isPlay ? (sl ? 'Nasvet: igraj' : 'Tip: play') : sl ? 'Nasvet: samo spremljaj' : 'Tip: track only'}
+                    </div>
+                    <div className="text-sm font-extrabold text-[var(--txt)]">
+                      {c.k} · {MARKET_LABELS[lang][c.k]} @ {formatOdds(isPlay && bestRow ? bestRow.o : c.o, oddsFmt)}
+                      {isPlay && bestRow?.b ? <span className="font-semibold text-[var(--mut)]"> · {bestRow.b}</span> : null}
+                    </div>
+                    <div className="text-[var(--soft)]">
+                      {isPlay
+                        ? sl
+                          ? `Vložek ${c.R.toFixed(2)} R (${formatEur(c.R * currentUnitEur, lang)}). Igraj samo pri kvoti ≥ ${formatOdds(requiredOdds(c.p), oddsFmt)}, sicer samo spremljaj. Prilag. EV +${((dp?.v || 0) * 100).toFixed(1)} %.`
+                          : `Stake ${c.R.toFixed(2)} R (${formatEur(c.R * currentUnitEur, lang)}). Play only at odds ≥ ${formatOdds(requiredOdds(c.p), oddsFmt)}, otherwise just track. Adj. EV +${((dp?.v || 0) * 100).toFixed(1)}%.`
+                        : started
+                          ? sl
+                            ? 'Tekma se je že začela — ni več za igro.'
+                            : 'Match has already started — no longer playable.'
+                          : c.ok
+                            ? sl
+                              ? 'Prestane filtre, a prilagojeni EV (model + trg) je prenizek ali ni v dnevnem izboru. Spremljaj za statistiko.'
+                              : 'Passes filters, but adjusted EV (model + market) is too low or it’s outside the daily picks. Track for stats.'
+                            : sl
+                              ? `Ne izpolnjuje pogojev za igro: ${c.why.join(', ')}.`
+                              : `Doesn’t meet play criteria: ${c.why.join(', ')}.`}
+                    </div>
+                  </div>
+
                   {/* Top metadata line (no pill sandwich) */}
                   <div className="flex items-center justify-between gap-2 text-xs text-[var(--mut)] pb-3 border-b border-dashed border-[var(--line2)]">
                     <span className="truncate">
@@ -891,11 +920,78 @@ export const ScannerView: React.FC<ScannerViewProps> = ({
                     )}
                   </div>
                 </div>
+                </>)}
               </article>
+            );
+          })}
+                </div>
+              </section>
             );
           })}
         </div>
       )}
+      {/* Collapsible Step-by-Step Guide & Metric Legend */}
+      <div className="edge-card overflow-hidden">
+        <button
+          type="button"
+          onClick={() => setShowHow(!showHow)}
+          className="w-full px-4 py-3 flex items-center justify-between text-sm font-bold text-[var(--acc)] cursor-pointer"
+        >
+          <span>
+            {sl
+              ? 'Kaj pomenijo Score 83/100, 1.19 R (12.45 €), Rob in EV?'
+              : 'What do Score 83/100, 1.19 R (€12.45), Edge & EV mean?'}
+          </span>
+          <ChevronDown className={`w-4 h-4 transition-transform ${showHow ? 'rotate-180' : ''}`} />
+        </button>
+        {showHow && (
+          <div className="px-5 pb-4 space-y-3 text-xs sm:text-sm text-[var(--soft)] border-t border-[var(--line)] pt-3">
+            <div className="grid sm:grid-cols-2 gap-3">
+              <div className="edge-surface p-3 space-y-1">
+                <b className="text-[var(--txt)] block">
+                  {sl ? 'Edge Score (npr. 83 / 100)' : 'Edge Score (e.g. 83 / 100)'}
+                </b>
+                <p className="text-xs text-[var(--mut)]">
+                  {sl
+                    ? 'Skupna ocena moči signala (0–100) iz forme zadnjih 6 tekem, doma/gostje, PPG, gol razlike in EV. Prag za igro je 68.'
+                    : 'Composite 0–100 rating from 6-match form, venue split, PPG, GD, and EV. Threshold is 68.'}
+                </p>
+              </div>
+              <div className="edge-surface p-3 space-y-1">
+                <b className="text-[var(--txt)] block">
+                  {sl ? 'KVALIFICIRAN SIGNAL · 1.19 R (12.45 €)' : 'QUALIFIED SIGNAL · 1.19 R (€12.45)'}
+                </b>
+                <p className="text-xs text-[var(--mut)]">
+                  {sl
+                    ? 'Stava je prestala vseh 5 pogojev. Vložek v R (0.75–1.50 R) raste glede na Score; znesek v € je pomnožen s tvojim 1R (1 % bankrolla).'
+                    : 'Passed all 5 filters. Stake in R (0.75–1.50 R) scales with Score, converted to EUR via your 1R (1% of bankroll).'}
+                </p>
+              </div>
+              <div className="edge-surface p-3 space-y-1">
+                <b className="text-[var(--txt)] block">
+                  {sl ? 'Poštena kvota & Rob modela' : 'Fair odds & Model edge'}
+                </b>
+                <p className="text-xs text-[var(--mut)]">
+                  {sl
+                    ? 'Poštena kvota = 1 / verjetnost modela. Če stavnica ponuja višjo kvoto, imaš pozitiven rob (zahtevano vsaj +3 %).'
+                    : 'Fair odds = 1 / model probability. Above this price you have positive edge (min +3% required).'}
+                </p>
+              </div>
+              <div className="edge-surface p-3 space-y-1">
+                <b className="text-[var(--txt)] block">
+                  {sl ? 'Prilagojen EV (40 % model + 60 % trg)' : 'Adjusted EV (40% model + 60% market)'}
+                </b>
+                <p className="text-xs text-[var(--mut)]">
+                  {sl
+                    ? 'Kombinacija našega modela in tržnih kvot brez marže. V Današnji izbor gre do 5 tekem z vrednostjo ≥ +2.0 %.'
+                    : 'Blends model probability with vig-free market odds. Top 5 picks require ≥ +2.0% adjusted EV.'}
+                </p>
+              </div>
+            </div>
+          </div>
+        )}
+      </div>
+
     </div>
   );
 };
