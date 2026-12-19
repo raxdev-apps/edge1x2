@@ -4430,7 +4430,7 @@
         "score pod 68"
       ],
       "tags": [],
-      "res": "pending",
+      "res": "won",
       "at": "2026-12-18T18:05:51.598Z",
       "p": 0.3833,
       "pm": 0.3205,
@@ -4438,7 +4438,9 @@
       "evAdj": 0.0887,
       "edge": 6.59,
       "sc": 37,
-      "modelVersion": "2.9.0"
+      "modelVersion": "2.9.0",
+      "score": "0–1",
+      "settledMonth": "2026-12"
     },
     {
       "id": "t-558793-1",
@@ -5284,10 +5286,37 @@
     "noMatch": 0,
     "noBooks": 0,
     "shortForm": 0,
-    "settledNow": 5,
-    "lastSettleAt": "2026-12-19T20:01:50.705Z"
+    "settledNow": 1,
+    "lastSettleAt": "2026-12-19T21:01:57.554Z"
   },
   "updateLog": [
+    {
+      "at": "2026-12-19T21:01:57.554Z",
+      "mode": "settle",
+      "leaguesScanned": 8,
+      "fixtures24h": 25,
+      "candidatesCount": 10,
+      "qualifiedCount": 2,
+      "openCount": 23,
+      "settledCount": 1,
+      "wonCount": 1,
+      "lostCount": 0,
+      "voidCount": 0,
+      "results": [
+        {
+          "id": "t-567388-2",
+          "fd": 567388,
+          "home": "Alverca",
+          "away": "Gil Vicente",
+          "lg": "Primeira Liga",
+          "k": "2",
+          "score": "0–1",
+          "result": "won",
+          "r": 2.15,
+          "trackedOnly": true
+        }
+      ]
+    },
     {
       "at": "2026-12-19T20:01:50.705Z",
       "mode": "settle",
@@ -6893,26 +6922,7 @@
       "shortForm": 0,
       "candidates": [],
       "results": []
-    },
-    {
-      "at": "2026-12-17T07:09:33.194Z",
-      "mode": "morning",
-      "leaguesScanned": 8,
-      "fixtures24h": 0,
-      "oddsEvents": 0,
-      "candidatesCount": 0,
-      "qualifiedCount": 0,
-      "openCount": 0,
-      "settledCount": 0,
-      "wonCount": 0,
-      "lostCount": 0,
-      "voidCount": 0,
-      "noMatch": 0,
-      "noBooks": 0,
-      "shortForm": 0,
-      "candidates": [],
-      "results": []
     }
   ],
-  "updated": "2026-12-19T20:01:50.707Z"
+  "updated": "2026-12-19T21:01:57.555Z"
 }
