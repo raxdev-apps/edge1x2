@@ -4190,7 +4190,7 @@
       "tags": [
         "AWAY_DOMINANCE"
       ],
-      "res": "pending",
+      "res": "lost",
       "at": "2026-12-19T07:09:53.314Z",
       "p": 0.5117,
       "pm": 0.4244,
@@ -4198,7 +4198,9 @@
       "evAdj": 0.0748,
       "edge": 8.43,
       "sc": 85,
-      "modelVersion": "2.9.0"
+      "modelVersion": "2.9.0",
+      "score": "0–0",
+      "settledMonth": "2026-12"
     },
     {
       "id": "f-558800-X2",
@@ -5289,9 +5291,36 @@
     "noBooks": 0,
     "shortForm": 0,
     "settledNow": 1,
-    "lastSettleAt": "2026-12-19T22:02:05.080Z"
+    "lastSettleAt": "2026-12-19T22:06:48.165Z"
   },
   "updateLog": [
+    {
+      "at": "2026-12-19T22:06:48.165Z",
+      "mode": "settle",
+      "leaguesScanned": 8,
+      "fixtures24h": 25,
+      "candidatesCount": 10,
+      "qualifiedCount": 2,
+      "openCount": 21,
+      "settledCount": 1,
+      "wonCount": 0,
+      "lostCount": 1,
+      "voidCount": 0,
+      "results": [
+        {
+          "id": "b-558799-2",
+          "fd": 558799,
+          "home": "Utrecht",
+          "away": "Heerenveen",
+          "lg": "Eredivisie",
+          "k": "2",
+          "score": "0–0",
+          "result": "lost",
+          "r": -1.25,
+          "trackedOnly": false
+        }
+      ]
+    },
     {
       "at": "2026-12-19T22:02:05.080Z",
       "mode": "settle",
@@ -6913,26 +6942,7 @@
         }
       ],
       "results": []
-    },
-    {
-      "at": "2026-12-17T14:11:52.941Z",
-      "mode": "morning",
-      "leaguesScanned": 8,
-      "fixtures24h": 0,
-      "oddsEvents": 0,
-      "candidatesCount": 0,
-      "qualifiedCount": 0,
-      "openCount": 0,
-      "settledCount": 0,
-      "wonCount": 0,
-      "lostCount": 0,
-      "voidCount": 0,
-      "noMatch": 0,
-      "noBooks": 0,
-      "shortForm": 0,
-      "candidates": [],
-      "results": []
     }
   ],
-  "updated": "2026-12-19T22:02:05.081Z"
+  "updated": "2026-12-19T22:06:48.167Z"
 }
