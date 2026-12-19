@@ -4100,7 +4100,7 @@
       "tags": [
         "OPPONENT_SLUMP"
       ],
-      "res": "pending",
+      "res": "lost",
       "at": "2026-12-19T07:09:53.314Z",
       "p": 0.2978,
       "pm": 0.234,
@@ -4108,7 +4108,9 @@
       "evAdj": 0.1238,
       "edge": 6.68,
       "sc": 34,
-      "modelVersion": "2.9.0"
+      "modelVersion": "2.9.0",
+      "score": "1–1",
+      "settledMonth": "2026-12"
     },
     {
       "id": "t-558481-2",
@@ -4163,7 +4165,7 @@
         "score pod 68"
       ],
       "tags": [],
-      "res": "pending",
+      "res": "lost",
       "at": "2026-12-19T07:09:53.314Z",
       "p": 0.25,
       "pm": 0.0691,
@@ -4171,7 +4173,9 @@
       "evAdj": 1.3338,
       "edge": 18.94,
       "sc": 34,
-      "modelVersion": "2.9.0"
+      "modelVersion": "2.9.0",
+      "score": "3–0",
+      "settledMonth": "2026-12"
     },
     {
       "id": "b-558799-2",
@@ -5290,10 +5294,49 @@
     "noMatch": 0,
     "noBooks": 0,
     "shortForm": 0,
-    "settledNow": 1,
-    "lastSettleAt": "2026-12-19T22:06:48.165Z"
+    "settledNow": 2,
+    "lastSettleAt": "2026-12-19T23:02:00.648Z"
   },
   "updateLog": [
+    {
+      "at": "2026-12-19T23:02:00.648Z",
+      "mode": "settle",
+      "leaguesScanned": 8,
+      "fixtures24h": 25,
+      "candidatesCount": 10,
+      "qualifiedCount": 2,
+      "openCount": 19,
+      "settledCount": 2,
+      "wonCount": 0,
+      "lostCount": 2,
+      "voidCount": 0,
+      "results": [
+        {
+          "id": "t-567391-2",
+          "fd": 567391,
+          "home": "Arouca",
+          "away": "Casa Pia",
+          "lg": "Primeira Liga",
+          "k": "2",
+          "score": "1–1",
+          "result": "lost",
+          "r": -1,
+          "trackedOnly": true
+        },
+        {
+          "id": "t-564793-2",
+          "fd": 564793,
+          "home": "Barça",
+          "away": "Real Sociedad",
+          "lg": "Primera Division",
+          "k": "2",
+          "score": "3–0",
+          "result": "lost",
+          "r": -1,
+          "trackedOnly": true
+        }
+      ]
+    },
     {
       "at": "2026-12-19T22:06:48.165Z",
       "mode": "settle",
@@ -6909,40 +6952,7 @@
         }
       ],
       "results": []
-    },
-    {
-      "at": "2026-12-17T18:24:24.099Z",
-      "mode": "morning",
-      "leaguesScanned": 8,
-      "fixtures24h": 1,
-      "oddsEvents": 20,
-      "candidatesCount": 1,
-      "qualifiedCount": 0,
-      "openCount": 1,
-      "settledCount": 0,
-      "wonCount": 0,
-      "lostCount": 0,
-      "voidCount": 0,
-      "noMatch": 0,
-      "noBooks": 0,
-      "shortForm": 0,
-      "candidates": [
-        {
-          "id": "f558482",
-          "fd": 558482,
-          "lg": "Serie A",
-          "home": "Frosinone",
-          "away": "Lazio",
-          "t": "2026-12-18T17:30:00Z",
-          "k": "1",
-          "odds": 3.3,
-          "sc": 50,
-          "ok": false,
-          "evAdj": 3.9
-        }
-      ],
-      "results": []
     }
   ],
-  "updated": "2026-12-19T22:06:48.167Z"
+  "updated": "2026-12-19T23:02:00.649Z"
 }
