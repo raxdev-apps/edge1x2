@@ -22,6 +22,38 @@ export const RxLoginSlot: React.FC<RxLoginSlotProps> = ({ id, className = '' }) 
   return <div ref={ref} data-rx-login className={`rxlogin shrink-0 ${className}`} />;
 };
 
+/** Live Google (RAXDEV Cloud) sign-in state. `available` is false if rx-cloud.js failed to load. */
+export function useRxUser(): { signedIn: boolean; available: boolean; email: string | null } {
+  const read = () => {
+    const u = getRxUser();
+    return {
+      signedIn: Boolean(u),
+      available: typeof window !== 'undefined' && Boolean(window.RXCloud),
+      email: u?.email || null,
+    };
+  };
+  const [st, setSt] = useState(read);
+  useEffect(() => {
+    const sync = () => setSt(read());
+    const unsub = onRxChange(sync);
+    // rx-cloud restores the session asynchronously; re-check a few times after load
+    const timers = [400, 1500, 4000].map((ms) => window.setTimeout(sync, ms));
+    return () => {
+      unsub();
+      timers.forEach((t) => window.clearTimeout(t));
+    };
+  }, []);
+  return st;
+}
+
+export function rxSignIn(): void {
+  try {
+    void window.RXCloud?.signIn();
+  } catch {
+    // ignore
+  }
+}
+
 interface RxAccountCardProps {
   lang: Lang;
 }

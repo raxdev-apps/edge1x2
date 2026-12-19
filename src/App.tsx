@@ -9,6 +9,7 @@ import {
   Settings,
   SlidersHorizontal,
   Sun,
+  Target,
   TrendingUp,
 } from 'lucide-react';
 import {
@@ -24,7 +25,9 @@ import {
   OddsFormat,
   pick,
   round2,
+  picksToPlay,
   ScannerFilters,
+  userBetFor,
 } from './lib/edgeEngine';
 import {
   CLOUD_RESTORE_EVENT,
@@ -45,12 +48,13 @@ import { LandingView } from './components/LandingView';
 import { GuideModal, NewsModal, SettingsModal } from './components/Modals';
 import { ResultsView } from './components/ResultsView';
 import { OfflineIndicator, PWAInstallButton } from './components/PWACards';
-import { RxLoginSlot } from './components/RxAuthCard';
+import { RxLoginSlot, rxSignIn, useRxUser } from './components/RxAuthCard';
+import { TodayView } from './components/TodayView';
 import { ScannerView } from './components/ScannerView';
 import { StarterGuideModal } from './components/StarterGuideModal';
 import { BackgroundFx, EdgeLogo, LangFlag } from './components/Visuals';
 
-type TabKey = 'home' | 'scanner' | 'analyzer' | 'journal' | 'results' | 'calculator';
+type TabKey = 'home' | 'today' | 'scanner' | 'analyzer' | 'journal' | 'results' | 'calculator';
 
 interface UiPrefs {
   lang: Lang;
@@ -79,6 +83,8 @@ function loadUi(): UiPrefs {
     return DEFAULT_UI;
   }
 }
+
+const UPDATE_SEEN_KEY = 'edge1x2.update.seen';
 
 function loadInitialState(): EdgeState {
   return mergeFeedWithWallet(emptyLiveState(), loadUserWallet());
@@ -130,6 +136,41 @@ export default function App() {
   const [newsOpen, setNewsOpen] = useState(false);
   const [starterGuideOpen, setStarterGuideOpen] = useState(false);
   const liveFeedRef = useRef<EdgeState | null>(null);
+  const rx = useRxUser();
+  const [loginPromptOpen, setLoginPromptOpen] = useState(false);
+  const [toast, setToast] = useState<string | null>(null);
+  const [seenUpdate, setSeenUpdate] = useState<string | null>(() => {
+    try {
+      return localStorage.getItem(UPDATE_SEEN_KEY);
+    } catch {
+      return null;
+    }
+  });
+  const lastUpdateIso = state.updateLog?.[0]?.at || state.scanSummary?.scannedAt || state.updated || null;
+  const hasNewUpdate = Boolean(lastUpdateIso && lastUpdateIso !== seenUpdate);
+
+  const openNews = () => {
+    setNewsOpen(true);
+    if (lastUpdateIso) {
+      setSeenUpdate(lastUpdateIso);
+      try {
+        localStorage.setItem(UPDATE_SEEN_KEY, lastUpdateIso);
+      } catch {
+        // ignore
+      }
+    }
+  };
+
+  useEffect(() => {
+    if (!toast) return;
+    const t = window.setTimeout(() => setToast(null), 2600);
+    return () => window.clearTimeout(t);
+  }, [toast]);
+
+  const goTab = (t: TabKey) => {
+    setTab(t);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
 
   const resolvedMode: 'dark' | 'light' =
     ui.mode === 'auto'
@@ -282,7 +323,24 @@ export default function App() {
     trackedOnly: boolean,
     bk?: string
   ) => {
+    // Personal Journal & Results need a Google (RAXDEV) account. Without it Edge 1X2
+    // only keeps its own automatic record in Results.
+    if (rx.available && !rx.signedIn) {
+      setLoginPromptOpen(true);
+      return;
+    }
+    if (userBetFor(state.bets, m)) return;
+    setToast(
+      ui.lang === 'sl'
+        ? trackedOnly
+          ? 'Spremljano ✓ — zapisano v Dnevnik in Rezultate'
+          : 'Odigrano ✓ — zapisano v Dnevnik in Rezultate'
+        : trackedOnly
+          ? 'Tracked ✓ — saved to Journal and Results'
+          : 'Played ✓ — saved to Journal and Results'
+    );
     commitUserState((prev) => {
+      if (userBetFor(prev.bets, m)) return prev;
       const bank = computeBankroll(prev);
       const unitEur = round2((bank * prev.unit) / 100);
       const record = buildBetRecord(m, k, customOdds, unitEur, trackedOnly, bk);
@@ -322,12 +380,13 @@ export default function App() {
     setTab('scanner');
   };
 
-  const qualifiedCount = pick(state.matches, state.maxPicks || 5, ui.lang).length;
+  const toPlayCount = picksToPlay(state, ui.lang).length;
   const sl = ui.lang === 'sl';
 
   const navItems: { key: TabKey; label: string; icon: React.ComponentType<{ className?: string }>; badge?: number }[] = [
     { key: 'home', label: sl ? 'Domov' : 'Home', icon: Home },
-    { key: 'scanner', label: sl ? 'Kandidati' : 'Candidates', icon: Radar, badge: qualifiedCount || undefined },
+    { key: 'today', label: sl ? 'Danes' : 'Today', icon: Target, badge: toPlayCount || undefined },
+    { key: 'scanner', label: sl ? 'Kandidati' : 'Candidates', icon: Radar },
     { key: 'analyzer', label: sl ? 'Analiza' : 'Analyzer', icon: SlidersHorizontal },
     { key: 'journal', label: sl ? 'Dnevnik' : 'Journal', icon: NotebookPen },
     { key: 'results', label: sl ? 'Rezultati' : 'Results', icon: BarChart3 },
@@ -503,7 +562,29 @@ export default function App() {
                   window.scrollTo({ top: 0, behavior: 'smooth' });
                 }}
                 onOpenStarterGuide={() => setStarterGuideOpen(true)}
-                onOpenNews={() => setNewsOpen(true)}
+                onOpenNews={openNews}
+                hasNewUpdate={hasNewUpdate}
+              />
+            )}
+
+            {tab === 'today' && (
+              <TodayView
+                state={state}
+                lang={ui.lang}
+                oddsFmt={ui.oddsFmt}
+                signedIn={rx.signedIn}
+                cloudAvailable={rx.available}
+                onPlaceBet={handlePlaceBet}
+                onAnalyze={(m) => {
+                  setFilters((f) => ({ ...f, q: false, m: 'Vsi', tag: 'Vsi', search: m.home }));
+                  goTab('scanner');
+                }}
+                onOpenScanner={() => {
+                  setFilters((f) => ({ ...f, search: '' }));
+                  goTab('scanner');
+                }}
+                onOpenJournal={() => goTab('journal')}
+                onSignIn={rxSignIn}
               />
             )}
 
@@ -526,6 +607,7 @@ export default function App() {
                   window.scrollTo({ top: 0, behavior: 'smooth' });
                 }}
                 onOpenStarterGuide={() => setStarterGuideOpen(true)}
+                onOpenJournal={() => goTab('journal')}
               />
             )}
 
@@ -566,7 +648,13 @@ export default function App() {
             )}
 
             {tab === 'results' && (
-              <ResultsView state={state} lang={ui.lang} oddsFmt={ui.oddsFmt} />
+              <ResultsView
+                state={state}
+                lang={ui.lang}
+                oddsFmt={ui.oddsFmt}
+                signedIn={rx.signedIn}
+                onOpenJournal={() => goTab('journal')}
+              />
             )}
 
             {tab === 'calculator' && <CalculatorView state={state} lang={ui.lang} />}
@@ -588,7 +676,7 @@ export default function App() {
 
           {/* Mobile Bottom Floating Pill Nav */}
           <nav
-            className="lg:hidden fixed bottom-3 left-1/2 -translate-x-1/2 z-40 w-[min(560px,calc(100%-20px))] grid grid-cols-6 gap-1 p-1.5 rounded-2xl border border-[var(--line2)] backdrop-blur-lg shadow-2xl"
+            className="lg:hidden fixed bottom-3 left-1/2 -translate-x-1/2 z-40 w-[min(560px,calc(100%-20px))] grid grid-cols-7 gap-0.5 p-1.5 rounded-2xl border border-[var(--line2)] backdrop-blur-lg shadow-2xl"
             style={{ backgroundColor: 'color-mix(in srgb, var(--solid) 92%, transparent)' }}
             aria-label={sl ? 'Mobilna navigacija' : 'Mobile navigation'}
           >
@@ -603,7 +691,7 @@ export default function App() {
                     setTab(item.key);
                     window.scrollTo({ top: 0, behavior: 'smooth' });
                   }}
-                  className={`relative flex flex-col items-center justify-center gap-0.5 py-2 px-1 rounded-xl text-[10px] font-bold transition-colors cursor-pointer ${
+                  className={`relative flex flex-col items-center justify-center gap-0.5 py-2 px-0.5 rounded-xl text-[9.5px] font-bold transition-colors cursor-pointer ${
                     active ? 'edge-btn-primary' : 'text-[var(--mut)] hover:text-[var(--txt)]'
                   }`}
                 >
@@ -648,7 +736,60 @@ export default function App() {
           setTab('scanner');
           window.scrollTo({ top: 0, behavior: 'smooth' });
         }}
+        onOpenToday={() => goTab('today')}
       />
+
+      {loginPromptOpen && (
+        <div
+          className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm p-4 flex items-center justify-center"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setLoginPromptOpen(false);
+          }}
+          role="dialog"
+          aria-modal="true"
+        >
+          <div className="edge-card w-full max-w-md p-6 space-y-4 bg-[var(--solid)]">
+            <h2 className="text-xl font-extrabold text-[var(--txt)]">
+              {sl ? 'Prijava z Googlom' : 'Sign in with Google'}
+            </h2>
+            <p className="text-sm text-[var(--soft)] leading-relaxed">
+              {sl
+                ? 'Da se odigrane in spremljane stave zapišejo v tvoj Dnevnik in Rezultate (in so na voljo na vseh napravah), se prijavi z Google računom RAXDEV.'
+                : 'To save played and tracked bets to your Journal and Results (on all your devices), sign in with your RAXDEV Google account.'}
+            </p>
+            <p className="text-xs text-[var(--mut)] leading-relaxed">
+              {sl
+                ? 'Brez prijave Edge 1X2 še naprej samodejno beleži vse svoje stave v skupni statistiki (zavihek Rezultati).'
+                : 'Without signing in, Edge 1X2 keeps recording all of its own bets in the overall stats (Results tab).'}
+            </p>
+            <div className="flex flex-wrap justify-end gap-2">
+              <button
+                type="button"
+                onClick={() => setLoginPromptOpen(false)}
+                className="px-4 py-2.5 rounded-xl border border-[var(--line2)] bg-[var(--panel2)] text-xs font-bold cursor-pointer"
+              >
+                {sl ? 'Ne zdaj' : 'Not now'}
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setLoginPromptOpen(false);
+                  rxSignIn();
+                }}
+                className="edge-btn-primary px-4 py-2.5 rounded-xl text-xs font-extrabold cursor-pointer"
+              >
+                {sl ? 'Prijava z Googlom' : 'Sign in with Google'}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {toast && (
+        <div className="fixed left-1/2 -translate-x-1/2 bottom-28 lg:bottom-8 z-50 px-4 py-2.5 rounded-xl edge-btn-primary text-xs font-extrabold shadow-2xl">
+          {toast}
+        </div>
+      )}
 
       <GuideModal
         open={guideOpen}

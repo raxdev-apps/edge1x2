@@ -8,6 +8,8 @@ import {
   MatchData,
   OddsFormat,
   pick,
+  notStarted,
+  userBetFor,
   UpdateLogCandidate,
   UpdateLogEntry,
 } from '../lib/edgeEngine';
@@ -256,6 +258,7 @@ interface NewsModalProps {
   liveError: string | null;
   onAnalyzeCandidate: (match: MatchData) => void;
   onOpenScanner: () => void;
+  onOpenToday: () => void;
 }
 
 export const NewsModal: React.FC<NewsModalProps> = ({
@@ -267,9 +270,12 @@ export const NewsModal: React.FC<NewsModalProps> = ({
   liveError,
   onAnalyzeCandidate,
   onOpenScanner,
+  onOpenToday,
 }) => {
   if (!open) return null;
   const sl = lang === 'sl';
+  const todayPicks = pick(state.matches, state.maxPicks || 5, lang);
+  const todayOpen = todayPicks.filter((p) => !userBetFor(state.bets, p.m) && notStarted(p.m));
 
   const formatLogDate = (iso: string) => {
     try {
@@ -397,6 +403,60 @@ export const NewsModal: React.FC<NewsModalProps> = ({
             {liveError}
           </div>
         )}
+
+        {/* Today's plan: what to play right now */}
+        <button
+          type="button"
+          onClick={() => {
+            onClose();
+            onOpenToday();
+          }}
+          className="w-full text-left rounded-2xl border-2 border-[var(--acc)] p-4 space-y-2.5 cursor-pointer hover:brightness-110 transition"
+          style={{ backgroundColor: 'var(--hl)' }}
+        >
+          <div className="flex items-center justify-between gap-2">
+            <div>
+              <div className="text-[11px] mono font-extrabold uppercase tracking-wider text-[var(--acc)]">
+                {sl ? 'Danes igraj' : 'Play today'}
+              </div>
+              <div className="text-base sm:text-lg font-extrabold text-[var(--txt)]">
+                {todayOpen.length > 0
+                  ? sl
+                    ? `${todayOpen.length} kvalificiran${todayOpen.length === 1 ? 'a stava' : todayOpen.length === 2 ? 'i stavi' : todayOpen.length < 5 ? 'e stave' : 'ih stav'}`
+                    : `${todayOpen.length} qualified bet${todayOpen.length === 1 ? '' : 's'}`
+                  : todayPicks.length > 0
+                    ? sl
+                      ? 'Vse današnje stave so opravljene ✓'
+                      : 'All of today’s bets are done ✓'
+                    : sl
+                      ? 'Danes ni kvalificiranih stav'
+                      : 'No qualified bets today'}
+              </div>
+            </div>
+            <span className="edge-btn-primary px-3.5 py-2 rounded-xl text-xs font-extrabold inline-flex items-center gap-1.5 shrink-0">
+              {sl ? 'Nasveti in analize' : 'Tips & analysis'}
+              <ArrowRight className="w-3.5 h-3.5" />
+            </span>
+          </div>
+          {todayOpen.length > 0 && (
+            <div className="space-y-1">
+              {todayOpen.map((p) => (
+                <div key={p.m.id} className="flex items-center justify-between gap-2 text-xs">
+                  <span className="truncate text-[var(--txt)] font-semibold">
+                    {p.m.home} – {p.m.away}
+                  </span>
+                  <span className="mono font-extrabold text-[var(--amber)] shrink-0">
+                    {p.c.k} @ {formatOdds(p.c.o, oddsFmt)} · {p.c.R.toFixed(2)}R
+                  </span>
+                </div>
+              ))}
+            </div>
+          )}
+        </button>
+
+        <div className="text-[11px] font-bold uppercase tracking-wider text-[var(--mut)] pt-1">
+          {sl ? 'Zgodovina posodobitev' : 'Update history'}
+        </div>
 
         <div className="space-y-3 max-h-[68vh] overflow-y-auto pr-0.5">
           {entries.length === 0 ? (

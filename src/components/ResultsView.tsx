@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import {
   computeModelStats,
+  computeStats,
   computeOddsBands,
   computeScoreBands,
   EdgeState,
@@ -10,13 +11,15 @@ import {
   MODEL_VERSION,
   OddsFormat,
 } from '../lib/edgeEngine';
-import { formatDateTime } from '../lib/i18n';
+import { formatDateTime, STATUS_LABELS } from '../lib/i18n';
 import { Sparkline } from './Visuals';
 
 interface ResultsViewProps {
   state: EdgeState;
   lang: Lang;
   oddsFmt: OddsFormat;
+  signedIn?: boolean;
+  onOpenJournal?: () => void;
 }
 
 type PeriodKey = 'today' | 'week' | 'month' | 'year' | 'all';
@@ -34,7 +37,7 @@ function inPeriod(iso: string, per: PeriodKey): boolean {
   return d >= localDate(mon) && d <= today;
 }
 
-export const ResultsView: React.FC<ResultsViewProps> = ({ state, lang, oddsFmt }) => {
+export const ResultsView: React.FC<ResultsViewProps> = ({ state, lang, oddsFmt, signedIn = false, onOpenJournal }) => {
   const sl = lang === 'sl';
   const [period, setPeriod] = useState<PeriodKey>('all');
   const [kind, setKind] = useState<KindKey>('all');
@@ -73,6 +76,79 @@ export const ResultsView: React.FC<ResultsViewProps> = ({ state, lang, oddsFmt }
             : 'Automatic Edge 1X2 ledger: qualified matches are played at the highest EU/UK bookmaker odds; all other scanned matches are tracked at the highest EU/UK odds or at fair odds (1/p) when no bookmaker odds are available.'}
         </p>
       </div>
+
+      {/* Player's own bets (only when signed in with Google) */}
+      {signedIn ? (
+        (() => {
+          const my = computeStats(state, true);
+          const myBets = [...state.bets].sort((a, b) => Date.parse(b.at) - Date.parse(a.at)).slice(0, 8);
+          return (
+            <div className="edge-card p-5 space-y-3 border-[var(--acc)]/45">
+              <div className="flex flex-wrap items-end justify-between gap-2">
+                <div>
+                  <div className="text-xs font-bold uppercase tracking-wider text-[var(--acc)]">
+                    {sl ? 'Tvoje stave' : 'Your bets'}
+                  </div>
+                  <div className={`mono text-3xl font-extrabold mt-0.5 ${my.pr >= 0 ? 'text-[#3CCB7F]' : 'text-[#F04B4B]'}`}>
+                    {my.pr >= 0 ? '+' : ''}
+                    {my.pr.toFixed(2)}R
+                  </div>
+                </div>
+                <span className="mono text-xs text-[var(--mut)]">
+                  {state.bets.filter((b) => !b.trackedOnly).length} {sl ? 'igranih' : 'played'} ·{' '}
+                  {state.bets.filter((b) => b.trackedOnly).length} {sl ? 'spremljanih' : 'tracked'} ·{' '}
+                  {sl ? 'zadetost' : 'hit'} {my.wr.toFixed(0)} %
+                </span>
+              </div>
+              {myBets.length === 0 ? (
+                <p className="text-xs text-[var(--mut)]">
+                  {sl
+                    ? 'Še nisi odigral ali spremljal nobene stave. Ko klikneš »Odigraj« ali »Spremljaj«, se stava zapiše tukaj in v Dnevnik.'
+                    : 'You haven’t played or tracked a bet yet. Once you tap Play or Track, it shows up here and in your Journal.'}
+                </p>
+              ) : (
+                <div className="divide-y divide-[var(--line)]">
+                  {myBets.map((b) => (
+                    <div key={b.id} className="flex items-center justify-between gap-2 py-2 text-xs">
+                      <span className="truncate text-[var(--txt)]">
+                        <b className="mono text-[var(--amber)]">{b.k}</b> {b.name}{' '}
+                        <span className="mono text-[var(--mut)]">@ {formatOdds(b.odds, oddsFmt)}</span>
+                      </span>
+                      <span className="flex items-center gap-2 shrink-0">
+                        <span className="mono text-[10px] uppercase text-[var(--mut)]">
+                          {b.trackedOnly ? (sl ? 'spremljano' : 'tracked') : sl ? 'igrano' : 'played'}
+                        </span>
+                        <b
+                          className={`mono ${
+                            b.res === 'won' ? 'text-[#3CCB7F]' : b.res === 'lost' ? 'text-[#F04B4B]' : 'text-[var(--mut)]'
+                          }`}
+                        >
+                          {STATUS_LABELS[lang][b.res]}
+                        </b>
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              )}
+              {onOpenJournal && state.bets.length > 0 && (
+                <button
+                  type="button"
+                  onClick={onOpenJournal}
+                  className="text-xs font-bold text-[var(--acc)] hover:underline cursor-pointer"
+                >
+                  {sl ? 'Celoten dnevnik →' : 'Full journal →'}
+                </button>
+              )}
+            </div>
+          );
+        })()
+      ) : (
+        <div className="edge-surface px-4 py-2.5 text-xs text-[var(--mut)]">
+          {sl
+            ? 'Spodaj je skupna statistika Edge 1X2 (vse stave sistema). Prijavi se z Googlom, da se tukaj prikažejo tudi tvoje odigrane in spremljane stave.'
+            : 'Below are the overall Edge 1X2 stats (all system bets). Sign in with Google to also see your own played and tracked bets here.'}
+        </div>
+      )}
 
       {/* Main Performance Card */}
       <div className="edge-card p-5 space-y-4">

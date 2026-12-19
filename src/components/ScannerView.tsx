@@ -26,6 +26,7 @@ import {
   ppg,
   requiredOdds,
   ScannerFilters,
+  userBetFor,
   SignalTag,
   TAGS,
 } from '../lib/edgeEngine';
@@ -48,6 +49,7 @@ interface ScannerViewProps {
   onEditMatch: (m: MatchData) => void;
   onNewMatch: () => void;
   onOpenStarterGuide: () => void;
+  onOpenJournal: () => void;
 }
 
 export const ScannerView: React.FC<ScannerViewProps> = ({
@@ -60,6 +62,7 @@ export const ScannerView: React.FC<ScannerViewProps> = ({
   onEditMatch,
   onNewMatch,
   onOpenStarterGuide,
+  onOpenJournal,
 }) => {
   const sl = lang === 'sl';
   const [customOddsMap, setCustomOddsMap] = useState<Record<string, string>>({});
@@ -67,7 +70,15 @@ export const ScannerView: React.FC<ScannerViewProps> = ({
   const [expandedBooksMap, setExpandedBooksMap] = useState<Record<string, boolean>>({});
   const [showHow, setShowHow] = useState(false);
 
-  const topPicks = useMemo(() => pick(state.matches, state.maxPicks || 5, lang), [state.matches, state.maxPicks, lang]);
+  // Matches the player already played or tracked leave the candidate list (they live in Journal / Results)
+  const handledCount = useMemo(
+    () => state.matches.filter((m) => userBetFor(state.bets, m)).length,
+    [state.matches, state.bets]
+  );
+  const topPicks = useMemo(
+    () => pick(state.matches, state.maxPicks || 5, lang).filter((p) => !userBetFor(state.bets, p.m)),
+    [state.matches, state.bets, state.maxPicks, lang]
+  );
 
   const currentUnitEur = useMemo(() => {
     const pnl = state.bets
@@ -80,6 +91,7 @@ export const ScannerView: React.FC<ScannerViewProps> = ({
     const q = filters.search.trim().toLowerCase();
     return state.matches
       .map((m) => {
+        if (userBetFor(state.bets, m)) return null;
         if (q && !`${m.home} ${m.away} ${m.lg}`.toLowerCase().includes(q)) return null;
         const allowedMarkets = MK.filter((k) => filters.m === 'Vsi' || filters.m === k);
         const evaluated = allowedMarkets
@@ -100,7 +112,7 @@ export const ScannerView: React.FC<ScannerViewProps> = ({
       })
       .filter((x): x is { m: MatchData; chosen: ReturnType<typeof calc>; evaluated: ReturnType<typeof calc>[] } => x !== null)
       .sort((a, b) => Date.parse(a.m.t) - Date.parse(b.m.t));
-  }, [state.matches, filters, lang, selectedMarketMap]);
+  }, [state.matches, state.bets, filters, lang, selectedMarketMap]);
 
   const hasBet = (mid: string, k: MarketKey) =>
     state.bets.some((b) => b.mid === mid && b.k === k && !b.trackedOnly);
@@ -356,11 +368,30 @@ export const ScannerView: React.FC<ScannerViewProps> = ({
         </div>
       </div>
 
+      {handledCount > 0 && (
+        <button
+          type="button"
+          onClick={onOpenJournal}
+          className="w-full edge-surface px-4 py-2.5 flex items-center justify-between gap-2 text-xs text-left cursor-pointer hover:border-[var(--acc)]"
+        >
+          <span className="text-[var(--mut)]">
+            {sl
+              ? `Že odigrano ali spremljano: ${handledCount} — teh tekem ni več med kandidati.`
+              : `${handledCount} match${handledCount === 1 ? ' is' : 'es are'} already played or tracked and hidden from candidates.`}
+          </span>
+          <span className="font-bold text-[var(--acc)] shrink-0">{sl ? 'Dnevnik →' : 'Journal →'}</span>
+        </button>
+      )}
+
       {/* Candidate Cards Grid */}
       {cards.length === 0 ? (
         <div className="edge-card p-10 text-center space-y-3">
           <div className="text-base font-bold text-[var(--txt)]">
-            {state.matches.length === 0
+            {state.matches.length > 0 && handledCount === state.matches.length
+              ? sl
+                ? 'Vse tekme si že odigral ali spremljal ✓'
+                : 'You have played or tracked every match ✓'
+              : state.matches.length === 0
               ? sl
                 ? 'Danes ni najdenih kandidatov v naslednjih 24 urah'
                 : 'No candidates found in the next 24 hours'

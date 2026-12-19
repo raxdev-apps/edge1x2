@@ -4,7 +4,7 @@ export type BetResult = 'pending' | 'won' | 'lost' | 'void';
 export type OddsFormat = 'dec' | 'frac' | 'us';
 export type Lang = 'sl' | 'en';
 
-export const APP_VERSION = '2.9.0';
+export const APP_VERSION = '2.10.0';
 export const MODEL_VERSION = '2.9.0';
 export const MK: MarketKey[] = ['1', '2', '1X', 'X2'];
 export const TAGS: SignalTag[] = ['AWAY_DOMINANCE', 'HOME_FORTRESS', 'UNBEATEN_VALUE', 'OPPONENT_SLUMP'];
@@ -415,6 +415,29 @@ export function pick(ms: MatchData[], max = 5, lang: Lang = 'sl'): DailyPick[] {
     .filter((x): x is DailyPick => Boolean(x))
     .sort((a, b) => b.v - a.v)
     .slice(0, max);
+}
+
+/** User's own bet (played or tracked) on this fixture, if any. */
+export function userBetFor(bets: BetRecord[], m: MatchData): BetRecord | undefined {
+  return bets.find((b) => b.mid === m.id || (b.fd != null && m.fd != null && b.fd === m.fd));
+}
+
+/** Kick-off is still ahead (can still be played). */
+export function notStarted(m: MatchData, now = Date.now()): boolean {
+  const t = Date.parse(m.t);
+  return !Number.isFinite(t) || t > now;
+}
+
+/** Qualified picks still left to play today: not handled by the user and not yet kicked off. */
+export function picksToPlay(state: EdgeState, lang: Lang = 'sl'): DailyPick[] {
+  return pick(state.matches, state.maxPicks || 5, lang).filter(
+    (p) => !userBetFor(state.bets, p.m) && notStarted(p.m)
+  );
+}
+
+/** Matches the user has not yet played or tracked. */
+export function openMatches(state: EdgeState): MatchData[] {
+  return state.matches.filter((m) => !userBetFor(state.bets, m));
 }
 
 export function calcWithCustomOdds(m: MatchData, k: MarketKey, customOdd: number, lang: Lang = 'sl'): CalcResult {

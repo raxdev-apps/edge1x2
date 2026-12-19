@@ -10,6 +10,7 @@ import {
   monthKey,
   OddsFormat,
   pick,
+  picksToPlay,
 } from '../lib/edgeEngine';
 import { formatDateTime, formatEur, MARKET_LABELS } from '../lib/i18n';
 import { ClubCrest, ProbRing, Sparkline } from './Visuals';
@@ -24,10 +25,11 @@ interface HomeViewProps {
   liveError: string | null;
   glowOn: boolean;
   onToggleGlow: () => void;
-  onNavigate: (tab: 'home' | 'scanner' | 'analyzer' | 'journal' | 'results' | 'calculator') => void;
+  onNavigate: (tab: 'home' | 'today' | 'scanner' | 'analyzer' | 'journal' | 'results' | 'calculator') => void;
   onStartNewMatch: () => void;
   onOpenStarterGuide: () => void;
   onOpenNews: () => void;
+  hasNewUpdate?: boolean;
 }
 
 export const HomeView: React.FC<HomeViewProps> = ({
@@ -41,11 +43,13 @@ export const HomeView: React.FC<HomeViewProps> = ({
   onStartNewMatch,
   onOpenStarterGuide,
   onOpenNews,
+  hasNewUpdate = false,
 }) => {
   const sl = lang === 'sl';
   const stats = computeStats(state, true);
   const modelStats = computeModelStats(state, true);
   const topPicks = pick(state.matches, state.maxPicks || 5, lang);
+  const toPlayCount = picksToPlay(state, lang).length;
   const [countdown, setCountdown] = useState({ txt: '—', pct: 50 });
 
   useEffect(() => {
@@ -124,6 +128,11 @@ export const HomeView: React.FC<HomeViewProps> = ({
                   ? 'Zadnja posodobitev: čaka na prenos'
                   : 'Last update: awaiting sync'}
             </b>
+            {hasNewUpdate && !isStale && (
+              <span className="mono text-[10px] font-extrabold uppercase tracking-wider px-1.5 py-0.5 rounded edge-btn-primary animate-pulse">
+                {sl ? 'novo' : 'new'}
+              </span>
+            )}
             {isStale && (
               <span className="mono text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-[var(--amber)]/15 text-[var(--amber)]">
                 {sl ? 'zastarelo' : 'stale'}
@@ -155,11 +164,11 @@ export const HomeView: React.FC<HomeViewProps> = ({
           <div className="flex flex-wrap gap-3">
             <button
               type="button"
-              onClick={() => onNavigate('scanner')}
+              onClick={() => onNavigate('today')}
               className="edge-btn-primary px-5 py-3 rounded-xl text-sm font-extrabold inline-flex items-center gap-2 cursor-pointer whitespace-nowrap"
             >
               <Radar className="w-4 h-4" />
-              <span>{sl ? `Kandidati (${topPicks.length})` : `Candidates (${topPicks.length})`}</span>
+              <span>{sl ? `Danes igraj (${toPlayCount})` : `Play today (${toPlayCount})`}</span>
               <ArrowRight className="w-4 h-4" />
             </button>
             <button
