@@ -36,7 +36,7 @@ interface LandingViewProps {
   onToggleGlow: () => void;
   onToggleMode: () => void;
   onChangeLang: (l: Lang) => void;
-  onEnterApp: (tab?: 'home' | 'scanner' | 'analyzer' | 'journal' | 'results' | 'calculator') => void;
+  onEnterApp: (tab?: 'home' | 'scanner' | 'journal' | 'results' | 'calculator') => void;
 }
 
 export const LandingView: React.FC<LandingViewProps> = ({
@@ -359,11 +359,11 @@ export const LandingView: React.FC<LandingViewProps> = ({
             </button>
             <button
               type="button"
-              onClick={() => onEnterApp('analyzer')}
+              onClick={() => onEnterApp('scanner')}
               className="px-6 py-3.5 rounded-2xl border border-[var(--line2)] bg-[var(--card)] font-bold text-sm sm:text-base text-[var(--txt)] hover:border-[var(--acc)] transition-colors inline-flex items-center gap-2 cursor-pointer whitespace-nowrap shrink-0"
             >
               <Play className="w-4 h-4 text-[var(--acc)]" />
-              <span>{sl ? 'Preizkusi analizator' : 'Try Analyzer'}</span>
+              <span>{sl ? 'Odpri kandidate' : 'Open candidates'}</span>
             </button>
           </div>
 
@@ -728,8 +728,8 @@ export const LandingView: React.FC<LandingViewProps> = ({
           </h2>
           <p className="text-sm sm:text-base text-[var(--lead)] max-w-xl mx-auto leading-relaxed">
             {sl
-              ? 'Odpri aplikacijo, nastavi bankroll in poglej kandidate ali pa v analizatorju ročno testiraj formo ekip.'
-              : 'Open the app, configure your bankroll and check today’s candidates or test team form manually in the analyzer.'}
+              ? 'Odpri aplikacijo, nastavi bankroll in poglej današnje kandidate – ocena in analiza sta pri vsakem že pripravljeni.'
+              : 'Open the app, configure your bankroll and check today’s candidates – each comes with its score and analysis ready.'}
           </p>
           <div className="flex flex-wrap justify-center gap-3 pt-2">
             <button

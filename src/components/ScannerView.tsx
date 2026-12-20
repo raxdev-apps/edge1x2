@@ -1,10 +1,9 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import {
   Check,
   ChevronDown,
   CircleDot,
   Eye,
-  Pencil,
   Plus,
   Search,
   SlidersHorizontal,
@@ -49,8 +48,8 @@ interface ScannerViewProps {
   filters: ScannerFilters;
   onChangeFilters: (f: ScannerFilters) => void;
   onPlaceBet: (m: MatchData, k: MarketKey, customOdds: number, trackedOnly: boolean, bk?: string) => void;
-  onEditMatch: (m: MatchData) => void;
-  onNewMatch: () => void;
+  focusId?: string | null;
+  onFocused?: () => void;
   onOpenStarterGuide: () => void;
   onOpenJournal: () => void;
 }
@@ -62,8 +61,8 @@ export const ScannerView: React.FC<ScannerViewProps> = ({
   filters,
   onChangeFilters,
   onPlaceBet,
-  onEditMatch,
-  onNewMatch,
+  focusId,
+  onFocused,
   onOpenStarterGuide,
   onOpenJournal,
 }) => {
@@ -74,6 +73,21 @@ export const ScannerView: React.FC<ScannerViewProps> = ({
   const [showHow, setShowHow] = useState(false);
   const [showFilters, setShowFilters] = useState(false);
   const [openMap, setOpenMap] = useState<Record<string, boolean>>({});
+  // »Analiza →« iz Novosti: odpri kandidata in se pomakni nanj
+  useEffect(() => {
+    if (!focusId) return;
+    setOpenMap((prev) => ({ ...prev, [focusId]: true }));
+    const t = window.setTimeout(() => {
+      const el = document.getElementById(`cand-${focusId}`);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        el.classList.add('cand-flash');
+        window.setTimeout(() => el.classList.remove('cand-flash'), 1800);
+      }
+      onFocused?.();
+    }, 120);
+    return () => window.clearTimeout(t);
+  }, [focusId]);
 
   // Matches the player already played or tracked leave the candidate list (they live in Journal / Results)
   const handledCount = useMemo(
@@ -166,14 +180,6 @@ export const ScannerView: React.FC<ScannerViewProps> = ({
             className="px-3.5 py-2.5 rounded-xl border border-[var(--line2)] bg-[var(--panel2)] hover:border-[var(--acc)] text-xs font-bold cursor-pointer whitespace-nowrap"
           >
             {sl ? 'Začetni vodič' : 'Starter guide'}
-          </button>
-          <button
-            type="button"
-            onClick={onNewMatch}
-            className="edge-btn-primary px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap shrink-0"
-          >
-            <Plus className="w-4 h-4" />
-            <span>{sl ? 'Nova tekma' : 'New Match'}</span>
           </button>
         </div>
       </div>
@@ -322,11 +328,11 @@ export const ScannerView: React.FC<ScannerViewProps> = ({
             {state.matches.length === 0
               ? state.scanSummary
                 ? sl
-                  ? `Pregledanih ${state.scanSummary.leaguesScanned ?? 8} lig (${state.scanSummary.fixtures24h ?? 0} tekem v naslednjih 24 h), prenesenih ${state.scanSummary.transferred ?? 0} kandidatov. Tekmo lahko kadarkoli ročno vneseš v analizator.`
-                  : `Scanned ${state.scanSummary.leaguesScanned ?? 8} leagues (${state.scanSummary.fixtures24h ?? 0} fixtures in next 24h), transferred ${state.scanSummary.transferred ?? 0} candidates. You can add any fixture manually in the analyzer.`
+                  ? `Pregledanih ${state.scanSummary.leaguesScanned ?? 8} lig (${state.scanSummary.fixtures24h ?? 0} tekem v naslednjih 24 h), prenesenih ${state.scanSummary.transferred ?? 0} kandidatov.`
+                  : `Scanned ${state.scanSummary.leaguesScanned ?? 8} leagues (${state.scanSummary.fixtures24h ?? 0} fixtures in next 24h), transferred ${state.scanSummary.transferred ?? 0} candidates.`
                 : sl
-                  ? 'V zadnjem prenosu za naslednjih 24 ur ni bilo tekem, ki bi ustrezale pogojem. Tekmo lahko kadarkoli ročno vneseš v analizator.'
-                  : 'No fixtures met the criteria in the last 24h scan. You can add any fixture manually in the analyzer.'
+                  ? 'V zadnjem prenosu za naslednjih 24 ur ni bilo tekem, ki bi ustrezale pogojem.'
+                  : 'No fixtures met the criteria in the last 24h scan.'
               : sl
                 ? 'Izklopi filter »Samo kvalificirane«, znižaj prag ali dodaj novo tekmo.'
                 : 'Disable Qualified Only, relax thresholds, or add a new fixture.'}
@@ -341,13 +347,6 @@ export const ScannerView: React.FC<ScannerViewProps> = ({
                 {sl ? 'Pokaži vse tekme' : 'Show all matches'}
               </button>
             )}
-            <button
-              type="button"
-              onClick={onNewMatch}
-              className="edge-btn-primary px-4 py-2 rounded-xl text-xs font-extrabold cursor-pointer"
-            >
-              {sl ? '+ Nova tekma' : '+ New Match'}
-            </button>
           </div>
         </div>
       ) : (
@@ -405,6 +404,7 @@ export const ScannerView: React.FC<ScannerViewProps> = ({
             return (
               <article
                 key={m.id}
+                id={`cand-${m.id}`}
                 className="edge-card overflow-hidden flex flex-col"
                 style={{ borderLeft: `4px solid ${catColor}`, ...(isPlay ? { borderColor: `${catColor}88`, borderLeftColor: catColor } : {}) }}
               >
@@ -489,14 +489,6 @@ export const ScannerView: React.FC<ScannerViewProps> = ({
                       {m.lg} <span aria-hidden="true">·</span>{' '}
                       <span className="mono">{formatDateTime(m.t, lang)}</span>
                     </span>
-                    <button
-                      type="button"
-                      onClick={() => onEditMatch(m)}
-                      className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--mut)] hover:text-[var(--acc)] cursor-pointer shrink-0"
-                    >
-                      <Pencil className="w-3.5 h-3.5" />
-                      <span>{sl ? 'Uredi' : 'Edit'}</span>
-                    </button>
                   </div>
 
                   {/* Teams Matchup */}

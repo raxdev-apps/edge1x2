@@ -355,3 +355,7 @@
 }
 
 
+
+/* »Analiza →« iz Novosti: kratek poudarek kandidata */
+.cand-flash{animation:candFlash 1.8s ease}
+@keyframes candFlash{0%,55%{box-shadow:0 0 0 3px var(--acc)}100%{box-shadow:none}}

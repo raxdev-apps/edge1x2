@@ -7,7 +7,6 @@ import {
   NotebookPen,
   Radar,
   Settings,
-  SlidersHorizontal,
   Sun,
   TrendingUp,
 } from 'lucide-react';
@@ -39,7 +38,6 @@ import {
   saveUserWallet,
   UI_KEY,
 } from './lib/rxCloud';
-import { AnalyzerView } from './components/AnalyzerView';
 import { CalculatorView } from './components/CalculatorView';
 import { HomeView } from './components/HomeView';
 import { JournalView } from './components/JournalView';
@@ -52,7 +50,7 @@ import { ScannerView } from './components/ScannerView';
 import { StarterGuideModal } from './components/StarterGuideModal';
 import { BackgroundFx, EdgeLogo, LangFlag } from './components/Visuals';
 
-type TabKey = 'home' | 'scanner' | 'analyzer' | 'journal' | 'results' | 'calculator';
+type TabKey = 'home' | 'scanner' | 'journal' | 'results' | 'calculator';
 
 interface UiPrefs {
   lang: Lang;
@@ -88,30 +86,11 @@ function loadInitialState(): EdgeState {
   return mergeFeedWithWallet(emptyLiveState(), loadUserWallet());
 }
 
-const blankDraft = (): MatchData => {
-  const d = new Date(Date.now() + 864e5);
-  d.setHours(18, 0, 0, 0);
-  const localIso = new Date(d.getTime() - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 16);
-  return {
-    id: '',
-    lg: '',
-    home: '',
-    away: '',
-    t: localIso,
-    h: 'DDDDDD',
-    hs: 'DDDDDD',
-    a: 'DDDDDD',
-    as: 'DDDDDD',
-    o: { '1': '', X: '', '2': '', '1X': '', X2: '' },
-    gh: 0,
-    ga: 0,
-  };
-};
-
 export default function App() {
   const [ui, setUi] = useState<UiPrefs>(loadUi);
   const [state, setState] = useState<EdgeState>(loadInitialState);
   const [tab, setTab] = useState<TabKey>('home');
+  const [focusId, setFocusId] = useState<string | null>(null);
   const [showLanding, setShowLanding] = useState<boolean>(() => {
     try {
       return !sessionStorage.getItem('edge1x2.entered');
@@ -120,7 +99,6 @@ export default function App() {
     }
   });
   const [liveError, setLiveError] = useState<string | null>(null);
-  const [draft, setDraft] = useState<MatchData>(blankDraft);
   const [filters, setFilters] = useState<ScannerFilters>({
     m: 'Vsi',
     min: 2,
@@ -349,42 +327,12 @@ export default function App() {
     });
   };
 
-  const handleSaveMatch = (m: MatchData) => {
-    commitUserState((prev) => {
-      const idx = prev.matches.findIndex((x) => x.id === m.id && m.id !== '');
-      if (idx < 0) {
-        const created: MatchData = { ...m, id: `m-${Date.now()}` };
-        return { ...prev, matches: [created, ...prev.matches] };
-      }
-      const nextMatches = [...prev.matches];
-      nextMatches[idx] = m;
-      return { ...prev, matches: nextMatches };
-    });
-    setDraft(blankDraft());
-    setFilters((f) => ({ ...f, q: false }));
-    setTab('scanner');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
-
-  const handleDeleteMatch = (id: string) => {
-    commitUserState(
-      (prev) => ({
-        ...prev,
-        matches: prev.matches.filter((m) => m.id !== id),
-      }),
-      { deletedMatchId: id }
-    );
-    setDraft(blankDraft());
-    setTab('scanner');
-  };
-
   const toPlayCount = picksToPlay(state, ui.lang).length;
   const sl = ui.lang === 'sl';
 
   const navItems: { key: TabKey; label: string; icon: React.ComponentType<{ className?: string }>; badge?: number }[] = [
     { key: 'home', label: sl ? 'Domov' : 'Home', icon: Home },
     { key: 'scanner', label: sl ? 'Kandidati' : 'Candidates', icon: Radar, badge: toPlayCount || undefined },
-    { key: 'analyzer', label: sl ? 'Analiza' : 'Analyzer', icon: SlidersHorizontal },
     { key: 'journal', label: sl ? 'Dnevnik' : 'Journal', icon: NotebookPen },
     { key: 'results', label: sl ? 'Rezultati' : 'Results', icon: BarChart3 },
     { key: 'calculator', label: sl ? 'Kalkulator' : 'Calculator', icon: TrendingUp },
@@ -554,11 +502,6 @@ export default function App() {
                   setTab(t);
                   window.scrollTo({ top: 0, behavior: 'smooth' });
                 }}
-                onStartNewMatch={() => {
-                  setDraft(blankDraft());
-                  setTab('analyzer');
-                  window.scrollTo({ top: 0, behavior: 'smooth' });
-                }}
                 onOpenStarterGuide={() => setStarterGuideOpen(true)}
                 onOpenNews={openNews}
                 hasNewUpdate={hasNewUpdate}
@@ -573,45 +516,10 @@ export default function App() {
                 filters={filters}
                 onChangeFilters={setFilters}
                 onPlaceBet={handlePlaceBet}
-                onEditMatch={(m) => {
-                  setDraft(JSON.parse(JSON.stringify(m)));
-                  setTab('analyzer');
-                  window.scrollTo({ top: 0, behavior: 'smooth' });
-                }}
-                onNewMatch={() => {
-                  setDraft(blankDraft());
-                  setTab('analyzer');
-                  window.scrollTo({ top: 0, behavior: 'smooth' });
-                }}
+                focusId={focusId}
+                onFocused={() => setFocusId(null)}
                 onOpenStarterGuide={() => setStarterGuideOpen(true)}
                 onOpenJournal={() => goTab('journal')}
-              />
-            )}
-
-            {tab === 'analyzer' && (
-              <AnalyzerView
-                draft={draft}
-                state={state}
-                lang={ui.lang}
-                oddsFmt={ui.oddsFmt}
-                onChangeDraft={setDraft}
-                onSaveMatch={handleSaveMatch}
-                onClearDraft={() => setDraft(blankDraft())}
-                onDeleteMatch={handleDeleteMatch}
-                onQuickBet={(m, k, trackedOnly) => {
-                  const chosen = m.o[k]
-                    ? Number(String(m.o[k]).replace(',', '.'))
-                    : k === '1X' || k === 'X2'
-                      ? Number(
-                          (
-                            1 /
-                            (1 / Number(String(m.o[k === '1X' ? '1' : '2']).replace(',', '.')) +
-                              1 / Number(String(m.o.X).replace(',', '.')))
-                          ).toFixed(2)
-                        )
-                      : 0;
-                  if (chosen > 1) handlePlaceBet(m, k, chosen, trackedOnly);
-                }}
               />
             )}
 
@@ -705,9 +613,10 @@ export default function App() {
         oddsFmt={ui.oddsFmt}
         liveError={liveError}
         onAnalyzeCandidate={(match) => {
-          setDraft(match);
-          setTab('analyzer');
-          window.scrollTo({ top: 0, behavior: 'smooth' });
+          // »Analiza →« odpre kandidata v zavihku Kandidati (razprt, z analizo in kvotami)
+          setFilters((f) => ({ ...f, q: false, search: '' }));
+          setFocusId(match.id);
+          setTab('scanner');
         }}
         onOpenScanner={() => {
           setTab('scanner');

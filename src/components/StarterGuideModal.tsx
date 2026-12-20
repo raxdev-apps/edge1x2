@@ -5,7 +5,7 @@ import { Lang } from '../lib/edgeEngine';
 interface StarterGuideModalProps {
   open: boolean;
   onClose: (markSeen?: boolean) => void;
-  onGoToTab: (tab: 'scanner' | 'analyzer' | 'journal') => void;
+  onGoToTab: (tab: 'scanner' | 'journal') => void;
   lang: Lang;
 }
 

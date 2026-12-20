@@ -25,8 +25,7 @@ interface HomeViewProps {
   liveError: string | null;
   glowOn: boolean;
   onToggleGlow: () => void;
-  onNavigate: (tab: 'home' | 'scanner' | 'analyzer' | 'journal' | 'results' | 'calculator') => void;
-  onStartNewMatch: () => void;
+  onNavigate: (tab: 'home' | 'scanner' | 'journal' | 'results' | 'calculator') => void;
   onOpenStarterGuide: () => void;
   onOpenNews: () => void;
   hasNewUpdate?: boolean;
@@ -40,7 +39,6 @@ export const HomeView: React.FC<HomeViewProps> = ({
   glowOn,
   onToggleGlow,
   onNavigate,
-  onStartNewMatch,
   onOpenStarterGuide,
   onOpenNews,
   hasNewUpdate = false,
@@ -170,14 +168,6 @@ export const HomeView: React.FC<HomeViewProps> = ({
               <Radar className="w-4 h-4" />
               <span>{sl ? `Kandidati · ${toPlayCount} za igro` : `Candidates · ${toPlayCount} to play`}</span>
               <ArrowRight className="w-4 h-4" />
-            </button>
-            <button
-              type="button"
-              onClick={onStartNewMatch}
-              className="px-5 py-3 rounded-xl border border-[var(--line2)] bg-[var(--card)] hover:border-[var(--acc)] text-sm font-bold inline-flex items-center gap-2 cursor-pointer whitespace-nowrap transition-colors"
-            >
-              <Calculator className="w-4 h-4 text-[var(--acc)]" />
-              <span>{sl ? 'Analiziraj tekmo' : 'Analyze Match'}</span>
             </button>
           </div>
           <div className="flex flex-wrap gap-x-5 gap-y-2 text-xs text-[var(--mut)]">
@@ -310,12 +300,12 @@ export const HomeView: React.FC<HomeViewProps> = ({
             },
             {
               n: 3,
-              title: sl ? 'Analiziraj in beleži' : 'Analyze & calibrate',
+              title: sl ? 'Spremljaj rezultate' : 'Track results',
               desc: sl
-                ? 'Vnesi formo zadnjih 6 tekem, preveri verjetnosti modela in spremljaj rezultate po pasovih.'
-                : 'Input 6-match form, inspect model vs market probabilities, and track calibration bands.',
-              cta: sl ? 'V analizator →' : 'Open analyzer →',
-              tab: 'analyzer' as const,
+                ? 'Rezultati se obračunajo samodejno: igrano, spremljano in kalibracija modela po pasovih.'
+                : 'Results settle automatically: played, tracked and model calibration by band.',
+              cta: sl ? 'Na rezultate →' : 'To results →',
+              tab: 'results' as const,
               done: false,
             },
           ].map((s) => (
