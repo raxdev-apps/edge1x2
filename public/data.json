@@ -4257,7 +4257,7 @@
       "tags": [
         "AWAY_DOMINANCE"
       ],
-      "res": "pending",
+      "res": "won",
       "at": "2026-12-19T13:06:46.742Z",
       "p": 0.4728,
       "pm": 0.2834,
@@ -4265,7 +4265,9 @@
       "evAdj": 0.3109,
       "edge": 19.88,
       "sc": 68,
-      "modelVersion": "2.9.0"
+      "modelVersion": "2.9.0",
+      "score": "1–3",
+      "settledMonth": "2026-12"
     },
     {
       "id": "t-567391-2",
@@ -5483,9 +5485,37 @@
     "noMatch": 0,
     "noBooks": 0,
     "shortForm": 0,
-    "settledNow": 1
+    "settledNow": 1,
+    "lastSettleAt": "2026-12-20T15:01:59.655Z"
   },
   "updateLog": [
+    {
+      "at": "2026-12-20T15:01:59.655Z",
+      "mode": "settle",
+      "leaguesScanned": 8,
+      "fixtures24h": 22,
+      "candidatesCount": 10,
+      "qualifiedCount": 1,
+      "openCount": 23,
+      "settledCount": 1,
+      "wonCount": 1,
+      "lostCount": 0,
+      "voidCount": 0,
+      "results": [
+        {
+          "id": "b-558484-2",
+          "fd": 558484,
+          "home": "Fiorentina",
+          "away": "Bologna",
+          "lg": "Serie A",
+          "k": "2",
+          "score": "1–3",
+          "result": "won",
+          "r": 1.99,
+          "trackedOnly": false
+        }
+      ]
+    },
     {
       "at": "2026-12-20T13:15:45.563Z",
       "mode": "morning",
@@ -7185,157 +7215,7 @@
           "trackedOnly": true
         }
       ]
-    },
-    {
-      "at": "2026-12-18T18:05:51.599Z",
-      "mode": "morning",
-      "leaguesScanned": 8,
-      "fixtures24h": 33,
-      "oddsEvents": 123,
-      "candidatesCount": 10,
-      "qualifiedCount": 1,
-      "openCount": 34,
-      "settledCount": 0,
-      "wonCount": 0,
-      "lostCount": 0,
-      "voidCount": 0,
-      "noMatch": 13,
-      "noBooks": 0,
-      "shortForm": 0,
-      "candidates": [
-        {
-          "id": "f558794",
-          "fd": 558794,
-          "lg": "Eredivisie",
-          "home": "Telstar",
-          "away": "Willem II",
-          "t": "2026-12-18T19:00:00Z",
-          "k": "2",
-          "odds": 5,
-          "sc": 48,
-          "ok": false,
-          "evAdj": 22.6
-        },
-        {
-          "id": "f565894",
-          "fd": 565894,
-          "lg": "Bundesliga",
-          "home": "Bayern",
-          "away": "Bremen",
-          "t": "2026-12-18T19:30:00Z",
-          "k": "2",
-          "odds": 8.7,
-          "sc": 35,
-          "ok": false,
-          "evAdj": 53.8
-        },
-        {
-          "id": "f558486",
-          "fd": 558486,
-          "lg": "Serie A",
-          "home": "Lecce",
-          "away": "Inter",
-          "t": "2026-12-18T19:45:00Z",
-          "k": "1",
-          "odds": 11.5,
-          "sc": 24,
-          "ok": false,
-          "evAdj": 83
-        },
-        {
-          "id": "f564797",
-          "fd": 564797,
-          "lg": "Primera Division",
-          "home": "Sevilla FC",
-          "away": "Santander",
-          "t": "2026-12-19T13:00:00Z",
-          "k": "2",
-          "odds": 6.2,
-          "sc": 36,
-          "ok": false,
-          "evAdj": 43.3
-        },
-        {
-          "id": "f558480",
-          "fd": 558480,
-          "lg": "Serie A",
-          "home": "Sassuolo",
-          "away": "Parma",
-          "t": "2026-12-19T14:00:00Z",
-          "k": "2",
-          "odds": 4.5,
-          "sc": 46,
-          "ok": false,
-          "evAdj": 34
-        },
-        {
-          "id": "f565896",
-          "fd": 565896,
-          "lg": "Bundesliga",
-          "home": "Leverkusen",
-          "away": "Frankfurt",
-          "t": "2026-12-19T14:30:00Z",
-          "k": "2",
-          "odds": 6.4,
-          "sc": 47,
-          "ok": false,
-          "evAdj": 29.6
-        },
-        {
-          "id": "f560696",
-          "fd": 560696,
-          "lg": "Premier League",
-          "home": "Man City",
-          "away": "Hull City",
-          "t": "2026-12-19T15:00:00Z",
-          "k": "2",
-          "odds": 11.5,
-          "sc": 49,
-          "ok": false,
-          "evAdj": 196
-        },
-        {
-          "id": "f560698",
-          "fd": 560698,
-          "lg": "Premier League",
-          "home": "Bournemouth",
-          "away": "Coventry City",
-          "t": "2026-12-19T15:00:00Z",
-          "k": "2",
-          "odds": 9,
-          "sc": 26,
-          "ok": false,
-          "evAdj": 58.2
-        },
-        {
-          "id": "f564791",
-          "fd": 564791,
-          "lg": "Primera Division",
-          "home": "Valencia",
-          "away": "Espanyol",
-          "t": "2026-12-19T15:15:00Z",
-          "k": "2",
-          "odds": 3.65,
-          "sc": 65,
-          "ok": false,
-          "evAdj": 22.4
-        },
-        {
-          "id": "f558479",
-          "fd": 558479,
-          "lg": "Serie A",
-          "home": "Milan",
-          "away": "Como 1907",
-          "t": "2026-12-19T17:00:00Z",
-          "k": "1",
-          "odds": 2.69,
-          "sc": 74,
-          "ok": true,
-          "evAdj": 10.1
-        }
-      ],
-      "results": []
     }
   ],
-  "updated": "2026-12-20T13:15:45.563Z"
+  "updated": "2026-12-20T15:01:59.657Z"
 }
