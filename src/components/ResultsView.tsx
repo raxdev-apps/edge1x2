@@ -15,6 +15,7 @@ import {
 } from '../lib/edgeEngine';
 import { formatDateTime, MARKET_LABELS, STATUS_LABELS } from '../lib/i18n';
 import { ClubCrest, Sparkline } from './Visuals';
+import { KindBadge, ResultBadge, ScoreBadge } from './BetBadges';
 
 interface ResultsViewProps {
   state: EdgeState;
@@ -157,6 +158,11 @@ const LedgerRow: React.FC<{ b: BetRecord; lang: Lang; oddsFmt: OddsFormat }> = (
               </>
             ) : null}
           </div>
+          <div className="flex flex-wrap items-center gap-1 mt-1">
+            <KindBadge tracked={!played} lang={lang} />
+            <ScoreBadge sc={b.sc} />
+            <ResultBadge res={b.res} lang={lang} />
+          </div>
         </div>
         <div className="text-right shrink-0 space-y-1">
           <div className="mono font-extrabold text-sm" style={{ color: resColor }}>
@@ -168,18 +174,7 @@ const LedgerRow: React.FC<{ b: BetRecord; lang: Lang; oddsFmt: OddsFormat }> = (
                 ? 'void'
                 : `${u >= 0 ? '+' : ''}${u.toFixed(2)}R`}
           </div>
-          {played ? (
-            <span
-              className="inline-block mono text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full"
-              style={{ backgroundColor: GREEN, color: '#06210F' }}
-            >
-              ● {sl ? 'Igrano' : 'Played'}
-            </span>
-          ) : (
-            <span className="inline-block mono text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full border border-[var(--line2)] text-[var(--mut)]">
-              {sl ? 'Spremljano ✓' : 'Tracked ✓'}
-            </span>
-          )}
+
         </div>
         <span className="mono text-lg text-[var(--mut)] w-4 text-center shrink-0">{open ? '−' : '+'}</span>
       </button>
@@ -282,9 +277,11 @@ export const ResultsView: React.FC<ResultsViewProps> = ({ state, lang, oddsFmt, 
                 <b className="mono text-[var(--amber)]">{b.k}</b> {b.name}{' '}
                 <span className="mono text-[var(--mut)]">@ {formatOdds(b.odds, oddsFmt)}</span>
               </span>
-              <b className={`mono shrink-0 ${b.res === 'won' ? 'text-[#3CCB7F]' : b.res === 'lost' ? 'text-[#F04B4B]' : 'text-[var(--mut)]'}`}>
-                {STATUS_LABELS[lang][b.res]}
-              </b>
+              <span className="flex items-center gap-1 shrink-0">
+                <KindBadge tracked={Boolean(b.trackedOnly)} lang={lang} />
+                <ScoreBadge sc={b.sc} />
+                <ResultBadge res={b.res} lang={lang} />
+              </span>
             </div>
           );
           const trkPct = my.trackedSettled ? ((my.trackedWins / my.trackedSettled) * 100).toFixed(0) : null;

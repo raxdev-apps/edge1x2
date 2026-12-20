@@ -1,3 +1,4 @@
+import { KindBadge, ResultBadge, ScoreBadge } from './BetBadges';
 import React, { useEffect, useMemo, useState } from 'react';
 import {
   Check,
@@ -396,6 +397,7 @@ export const ScannerView: React.FC<ScannerViewProps> = ({
             const backedHome = c.k === '1' || c.k === '1X';
             const played = hasBet(m.id, c.k);
             const tracked = hasTracked(m.id, c.k);
+            const myBet = state.bets.find((b) => b.mid === m.id && b.k === c.k);
             const isOpen = Boolean(openMap[m.id]);
             const started = !notStarted(m);
             const catColor = isPlay ? '#3CCB7F' : '#6EA8FE';
@@ -438,13 +440,18 @@ export const ScannerView: React.FC<ScannerViewProps> = ({
                     <div className="font-bold text-sm text-[var(--txt)] truncate">
                       {m.home} – {m.away}
                     </div>
+                    <div className="flex flex-wrap items-center gap-1">
+                      {myBet && <KindBadge tracked={Boolean(myBet.trackedOnly)} lang={lang} />}
+                      <ScoreBadge sc={c.sc} />
+                      {myBet && myBet.res !== 'pending' && <ResultBadge res={myBet.res} lang={lang} />}
+                    </div>
                   </div>
                   <div className="text-right shrink-0">
                     <div className="mono font-extrabold text-sm sm:text-base" style={{ color: isPlay ? 'var(--amber)' : 'var(--soft)' }}>
                       {c.k} @ {c.o ? formatOdds(isPlay && bestRow ? bestRow.o : c.o, oddsFmt) : '—'}
                     </div>
                     <div className="mono text-[11px] text-[var(--mut)]">
-                      <b style={{ color: probColor(c.p) }}>{(c.p * 100).toFixed(0)} %</b> · {isPlay ? '1R' : `Score ${c.sc}`}
+                      <b style={{ color: probColor(c.p) }}>{(c.p * 100).toFixed(0)} %</b>{isPlay ? ' · 1R' : ''}
                     </div>
                   </div>
                   <ChevronDown className={`w-4 h-4 text-[var(--mut)] shrink-0 transition-transform ${isOpen ? 'rotate-180' : ''}`} />

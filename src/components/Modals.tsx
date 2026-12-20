@@ -14,6 +14,7 @@ import {
   UpdateLogEntry,
 } from '../lib/edgeEngine';
 import { MARKET_LABELS } from '../lib/i18n';
+import { KindBadge, ResultBadge, ScoreBadge } from './BetBadges';
 
 interface SettingsModalProps {
   open: boolean;
@@ -646,15 +647,9 @@ export const NewsModal: React.FC<NewsModalProps> = ({
                                   {rVal.toFixed(2)}R
                                 </b>
                               )}
-                              <span className="mono text-[10px] uppercase tracking-wider text-[var(--mut)]">
-                                {played
-                                  ? sl
-                                    ? 'IGRANO'
-                                    : 'PLAYED'
-                                  : sl
-                                    ? 'SPREMLJANO'
-                                    : 'TRACKED'}
-                              </span>
+                              <KindBadge tracked={!played} lang={lang} />
+                              <ScoreBadge sc={matchedBet?.sc} />
+                              <ResultBadge res={r.result} lang={lang} />
                             </div>
                           </div>
                         );

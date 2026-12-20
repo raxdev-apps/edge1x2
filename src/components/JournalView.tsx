@@ -14,6 +14,7 @@ import {
 } from '../lib/edgeEngine';
 import { formatDateTime, formatEur, STATUS_LABELS, TAG_LABELS } from '../lib/i18n';
 import { RxAccountCard } from './RxAuthCard';
+import { KindBadge, ResultBadge, ScoreBadge } from './BetBadges';
 
 interface JournalViewProps {
   state: EdgeState;
@@ -266,14 +267,6 @@ export const JournalView: React.FC<JournalViewProps> = ({
                 .sort((a, b) => Date.parse(b.at) - Date.parse(a.at))
                 .map((b) => {
                   const u = b.res === 'won' ? b.R * (b.odds - 1) : b.res === 'lost' ? -b.R : 0;
-                  const st =
-                    b.res === 'won'
-                      ? ['✓ ' + (sl ? 'DOBLJENA' : 'WON'), 'bg-[#3CCB7F]/15 border-[#3CCB7F] text-[#3CCB7F]']
-                      : b.res === 'lost'
-                        ? ['✗ ' + (sl ? 'IZGUBLJENA' : 'LOST'), 'bg-[#F04B4B]/12 border-[#F04B4B] text-[#F04B4B]']
-                        : b.res === 'void'
-                          ? ['VOID', 'border-[var(--amber)] text-[var(--amber)]']
-                          : [sl ? 'V TEKU' : 'OPEN', 'border-[var(--line2)] text-[var(--mut)]'];
                   return (
                     <div key={b.id} className="py-3 flex flex-wrap items-center justify-between gap-3">
                       <div className="min-w-0 flex-1">
@@ -283,18 +276,8 @@ export const JournalView: React.FC<JournalViewProps> = ({
                             {b.k} @ {formatOdds(b.odds, oddsFmt)}
                           </span>
                           {b.score && <span className="mono text-xs font-bold text-[var(--soft)]">{b.score}</span>}
-                          <span
-                            className={`mono text-[10.5px] font-extrabold px-2 py-0.5 rounded-md border ${
-                              b.trackedOnly ? 'border-[#4F8CFF]/60 text-[#4F8CFF]' : 'border-[#3CCB7F]/60 text-[#3CCB7F]'
-                            }`}
-                          >
-                            {b.trackedOnly ? (sl ? 'SPREMLJANO' : 'TRACKED') : sl ? 'IGRANO' : 'PLAYED'}
-                          </span>
-                          {b.sc > 0 && (
-                            <span className="mono text-[10.5px] font-extrabold px-2 py-0.5 rounded-md border border-[var(--line2)] text-[var(--soft)]">
-                              SCORE {b.sc}
-                            </span>
-                          )}
+                          <KindBadge tracked={Boolean(b.trackedOnly)} lang={lang} />
+                          <ScoreBadge sc={b.sc} />
                         </div>
                         <div className="text-xs text-[var(--mut)] mt-0.5 flex flex-wrap gap-x-2">
                           {b.lg && <span>{b.lg} ·</span>}
@@ -313,7 +296,7 @@ export const JournalView: React.FC<JournalViewProps> = ({
                             {u.toFixed(2)}R
                           </span>
                         )}
-                        <span className={`mono text-[10.5px] font-extrabold px-2.5 py-1 rounded-lg border ${st[1]}`}>{st[0]}</span>
+                        <ResultBadge res={b.res} lang={lang} />
                         <button
                           type="button"
                           onClick={() => handleDeleteBet(b.id)}
