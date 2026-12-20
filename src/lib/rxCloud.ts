@@ -81,7 +81,8 @@ export function loadUserWallet(): UserWallet | null {
       unit: Number(parsed.unit) || 1,
       months: parsed.months && typeof parsed.months === 'object' ? parsed.months : {},
       // od v2.12.0: vsaka odigrana stava je 1R (tudi stare, prej 0.75–1.50 R) – statistika je enotna od začetka
-      bets: parsed.bets.map((b) => (b && !b.trackedOnly && b.R !== 1 ? { ...b, R: 1 } : b)),
+      // od v2.16.0 ni spremljanja: stare spremljane stave igralca se odstranijo, odigrane so vedno 1R
+      bets: parsed.bets.filter((b) => b && !b.trackedOnly).map((b) => (b.R !== 1 ? { ...b, R: 1 } : b)),
       customMatches: Array.isArray(parsed.customMatches) ? parsed.customMatches : [],
       deletedMatchIds: Array.isArray(parsed.deletedMatchIds) ? parsed.deletedMatchIds : undefined,
       deletedBetIds: Array.isArray(parsed.deletedBetIds) ? parsed.deletedBetIds : undefined,
