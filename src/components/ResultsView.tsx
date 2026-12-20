@@ -258,8 +258,8 @@ export const ResultsView: React.FC<ResultsViewProps> = ({ state, lang, oddsFmt, 
         </h2>
         <p className="text-sm text-[var(--mut)] mt-0.5 max-w-3xl leading-relaxed">
           {sl
-            ? 'Samodejna evidenca sistema Edge 1X2: kvalificirane tekme odigra po najvišji najdeni evropski/britanski kvoti, ostale spremlja po najvišji najdeni kvoti ali po pošteni kvoti (1/p), kadar stavniške kvote ni.'
-            : 'Automatic Edge 1X2 ledger: qualified matches are played at the highest EU/UK bookmaker odds; all other scanned matches are tracked at the highest EU/UK odds or at fair odds (1/p) when no bookmaker odds are available.'}
+            ? 'Samodejna evidenca sistema Edge 1X2: kvalificirane tekme odigra po najvišji najdeni evropski/britanski kvoti, tekme s Score 68+, ki ne izpolnijo ostalih pogojev, samo spremlja (po najvišji najdeni ali pošteni kvoti). Tekme pod Score 68 se ne beležijo.'
+            : 'Automatic Edge 1X2 ledger: qualified matches are played at the highest EU/UK bookmaker odds; matches with Score 68+ that miss other rules are only tracked (at best or fair odds). Matches below Score 68 are not logged.'}
         </p>
       </div>
 
