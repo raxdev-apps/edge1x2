@@ -1,4 +1,5 @@
 import { KindBadge, ResultBadge, ScoreBadge } from './BetBadges';
+import { addSkip, loadSkips } from '../lib/rxCloud';
 import React, { useEffect, useMemo, useState } from 'react';
 import {
   Check,
@@ -89,10 +90,12 @@ export const ScannerView: React.FC<ScannerViewProps> = ({
     return () => window.clearTimeout(t);
   }, [focusId]);
 
-  // Matches the player already played or tracked leave the candidate list (they live in Journal / Results)
+  // Igralčeve »Ni zahtevane kvote« oznake (tekma izgine s seznama, ni stava)
+  const [skips, setSkips] = useState<Record<string, string>>(() => loadSkips());
+  // Matches the player already played (or marked "no required odds") leave the candidate list
   const handledCount = useMemo(
-    () => state.matches.filter((m) => userBetFor(state.bets, m)).length,
-    [state.matches, state.bets]
+    () => state.matches.filter((m) => userBetFor(state.bets, m) || skips[m.id]).length,
+    [state.matches, state.bets, skips]
   );
   const topPicks = useMemo(
     () => pick(state.matches, state.maxPicks || 5, lang).filter((p) => !userBetFor(state.bets, p.m)),
@@ -116,7 +119,7 @@ export const ScannerView: React.FC<ScannerViewProps> = ({
     }
     return state.matches
       .map((m) => {
-        if (userBetFor(state.bets, m)) return null;
+        if (userBetFor(state.bets, m) || skips[m.id]) return null;
         if (q && !`${m.home} ${m.away} ${m.lg}`.toLowerCase().includes(q)) return null;
         const allowedMarkets = MK.filter((k) => filters.m === 'Vsi' || filters.m === k);
         const evaluated = allowedMarkets
@@ -153,7 +156,7 @@ export const ScannerView: React.FC<ScannerViewProps> = ({
           b.chosen.p - a.chosen.p ||
           Date.parse(a.m.t) - Date.parse(b.m.t)
       );
-  }, [state.matches, state.bets, state.maxPicks, filters, lang, selectedMarketMap]);
+  }, [state.matches, state.bets, state.maxPicks, filters, lang, selectedMarketMap, skips]);
 
   const hasBet = (mid: string, k: MarketKey) =>
     state.bets.some((b) => b.mid === mid && b.k === k && !b.trackedOnly);
@@ -302,8 +305,8 @@ export const ScannerView: React.FC<ScannerViewProps> = ({
         >
           <span className="text-[var(--mut)]">
             {sl
-              ? `Že odigrano: ${handledCount} — teh tekem ni več med kandidati.`
-              : `${handledCount} match${handledCount === 1 ? ' is' : 'es are'} already played or tracked and hidden from candidates.`}
+              ? `Že odigrano ali brez zahtevane kvote: ${handledCount} — teh tekem ni več med kandidati.`
+              : `${handledCount} match${handledCount === 1 ? ' is' : 'es are'} already played or marked “no required odds” and hidden.`}
           </span>
           <span className="font-bold text-[var(--acc)] shrink-0">{sl ? 'Dnevnik →' : 'Journal →'}</span>
         </button>
@@ -881,6 +884,16 @@ export const ScannerView: React.FC<ScannerViewProps> = ({
                       </span>
                     </button>
                   </div>
+
+                  {isPlay && !played && (
+                    <button
+                      type="button"
+                      onClick={() => setSkips(addSkip(m.id))}
+                      className="w-full h-10 rounded-xl border border-[var(--line2)] bg-[var(--card)] hover:border-[#F04B4B]/60 text-xs font-bold text-[var(--soft)] cursor-pointer"
+                    >
+                      {sl ? '✕ Moja stavnica nima zahtevane kvote – ne igram' : '✕ My bookmaker doesn’t have the required odds – skip'}
+                    </button>
+                  )}
 
                   <div className="flex items-center justify-between gap-2 flex-wrap text-xs">
                     <span className="text-[var(--mut)]">

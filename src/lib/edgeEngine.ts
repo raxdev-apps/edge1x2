@@ -4,7 +4,7 @@ export type BetResult = 'pending' | 'won' | 'lost' | 'void';
 export type OddsFormat = 'dec' | 'frac' | 'us';
 export type Lang = 'sl' | 'en';
 
-export const APP_VERSION = '2.16.1';
+export const APP_VERSION = '2.17.0';
 export const MODEL_VERSION = '2.9.0';
 export const MK: MarketKey[] = ['1', '2', '1X', 'X2'];
 export const TAGS: SignalTag[] = ['AWAY_DOMINANCE', 'HOME_FORTRESS', 'UNBEATEN_VALUE', 'OPPONENT_SLUMP'];

@@ -4,6 +4,31 @@ export const WALLET_KEY = 'edge1x2.wallet.v1';
 export const UI_KEY = 'edge1x2.ui.v1';
 export const GUIDE_SEEN_KEY = 'edge1x2.guide.seen';
 export const CLOUD_RESTORE_EVENT = 'edge1x2:cloud-restore';
+/** Tekme, pri katerih je igralec označil »Ni zahtevane kvote« (ni stava, ne šteje v statistiko; samo skrije kandidata). */
+export const SKIP_KEY = 'edge1x2.skip.v1';
+
+export function loadSkips(): Record<string, string> {
+  try {
+    const v = JSON.parse(localStorage.getItem(SKIP_KEY) || '{}');
+    return v && typeof v === 'object' ? v : {};
+  } catch {
+    return {};
+  }
+}
+
+export function addSkip(matchId: string): Record<string, string> {
+  const s = loadSkips();
+  s[matchId] = new Date().toISOString();
+  // starejše od 14 dni ni treba hraniti
+  const cut = Date.now() - 14 * 864e5;
+  for (const k of Object.keys(s)) if (Date.parse(s[k]) < cut) delete s[k];
+  try {
+    localStorage.setItem(SKIP_KEY, JSON.stringify(s));
+  } catch {
+    // ignore
+  }
+  return s;
+}
 
 export interface UserWallet {
   v: 1;
@@ -195,7 +220,7 @@ export function initRxCloud(): void {
 
   window.RXCloud.init({
     app: 'edge1x2',
-    keys: /^edge1x2\.(wallet\.v1|ui\.v1|guide\.seen)$/,
+    keys: /^edge1x2\.(wallet\.v1|ui\.v1|guide\.seen|skip\.v1)$/,
     mount: '#rxLogin',
     compact: true,
     size: 38,
