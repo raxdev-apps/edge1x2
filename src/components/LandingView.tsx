@@ -224,7 +224,7 @@ export const LandingView: React.FC<LandingViewProps> = ({
     ? [
         ['Statistični model 1X2', 'Utežena forma zadnjih 6 tekem (40 % splošno, 60 % doma/gostje) v kombinaciji s tržnimi kvotami Top 10 stavnic.'],
         ['Samo single stave', 'Brez kombinacij. Največ 5 izbranih na dan, pogosto tudi 0 – kadar ni prednosti, ni stave.'],
-        ['Dinamični 1R in rebalans', 'Vložek 0.75–1.50 R glede na Edge Score in mesečni preračun 1R (1 % bankrolla) za obrestno rast.'],
+        ['Fiksni 1R in rebalans', 'Vsaka kvalificirana stava je 1 R, 1R pa se mesečno preračuna (1 % bankrolla) za obrestno rast.'],
         ['Podrobna statistika', 'Lestvica lige, zadnjih 5 rezultatov, medsebojne tekme (H2H), posest in streli.'],
         ['0 € in zasebno', 'Brez naročnine, reklam in sledenja. Denarnica deluje lokalno ali sinhronizirano v RAXDEV oblaku.'],
         ['Po tvoje', 'Svetel in temen način, SL/EN, decimalne/ulomljene/US kvote, namestitev na telefon in vodič po korakih.'],
@@ -232,7 +232,7 @@ export const LandingView: React.FC<LandingViewProps> = ({
     : [
         ['1X2 statistical model', 'Time-weighted 6-match form (40% overall, 60% home/away) blended with Top 10 bookmaker consensus odds.'],
         ['Singles only', 'No accumulators. Up to 5 qualified picks a day, often 0 — no measurable edge, no bet.'],
-        ['Dynamic 1R & rebalance', '0.75–1.50 R sizing by Edge Score anchored to 1% of bankroll with monthly recalculation.'],
+        ['Flat 1R & rebalance', 'Every qualified bet is 1 R, anchored to 1% of bankroll with monthly recalculation.'],
         ['Deep stats', 'League standings, last 5 scores, H2H, shots & possession.'],
         ['Free & private', 'No subscriptions, ads, or tracking. Works locally in your browser or synced with RAXDEV Cloud.'],
         ['Tailored to you', 'Light & dark themes, SL/EN UI, decimal/fractional/US odds, installable PWA and step-by-step guide.'],
@@ -627,8 +627,8 @@ export const LandingView: React.FC<LandingViewProps> = ({
               '03',
               sl ? 'Odigraš z 1R in kalibriraš' : 'Stake with 1R and calibrate',
               sl
-                ? 'Vložek se prilagodi med 0.75 R in 1.50 R, 1. v mesecu pa se bankroll preračuna – dobiček se obrestuje, izguba zmanjša tveganje.'
-                : 'Stakes scale 0.75–1.50 R and on the 1st of each month 1R recalculates — profits compound and drawdowns reduce risk automatically.',
+                ? 'Vsaka stava je fiksno 1 R, 1. v mesecu pa se bankroll preračuna – dobiček se obrestuje, izguba zmanjša tveganje.'
+                : 'Every bet is a flat 1 R and on the 1st of each month 1R recalculates — profits compound and drawdowns reduce risk automatically.',
             ],
           ].map(([numStr, title, desc]) => (
             <div key={numStr} className="edge-card p-6">

@@ -87,13 +87,8 @@ function calc(m, k) {
   if (dc && o >= 2 && !g.includes('L')) tags.push(TAGS[2]);
   if (!og.slice(0, 4).includes('W')) tags.push(TAGS[3]);
   const ok = !why.length;
-  const R = !ok
-    ? 0
-    : sc >= 86
-      ? 1.25 + 0.25 * Math.min(1, (sc - 86) / 14)
-      : sc >= 77
-        ? 1 + (0.25 * (sc - 77)) / 8
-        : 0.75 + (0.25 * (sc - 68)) / 8;
+  // Fiksni vložek: vsaka kvalificirana stava je 1R (od v2.12.0).
+  const R = ok ? 1 : 0;
   return { k, o, p, pb, edge, ev, sc, why, tags, ok, R: Math.round(R * 100) / 100 };
 }
 

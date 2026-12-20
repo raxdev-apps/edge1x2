@@ -931,8 +931,8 @@ export const ScannerView: React.FC<ScannerViewProps> = ({
         >
           <span>
             {sl
-              ? 'Kaj pomenijo Score 83/100, 1.19 R (12.45 €), Rob in EV?'
-              : 'What do Score 83/100, 1.19 R (€12.45), Edge & EV mean?'}
+              ? 'Kaj pomenijo Score 83/100, 1.00 R (10.46 €), Rob in EV?'
+              : 'What do Score 83/100, 1.00 R (€10.46), Edge & EV mean?'}
           </span>
           <ChevronDown className={`w-4 h-4 transition-transform ${showHow ? 'rotate-180' : ''}`} />
         </button>
@@ -951,12 +951,12 @@ export const ScannerView: React.FC<ScannerViewProps> = ({
               </div>
               <div className="edge-surface p-3 space-y-1">
                 <b className="text-[var(--txt)] block">
-                  {sl ? 'KVALIFICIRAN SIGNAL · 1.19 R (12.45 €)' : 'QUALIFIED SIGNAL · 1.19 R (€12.45)'}
+                  {sl ? 'KVALIFICIRAN SIGNAL · 1.00 R (10.46 €)' : 'QUALIFIED SIGNAL · 1.00 R (€10.46)'}
                 </b>
                 <p className="text-xs text-[var(--mut)]">
                   {sl
-                    ? 'Stava je prestala vseh 5 pogojev. Vložek v R (0.75–1.50 R) raste glede na Score; znesek v € je pomnožen s tvojim 1R (1 % bankrolla).'
-                    : 'Passed all 5 filters. Stake in R (0.75–1.50 R) scales with Score, converted to EUR via your 1R (1% of bankroll).'}
+                    ? 'Stava je prestala vseh 5 pogojev. Vložek je vedno 1 R; znesek v € je tvoj 1R (1 % bankrolla).'
+                    : 'Passed all 5 filters. Stake is always a flat 1 R, converted to EUR via your 1R (1% of bankroll).'}
                 </p>
               </div>
               <div className="edge-surface p-3 space-y-1">

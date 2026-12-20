@@ -36,11 +36,11 @@ export const StarterGuideModal: React.FC<StarterGuideModalProps> = ({
           note: 'Če je Score pod 68, model tekmo samodejno zavrne in prikaže razlog (npr. »PPG pod 1.83«).',
         },
         {
-          title: 'Kaj je KVALIFICIRAN SIGNAL · 1.19 R (12.45 €)?',
-          body: 'Ko je napis zelen (KVALIFICIRAN SIGNAL), je stava prestala vseh 5 pogojev. Vložek v R ni vedno enak 1.00 — model ga prilagodi glede na Score med 0.75 R in 1.50 R.',
+          title: 'Kaj je KVALIFICIRAN SIGNAL · 1.00 R (10.46 €)?',
+          body: 'Ko je napis zelen (KVALIFICIRAN SIGNAL), je stava prestala vseh 5 pogojev. Vložek je vedno 1.00 R – ne glede na Score ali kvoto.',
           exampleLabel: 'Izračun vložka',
-          exampleValue: '1R = 1 % bankrolla · Score 83 → 1.19 R = 12.45 €',
-          note: 'Score 68–76 vloži 0.75–1.00 R, Score 77–85 vloži 1.00–1.25 R, Score 86–100 pa 1.25–1.50 R.',
+          exampleValue: '1R = 1 % bankrolla · vsaka kvalificirana stava → 1.00 R = 10.46 €',
+          note: 'Score določa samo, ali je stava kvalificirana (≥ 68). Na višino vložka ne vpliva – fiksni 1R pomeni, da je rezultat v R hkrati tudi ROI.',
         },
         {
           title: 'Poštena kvota, Rob modela in Prilagojen EV',
@@ -73,11 +73,11 @@ export const StarterGuideModal: React.FC<StarterGuideModalProps> = ({
           note: 'Anything below 68 is automatically rejected with the exact reason listed.',
         },
         {
-          title: 'What is QUALIFIED SIGNAL · 1.19 R (12.45 €)?',
-          body: 'A green Qualified Signal means all 5 rules passed. Instead of flat 1R, stake size scales dynamically from 0.75 R to 1.50 R based on Edge Score.',
+          title: 'What is QUALIFIED SIGNAL · 1.00 R (€10.46)?',
+          body: 'A green Qualified Signal means all 5 rules passed. The stake is always a flat 1.00 R, regardless of Score or odds.',
           exampleLabel: 'Stake math',
-          exampleValue: '1R = 1% bankroll · Score 83 → 1.19 R = €12.45',
-          note: 'Score 68–76 stakes 0.75–1.00 R, 77–85 stakes 1.00–1.25 R, and 86–100 stakes 1.25–1.50 R.',
+          exampleValue: '1R = 1% bankroll · every qualified bet → 1.00 R = €10.46',
+          note: 'Score only decides whether a bet qualifies (≥ 68). It does not change the stake – flat 1R means your result in R is also your ROI.',
         },
         {
           title: 'Fair Odds, Model Edge & Adjusted EV',

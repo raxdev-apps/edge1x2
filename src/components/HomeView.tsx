@@ -247,8 +247,8 @@ export const HomeView: React.FC<HomeViewProps> = ({
         <p className="text-sm text-[var(--soft)]">
           {topPicks.length > 0
             ? sl
-              ? `Danes je v izboru ${topPicks.length} kvalificiranih tekem z prilagojenim EV ≥ +2 % in kvoto ≥ 2.00. Vložek se giblje med ${Math.min(...topPicks.map((p) => p.c.R)).toFixed(2)} R in ${Math.max(...topPicks.map((p) => p.c.R)).toFixed(2)} R.`
-              : `Today's selection has ${topPicks.length} qualified matches with adjusted EV ≥ +2% and odds ≥ 2.00.`
+              ? `Danes je v izboru ${topPicks.length} kvalificiranih tekem z prilagojenim EV ≥ +2 % in kvoto ≥ 2.00. Vložek je pri vsaki 1 R.`
+              : `Today's selection has ${topPicks.length} qualified matches with adjusted EV ≥ +2% and odds ≥ 2.00. Flat 1 R stake on each.`
             : sl
               ? 'Danes nobena tekma ne izpolnjuje vseh strogih pogojev (kvota ≥ 2.00, Score ≥ 68, prilagojen EV ≥ +2 %). Brez prednosti ni stave.'
               : 'No matches qualify today under strict model rules. No edge, no bet.'}

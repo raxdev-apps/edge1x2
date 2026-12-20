@@ -209,7 +209,7 @@ export const GuideModal: React.FC<GuideModalProps> = ({ open, onClose, onStartGu
         <div className="space-y-3 text-[var(--soft)] leading-relaxed">
           <div className="edge-surface p-3.5 space-y-1.5 text-xs sm:text-sm">
             <h3 className="text-sm font-bold text-[var(--acc)]">
-              {sl ? 'Primer: kaj pomeni »Score 83/100 · 1.19 R (12.45 €)«?' : 'Example: what does "Score 83/100 · 1.19 R (€12.45)" mean?'}
+              {sl ? 'Primer: kaj pomeni »Score 83/100 · 1.00 R (10.46 €)«?' : 'Example: what does "Score 83/100 · 1.00 R (€10.46)" mean?'}
             </h3>
             <p>
               {sl
@@ -223,8 +223,8 @@ export const GuideModal: React.FC<GuideModalProps> = ({ open, onClose, onStartGu
             </p>
             <p>
               {sl
-                ? '• 1.19 R (12.45 €): priporočeni vložek glede na Score (0.75–1.50 R), preračunan v evre glede na tvoj 1R (1 % bankrolla).'
-                : '• 1.19 R (€12.45): recommended stake scaled by Score (0.75–1.50 R), converted to EUR using your 1R (1% of bankroll).'}
+                ? '• 1.00 R (10.46 €): fiksni vložek za vsako kvalificirano stavo, preračunan v evre glede na tvoj 1R (1 % bankrolla).'
+                : '• 1.00 R (€10.46): flat stake for every qualified bet, converted to EUR using your 1R (1% of bankroll).'}
             </p>
           </div>
 
