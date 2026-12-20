@@ -225,7 +225,7 @@ export const LandingView: React.FC<LandingViewProps> = ({
         ['Statistični model 1X2', 'Utežena forma zadnjih 6 tekem (40 % splošno, 60 % doma/gostje) v kombinaciji s tržnimi kvotami Top 10 stavnic.'],
         ['Samo single stave', 'Brez kombinacij. Največ 5 izbranih na dan, pogosto tudi 0 – kadar ni prednosti, ni stave.'],
         ['Dinamični 1R in rebalans', 'Vložek 0.75–1.50 R glede na Edge Score in mesečni preračun 1R (1 % bankrolla) za obrestno rast.'],
-        ['Podrobna statistika & CLV', 'Lestvica lige, zadnjih 5 rezultatov, medsebojne tekme (H2H), posest, streli ter zapis zaključnih kvot (CLV).'],
+        ['Podrobna statistika', 'Lestvica lige, zadnjih 5 rezultatov, medsebojne tekme (H2H), posest in streli.'],
         ['0 € in zasebno', 'Brez naročnine, reklam in sledenja. Denarnica deluje lokalno ali sinhronizirano v RAXDEV oblaku.'],
         ['Po tvoje', 'Svetel in temen način, SL/EN, decimalne/ulomljene/US kvote, namestitev na telefon in vodič po korakih.'],
       ]
@@ -233,7 +233,7 @@ export const LandingView: React.FC<LandingViewProps> = ({
         ['1X2 statistical model', 'Time-weighted 6-match form (40% overall, 60% home/away) blended with Top 10 bookmaker consensus odds.'],
         ['Singles only', 'No accumulators. Up to 5 qualified picks a day, often 0 — no measurable edge, no bet.'],
         ['Dynamic 1R & rebalance', '0.75–1.50 R sizing by Edge Score anchored to 1% of bankroll with monthly recalculation.'],
-        ['Deep stats & CLV log', 'League standings, last 5 scores, H2H, shots & possession, plus logged closing odds (CLV).'],
+        ['Deep stats', 'League standings, last 5 scores, H2H, shots & possession.'],
         ['Free & private', 'No subscriptions, ads, or tracking. Works locally in your browser or synced with RAXDEV Cloud.'],
         ['Tailored to you', 'Light & dark themes, SL/EN UI, decimal/fractional/US odds, installable PWA and step-by-step guide.'],
       ];

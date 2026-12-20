@@ -10,8 +10,6 @@ import {
   MODEL_VERSION,
   num,
   OddsFormat,
-  parseOddsInput,
-  round2,
   TAGS,
 } from '../lib/edgeEngine';
 import { formatDateTime, formatEur, STATUS_LABELS, TAG_LABELS } from '../lib/i18n';
@@ -32,7 +30,7 @@ export const JournalView: React.FC<JournalViewProps> = ({
 }) => {
   const sl = lang === 'sl';
   const stats = computeStats(state, true);
-  const [filterKind, setFilterKind] = useState<'all' | 'played' | 'tracked'>('all');
+  const [filterKind, setFilterKind] = useState<'all' | 'played' | 'tracked'>('played');
   const [ioText, setIoText] = useState('');
   const [ioMsg, setIoMsg] = useState('');
   const [armReset, setArmReset] = useState(false);
@@ -42,24 +40,17 @@ export const JournalView: React.FC<JournalViewProps> = ({
     if (filterKind === 'tracked') return Boolean(b.trackedOnly);
     return true;
   });
-
-  const handleSettle = (id: string, res: BetResult) => {
-    const settledMonth = new Date().toISOString().slice(0, 7);
-    onUpdateState({
-      ...state,
-      bets: state.bets.map((b) => (b.id === id ? { ...b, res, settledMonth } : b)),
-    });
-  };
-
-  const handleClosing = (id: string, val: string) => {
-    const parsed = parseOddsInput(val);
-    onUpdateState({
-      ...state,
-      bets: state.bets.map((b) =>
-        b.id === id ? { ...b, closing: Number.isFinite(parsed) && parsed > 1 ? round2(parsed) : null } : b
-      ),
-    });
-  };
+  const playedN = state.bets.filter((b) => !b.trackedOnly).length;
+  const trackedN = state.bets.length - playedN;
+  // številke za izbrano skupino (igrane / spremljane / vse)
+  const k = (() => {
+    const d = visibleBets.filter((b) => b.res === 'won' || b.res === 'lost');
+    const w = d.filter((b) => b.res === 'won').length;
+    const R = d.reduce((s2, b) => s2 + (b.res === 'won' ? b.R * (b.odds - 1) : -b.R), 0);
+    const stake = d.reduce((s2, b) => s2 + b.R, 0);
+    return { n: d.length, w, R, roi: stake ? (R / stake) * 100 : 0, hit: d.length ? (w / d.length) * 100 : 0,
+      od: d.length ? d.reduce((s2, b) => s2 + b.odds, 0) / d.length : 0 };
+  })();
 
   const handleDeleteBet = (id: string) => {
     onUpdateState(
@@ -188,185 +179,169 @@ export const JournalView: React.FC<JournalViewProps> = ({
         </div>
       </div>
 
-      {/* KPI Strip */}
+      {/* Izbira skupine: vse številke spodaj se računajo za izbrano skupino */}
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="flex rounded-2xl border border-[var(--line2)] bg-[var(--panel2)] p-1 text-sm font-bold">
+          {(
+            [
+              ['played', sl ? 'Igrane' : 'Played', playedN],
+              ['tracked', sl ? 'Spremljane' : 'Tracked', trackedN],
+              ['all', sl ? 'Vse' : 'All', state.bets.length],
+            ] as const
+          ).map(([key, label, n]) => (
+            <button
+              key={key}
+              type="button"
+              onClick={() => setFilterKind(key)}
+              className={`px-4 py-1.5 rounded-xl cursor-pointer transition-colors ${
+                filterKind === key ? 'edge-btn-primary' : 'text-[var(--mut)] hover:text-[var(--txt)]'
+              }`}
+            >
+              {label} ({n})
+            </button>
+          ))}
+        </div>
+        <span className="text-xs text-[var(--mut)]">
+          {filterKind === 'played'
+            ? sl ? 'Tvoje odigrane stave – pravi denar.' : 'Your played bets – real money.'
+            : filterKind === 'tracked'
+              ? sl ? 'Samo spremljane – brez denarja, ne vplivajo na bankroll.' : 'Tracked only – no money, bankroll unaffected.'
+              : sl ? 'Igrane in spremljane skupaj.' : 'Played and tracked together.'}
+        </span>
+      </div>
+
+      {/* KPI – za izbrano skupino */}
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
         {[
-          [sl ? 'Bankroll' : 'Bankroll', formatEur(stats.bank, lang), 'text-[var(--txt)]'],
           [
-            sl ? 'Profit (igrano)' : 'Profit (played)',
-            `${stats.pr >= 0 ? '+' : ''}${stats.pr.toFixed(2)} R`,
-            stats.pr >= 0 ? 'text-[#3CCB7F]' : 'text-[#F04B4B]',
+            filterKind === 'played' ? 'Bankroll' : sl ? 'Bankroll (samo igrane)' : 'Bankroll (played only)',
+            formatEur(stats.bank, lang),
+            'text-[var(--txt)]',
           ],
           [
-            'ROI',
-            `${stats.roi >= 0 ? '+' : ''}${stats.roi.toFixed(1)} %`,
-            stats.roi >= 0 ? 'text-[#3CCB7F]' : 'text-[#F04B4B]',
+            sl ? 'Profit' : 'Profit',
+            `${k.R >= 0 ? '+' : ''}${k.R.toFixed(2)} R`,
+            k.R >= 0 ? 'text-[#3CCB7F]' : 'text-[#F04B4B]',
           ],
-          [sl ? 'Zadetost' : 'Hit rate', `${stats.wr.toFixed(1)} %`, 'text-[var(--txt)]'],
-          [sl ? 'Povpr. kvota' : 'Avg. odds', stats.od ? formatOdds(stats.od, oddsFmt) : '—', 'text-[var(--amber)]'],
-          [
-            sl ? 'Povpr. CLV' : 'Avg. CLV',
-            stats.avgClv == null ? '—' : `${stats.avgClv >= 0 ? '+' : ''}${stats.avgClv.toFixed(1)} %`,
-            stats.avgClv != null && stats.avgClv >= 0 ? 'text-[#3CCB7F]' : 'text-[var(--mut)]',
-          ],
+          ['ROI', k.n ? `${k.roi >= 0 ? '+' : ''}${k.roi.toFixed(1)} %` : '—', k.roi >= 0 ? 'text-[#3CCB7F]' : 'text-[#F04B4B]'],
+          [sl ? 'Zadetost' : 'Hit rate', k.n ? `${k.hit.toFixed(1)} %` : '—', 'text-[var(--txt)]'],
+          ['W / L', `${k.w} / ${k.n - k.w}`, 'text-[var(--txt)]'],
+          [sl ? 'Povpr. kvota' : 'Avg. odds', k.od ? formatOdds(k.od, oddsFmt) : '—', 'text-[var(--amber)]'],
         ].map(([label, val, cls]) => (
-          <div key={label} className="edge-card p-3.5">
+          <div
+            key={label}
+            className="edge-card p-3.5"
+            style={filterKind === 'played' ? { borderColor: 'rgba(60,203,127,.45)' } : filterKind === 'tracked' ? { borderColor: 'rgba(79,140,255,.45)' } : undefined}
+          >
             <div className="text-xs text-[var(--mut)]">{label}</div>
             <div className={`mono text-xl font-extrabold mt-0.5 ${cls}`}>{val}</div>
           </div>
         ))}
       </div>
 
-      {/* Bets Filter & List */}
-      <div className="edge-card p-5 space-y-4">
-        <div className="flex flex-wrap items-center justify-between gap-3">
+      {/* Zabeležene stave – zaprto, odpre se na klik; rezultati pridejo samodejno */}
+      <details className="edge-card jr-acc group">
+        <summary className="flex items-center justify-between gap-3 p-5 cursor-pointer list-none">
           <h3 className="text-base font-extrabold text-[var(--txt)]">
             {sl ? `Zabeležene stave (${visibleBets.length})` : `Logged bets (${visibleBets.length})`}
           </h3>
-          <div className="flex rounded-xl border border-[var(--line2)] bg-[var(--panel2)] p-1 text-xs font-bold">
-            {(
-              [
-                ['all', sl ? 'Vse' : 'All'],
-                ['played', sl ? 'Igrane' : 'Played'],
-                ['tracked', sl ? 'Spremljane' : 'Tracked'],
-              ] as const
-            ).map(([key, label]) => (
-              <button
-                key={key}
-                type="button"
-                onClick={() => setFilterKind(key)}
-                className={`px-3 py-1 rounded-lg cursor-pointer transition-colors ${
-                  filterKind === key ? 'edge-btn-primary' : 'text-[var(--mut)] hover:text-[var(--txt)]'
-                }`}
-              >
-                {label}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        {visibleBets.length === 0 ? (
-          <p className="text-sm text-[var(--mut)] py-6 text-center max-w-lg mx-auto leading-relaxed">
-            {sl
-              ? 'Tvoj osebni dnevnik je trenutno prazen. Ko v zavihku Kandidati ali Analiza klikneš »Zabeleži stavo« ali »Spremljaj«, se bo zapisala tukaj v tvojo denarnico.'
-              : 'Your personal journal is currently empty. When you click "Log bet" or "Track" in Candidates or Analyzer, it will appear here in your private wallet.'}
-          </p>
-        ) : (
-          <div className="divide-y divide-[var(--line)]">
-            {visibleBets.map((b) => {
-              const u = b.res === 'won' ? b.R * (b.odds - 1) : b.res === 'lost' ? -b.R : 0;
-              const clv = b.closing && b.closing > 1 ? (b.odds / b.closing - 1) * 100 : null;
-              return (
-                <div key={b.id} className="py-3.5 flex flex-col gap-2.5">
-                  <div className="flex flex-wrap items-center justify-between gap-3">
-                    <div className="min-w-0">
-                      <div className="flex items-center gap-2 flex-wrap">
-                        <b className="text-sm sm:text-base text-[var(--txt)]">{b.name}</b>
-                        {b.score && (
-                          <span className="mono text-xs font-bold text-[var(--soft)]">{b.score}</span>
-                        )}
-                        <span className="text-xs mono font-bold text-[var(--amber)]">
-                          {b.k} @ {formatOdds(b.odds, oddsFmt)}
-                        </span>
-                        {b.trackedOnly && (
-                          <span className="text-[11px] font-semibold text-[var(--mut)]">
-                            · {sl ? 'samo spremljano' : 'tracked only'}
+          <span className="flex items-center gap-3">
+            <span className={`mono text-sm font-bold ${k.R >= 0 ? 'text-[#3CCB7F]' : 'text-[#F04B4B]'}`}>
+              {k.R >= 0 ? '+' : ''}
+              {k.R.toFixed(2)}R
+            </span>
+            <span className="text-[var(--acc)] text-xl leading-none group-open:rotate-45 transition-transform">+</span>
+          </span>
+        </summary>
+        <div className="px-5 pb-4 border-t border-[var(--line2)]">
+          {visibleBets.length === 0 ? (
+            <p className="text-sm text-[var(--mut)] py-6 text-center max-w-lg mx-auto leading-relaxed">
+              {sl
+                ? 'Tukaj še ni stav. Ko v zavihku Kandidati ali Analiza klikneš »Odigraj« ali »Spremljaj«, se stava zapiše tukaj, rezultat pa se doda samodejno.'
+                : 'No bets here yet. When you tap “Play” or “Track” in Candidates or Analyzer, the bet appears here and the result is added automatically.'}
+            </p>
+          ) : (
+            <div className="divide-y divide-[var(--line)]">
+              {[...visibleBets]
+                .sort((a, b) => Date.parse(b.at) - Date.parse(a.at))
+                .map((b) => {
+                  const u = b.res === 'won' ? b.R * (b.odds - 1) : b.res === 'lost' ? -b.R : 0;
+                  const st =
+                    b.res === 'won'
+                      ? ['✓ ' + (sl ? 'DOBLJENA' : 'WON'), 'bg-[#3CCB7F]/15 border-[#3CCB7F] text-[#3CCB7F]']
+                      : b.res === 'lost'
+                        ? ['✗ ' + (sl ? 'IZGUBLJENA' : 'LOST'), 'bg-[#F04B4B]/12 border-[#F04B4B] text-[#F04B4B]']
+                        : b.res === 'void'
+                          ? ['VOID', 'border-[var(--amber)] text-[var(--amber)]']
+                          : [sl ? 'V TEKU' : 'OPEN', 'border-[var(--line2)] text-[var(--mut)]'];
+                  return (
+                    <div key={b.id} className="py-3 flex flex-wrap items-center justify-between gap-3">
+                      <div className="min-w-0 flex-1">
+                        <div className="flex items-center gap-2 flex-wrap">
+                          <b className="text-sm sm:text-base text-[var(--txt)]">{b.name}</b>
+                          <span className="text-xs mono font-bold text-[var(--amber)]">
+                            {b.k} @ {formatOdds(b.odds, oddsFmt)}
+                          </span>
+                          {b.score && <span className="mono text-xs font-bold text-[var(--soft)]">{b.score}</span>}
+                          <span
+                            className={`mono text-[10.5px] font-extrabold px-2 py-0.5 rounded-md border ${
+                              b.trackedOnly ? 'border-[#4F8CFF]/60 text-[#4F8CFF]' : 'border-[#3CCB7F]/60 text-[#3CCB7F]'
+                            }`}
+                          >
+                            {b.trackedOnly ? (sl ? 'SPREMLJANO' : 'TRACKED') : sl ? 'IGRANO' : 'PLAYED'}
+                          </span>
+                          {b.sc > 0 && (
+                            <span className="mono text-[10.5px] font-extrabold px-2 py-0.5 rounded-md border border-[var(--line2)] text-[var(--soft)]">
+                              SCORE {b.sc}
+                            </span>
+                          )}
+                        </div>
+                        <div className="text-xs text-[var(--mut)] mt-0.5 flex flex-wrap gap-x-2">
+                          {b.lg && <span>{b.lg} ·</span>}
+                          {b.bk && <span className="font-semibold text-[var(--txt)]">{b.bk} ·</span>}
+                          <span className="mono">{formatDateTime(b.at, lang)}</span>
+                          <span>·</span>
+                          <span className="mono">
+                            {b.R.toFixed(2)}R{b.trackedOnly ? '' : ` (${formatEur(b.R * b.ur, lang)})`}
+                          </span>
+                        </div>
+                      </div>
+                      <div className="flex items-center gap-2 shrink-0">
+                        {(b.res === 'won' || b.res === 'lost') && (
+                          <span className={`mono text-sm font-extrabold min-w-[66px] text-right ${u >= 0 ? 'text-[#3CCB7F]' : 'text-[#F04B4B]'}`}>
+                            {u >= 0 ? '+' : ''}
+                            {u.toFixed(2)}R
                           </span>
                         )}
-                      </div>
-                      <div className="text-xs text-[var(--mut)] mt-0.5 flex flex-wrap gap-x-2">
-                        {b.lg && <span>{b.lg} ·</span>}
-                        {b.bk && <span className="font-semibold text-[var(--txt)]">{b.bk} ·</span>}
-                        <span className="mono">{formatDateTime(b.at, lang)}</span>
-                        <span>·</span>
-                        <span className="mono">
-                          {b.R.toFixed(2)}R ({formatEur(b.R * b.ur, lang)})
-                        </span>
-                        {b.sc > 0 && (
-                          <>
-                            <span>·</span>
-                            <span className="mono">Score {b.sc}</span>
-                          </>
-                        )}
-                        {b.p > 0 && (
-                          <>
-                            <span>·</span>
-                            <span className="mono">
-                              p={(b.p * 100).toFixed(1)}% / pm={(b.pm * 100).toFixed(1)}% / EVadj=
-                              {(b.evAdj * 100).toFixed(1)}%
-                            </span>
-                          </>
-                        )}
-                      </div>
-                    </div>
-
-                    <div className="flex items-center gap-2 shrink-0">
-                      {b.res === 'won' || b.res === 'lost' ? (
-                        <span
-                          className={`mono text-sm font-extrabold min-w-[66px] text-right ${
-                            u >= 0 ? 'text-[#3CCB7F]' : 'text-[#F04B4B]'
-                          }`}
+                        <span className={`mono text-[10.5px] font-extrabold px-2.5 py-1 rounded-lg border ${st[1]}`}>{st[0]}</span>
+                        <button
+                          type="button"
+                          onClick={() => handleDeleteBet(b.id)}
+                          title={sl ? 'Izbriši stavo' : 'Delete bet'}
+                          className="w-8 h-8 rounded-xl border border-[var(--line)] hover:border-[#F04B4B]/60 text-[var(--mut)] hover:text-[#F04B4B] flex items-center justify-center cursor-pointer transition-colors"
                         >
-                          {u >= 0 ? '+' : ''}
-                          {u.toFixed(2)}R
-                        </span>
-                      ) : null}
-
-                      <select
-                        value={b.res}
-                        onChange={(e) => handleSettle(b.id, e.target.value as BetResult)}
-                        aria-label={sl ? 'Status stave' : 'Bet status'}
-                        className="h-9 px-2.5 rounded-xl bg-[var(--bg)] border border-[var(--line2)] text-xs font-semibold text-[var(--txt)] focus:border-[var(--acc)] focus:outline-none"
-                      >
-                        {(['pending', 'won', 'lost', 'void'] as BetResult[]).map((st) => (
-                          <option key={st} value={st}>
-                            {STATUS_LABELS[lang][st]}
-                          </option>
-                        ))}
-                      </select>
-
-                      <button
-                        type="button"
-                        onClick={() => handleDeleteBet(b.id)}
-                        title={sl ? 'Izbriši stavo' : 'Delete bet'}
-                        className="w-9 h-9 rounded-xl border border-[var(--line)] hover:border-[#F04B4B]/60 text-[var(--mut)] hover:text-[#F04B4B] flex items-center justify-center cursor-pointer transition-colors"
-                      >
-                        <Trash2 className="w-3.5 h-3.5" />
-                      </button>
+                          <Trash2 className="w-3.5 h-3.5" />
+                        </button>
+                      </div>
                     </div>
-                  </div>
-
-                  {/* Closing Odds (CLV) row */}
-                  <div className="flex flex-wrap items-center gap-2 text-xs text-[var(--mut)]">
-                    <span>{sl ? 'Zaključna kvota (CLV):' : 'Closing odds (CLV):'}</span>
-                    <input
-                      type="text"
-                      inputMode="decimal"
-                      defaultValue={b.closing ?? ''}
-                      onBlur={(e) => handleClosing(b.id, e.target.value)}
-                      placeholder="—"
-                      className="w-20 h-7 px-2 rounded-lg bg-[var(--bg)] border border-[var(--line)] mono text-xs text-center text-[var(--txt)] focus:border-[var(--acc)] focus:outline-none"
-                    />
-                    {clv != null && (
-                      <span className={`mono font-bold ${clv >= 0 ? 'text-[#3CCB7F]' : 'text-[#F04B4B]'}`}>
-                        {clv >= 0 ? '+' : ''}
-                        {clv.toFixed(1)}% CLV
-                      </span>
-                    )}
-                    <span className="text-[var(--dim)] ml-auto mono text-[11px]">
-                      v{b.modelVersion || MODEL_VERSION}
-                    </span>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        )}
-      </div>
+                  );
+                })}
+            </div>
+          )}
+          <p className="text-[11px] text-[var(--mut)] mt-3">
+            {sl ? 'Rezultati se zapišejo samodejno po koncu tekme.' : 'Results are added automatically after the match.'}
+          </p>
+        </div>
+      </details>
 
       {/* Breakdown by Market & Signal */}
-      <div className="grid md:grid-cols-2 gap-4">
-        <div className="edge-card p-5 space-y-3">
+      <details className="edge-card jr-acc group">
+        <summary className="flex items-center justify-between gap-3 p-5 cursor-pointer list-none">
+          <h3 className="text-base font-extrabold text-[var(--txt)]">{sl ? 'Po trgih in signalih (igrane)' : 'By market & signal (played)'}</h3>
+          <span className="text-[var(--acc)] text-xl leading-none group-open:rotate-45 transition-transform">+</span>
+        </summary>
+      <div className="grid md:grid-cols-2 gap-4 px-5 pb-5">
+        <div className="rounded-2xl border border-[var(--line2)] bg-[var(--panel2)] p-4 space-y-3">
           <h3 className="text-base font-extrabold text-[var(--txt)]">
             {sl ? 'Po trgih (igrane)' : 'By market (played)'}
           </h3>
@@ -396,14 +371,14 @@ export const JournalView: React.FC<JournalViewProps> = ({
           </div>
         </div>
 
-        <div className="edge-card p-5 space-y-3">
+        <div className="rounded-2xl border border-[var(--line2)] bg-[var(--panel2)] p-4 space-y-3">
           <h3 className="text-base font-extrabold text-[var(--txt)]">
             {sl ? 'Po signalih (igrane)' : 'By signal (played)'}
           </h3>
           <div className="space-y-2 text-sm">
             {TAGS.map((tg) => {
               const items = state.bets.filter(
-                (b) => !b.trackedOnly && b.tags.includes(tg) && (b.res === 'won' || b.res === 'lost')
+                (b) => !b.trackedOnly && (b.tags || []).includes(tg) && (b.res === 'won' || b.res === 'lost')
               );
               const w = items.filter((b) => b.res === 'won').length;
               const r = items.reduce(
@@ -429,11 +404,17 @@ export const JournalView: React.FC<JournalViewProps> = ({
         </div>
       </div>
 
+      </details>
+
       {/* Bankroll Config + Export / Import */}
-      <div className="edge-card p-5 space-y-4">
-        <h3 className="text-base font-extrabold text-[var(--txt)]">
-          {sl ? 'Nastavitve bankrolla in izvoz podatkov' : 'Bankroll settings & data export'}
-        </h3>
+      <details className="edge-card jr-acc group">
+        <summary className="flex items-center justify-between gap-3 p-5 cursor-pointer list-none">
+          <h3 className="text-base font-extrabold text-[var(--txt)]">
+            {sl ? 'Nastavitve bankrolla in izvoz podatkov' : 'Bankroll settings & data export'}
+          </h3>
+          <span className="text-[var(--acc)] text-xl leading-none group-open:rotate-45 transition-transform">+</span>
+        </summary>
+      <div className="px-5 pb-5 space-y-4">
 
         <div className="grid sm:grid-cols-2 gap-3">
           <label className="block text-xs text-[var(--mut)]">
@@ -549,6 +530,7 @@ export const JournalView: React.FC<JournalViewProps> = ({
           </div>
         )}
       </div>
+      </details>
 
       <RxAccountCard lang={lang} />
     </div>
