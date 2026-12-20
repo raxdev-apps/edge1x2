@@ -158,14 +158,13 @@ const LedgerRow: React.FC<{ b: BetRecord; lang: Lang; oddsFmt: OddsFormat }> = (
               </>
             ) : null}
           </div>
-          <div className="flex flex-wrap items-center gap-1 mt-1">
+          <div className="flex items-center gap-1.5 mt-1.5">
             <KindBadge tracked={!played} lang={lang} />
             <ScoreBadge sc={b.sc} />
-            <ResultBadge res={b.res} lang={lang} />
           </div>
         </div>
-        <div className="text-right shrink-0 space-y-1">
-          <div className="mono font-extrabold text-sm" style={{ color: resColor }}>
+        <div className="shrink-0 flex flex-col items-end gap-1.5 min-w-[104px]">
+          <div className="mono font-extrabold text-sm leading-[22px]" style={{ color: resColor }}>
             {b.res === 'pending'
               ? sl
                 ? 'odprto'
@@ -174,7 +173,7 @@ const LedgerRow: React.FC<{ b: BetRecord; lang: Lang; oddsFmt: OddsFormat }> = (
                 ? 'void'
                 : `${u >= 0 ? '+' : ''}${u.toFixed(2)}R`}
           </div>
-
+          <ResultBadge res={b.res} lang={lang} />
         </div>
         <span className="mono text-lg text-[var(--mut)] w-4 text-center shrink-0">{open ? '−' : '+'}</span>
       </button>

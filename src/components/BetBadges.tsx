@@ -2,7 +2,7 @@ import React from 'react';
 import type { Lang } from '../lib/edgeEngine';
 
 /** Enotne značke stave po celotni strani: IGRANO / SPREMLJANO, SCORE in izid (DOBLJENA / IZGUBLJENA / VOID / V TEKU). */
-const base = 'inline-block mono text-[10.5px] font-extrabold px-2 py-0.5 rounded-md border whitespace-nowrap';
+const base = 'inline-flex items-center justify-center h-[22px] mono text-[10.5px] leading-none font-extrabold px-2 rounded-md border whitespace-nowrap shrink-0';
 
 export function KindBadge({ tracked, lang }: { tracked: boolean; lang: Lang }) {
   const sl = lang === 'sl';
@@ -28,5 +28,5 @@ export function ResultBadge({ res, lang }: { res: string; lang: Lang }) {
         : res === 'void'
           ? ['VOID', 'bg-[#E5C34A]/12 border-[#E5C34A] text-[#E5C34A]']
           : [sl ? 'V TEKU' : 'OPEN', 'border-[var(--line2)] text-[var(--mut)]'];
-  return <span className={`inline-block mono text-[10.5px] font-extrabold px-2.5 py-1 rounded-lg border whitespace-nowrap ${cls}`}>{txt}</span>;
+  return <span className={`${base} ${cls}`}>{txt}</span>;
 }
