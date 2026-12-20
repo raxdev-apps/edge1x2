@@ -80,7 +80,8 @@ export function loadUserWallet(): UserWallet | null {
       start: Number(parsed.start) || 1000,
       unit: Number(parsed.unit) || 1,
       months: parsed.months && typeof parsed.months === 'object' ? parsed.months : {},
-      bets: parsed.bets,
+      // od v2.12.0: vsaka odigrana stava je 1R (tudi stare, prej 0.75–1.50 R) – statistika je enotna od začetka
+      bets: parsed.bets.map((b) => (b && !b.trackedOnly && b.R !== 1 ? { ...b, R: 1 } : b)),
       customMatches: Array.isArray(parsed.customMatches) ? parsed.customMatches : [],
       deletedMatchIds: Array.isArray(parsed.deletedMatchIds) ? parsed.deletedMatchIds : undefined,
       deletedBetIds: Array.isArray(parsed.deletedBetIds) ? parsed.deletedBetIds : undefined,
