@@ -2,7 +2,6 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const MODEL_VERSION = '2.9.0';
-const TRACK_MIN_SCORE = 68; // spremljajo se samo tekme z zahtevanim Score (enako kot prag za igro)
 const resolveDataPath = (name) => {
   const inPublic = path.join('public', name);
   if (fs.existsSync(inPublic)) return inPublic;
@@ -831,9 +830,7 @@ if (mode === 'morning') {
 
   // Avtomatsko beleženje Edge 1X2 (javni rezultati modela):
   // 1) Kvalificirano -> Edge ODIGRA po najvišji najdeni EU/UK kvoti (do maxPicks/dan)
-  // 2) Nekvalificirano z EU/UK kvotami, a Score >= 68 -> Edge SPREMLJA po najvišji najdeni EU/UK kvoti
-  // 3) Brez najdenih EU/UK kvot, Score >= 68 -> Edge SPREMLJA po pošteni kvoti modela (1 / p)
-  //    Tekme pod zahtevanim Score (68) se od v2.15.0 sploh ne beležijo.
+  // Ostale tekme se ne beležijo (od v2.16.0 brez spremljanja).
   const day = new Date().toISOString().slice(0, 10);
   const profit = D.bets
     .filter((b) => !b.trackedOnly)
@@ -895,81 +892,8 @@ if (mode === 'morning') {
     playedLeft--;
   }
 
-  // 2) Ostale pregledane tekme z EU/UK kvotami -> spremljano po najvišji najdeni EU/UK kvoti
-  for (const m of scannedMatches) {
-    if (qualifiedFdSet.has(m.fd)) continue;
-    const { best } = rankCandidate(m);
-    if (!best?.c || !(best.c.o > 1)) continue;
-    if (best.c.sc < TRACK_MIN_SCORE) continue; // pod zahtevanim Score: ne spremljamo
-    const bestBook = m.books?.[best.c.k]?.find((x) => !x.sus)?.b || m.books?.[best.c.k]?.[0]?.b;
-    const reasons = [...best.c.why];
-    if (best.c.ok && best.v < 0.02) reasons.push('prilag. EV pod +2 %');
-    upsertSystemBet({
-      id: `t-${m.fd}-${best.c.k}`,
-      mid: m.id,
-      fd: m.fd,
-      lc: m.lc,
-      lg: m.lg,
-      name: m.home + ' : ' + m.away,
-      k: best.c.k,
-      odds: best.c.o,
-      R: 1,
-      ur: currentUnitEur,
-      ...(bestBook ? { bk: bestBook } : {}),
-      oddsType: 'bookmaker',
-      trackedOnly: true,
-      ...(reasons.length ? { missReasons: reasons } : {}),
-      tags: best.c.tags,
-      res: 'pending',
-      at: new Date().toISOString(),
-      p: +best.c.p.toFixed(4),
-      pm: +(best.f || best.c.pb).toFixed(4),
-      evModel: +best.c.ev.toFixed(2),
-      evAdj: +best.v.toFixed(4),
-      edge: +best.c.edge.toFixed(2),
-      sc: best.c.sc,
-      modelVersion: MODEL_VERSION,
-    });
-  }
+  // 2) + 3) Od v2.16.0 Edge 1X2 ne spremlja ničesar: beleži se samo, kar igra.
 
-  // 3) Tekme brez najdenih EU/UK kvot -> spremljano po pošteni kvoti modela (1 / p)
-  for (const m of noOddsFormMatches) {
-    const evals = MK.map((k) => {
-      const dummy = { ...m, o: { '1': '', X: '', '2': '', '1X': '', X2: '' } };
-      const c0 = calc(dummy, k);
-      const fairO = +(1 / Math.max(0.25, c0.p)).toFixed(2);
-      const withFair = calc({ ...m, o: { '1': '', X: '', '2': '', '1X': '', X2: '', [k]: fairO } }, k);
-      return { c: withFair, fairO };
-    }).sort((a, b) => b.c.sc - a.c.sc || b.c.p - a.c.p);
-    const top = evals[0];
-    if (!top || top.c.sc < TRACK_MIN_SCORE) continue; // pod zahtevanim Score: ne spremljamo
-    upsertSystemBet({
-      id: `f-${m.fd}-${top.c.k}`,
-      mid: m.id,
-      fd: m.fd,
-      lc: m.lc,
-      lg: m.lg,
-      name: m.home + ' : ' + m.away,
-      k: top.c.k,
-      odds: top.fairO,
-      R: 1,
-      ur: currentUnitEur,
-      bk: 'Poštena kvota',
-      oddsType: 'fair',
-      trackedOnly: true,
-      missReasons: ['brez EU/UK kvot — spremljano po pošteni kvoti'],
-      tags: top.c.tags,
-      res: 'pending',
-      at: new Date().toISOString(),
-      p: +top.c.p.toFixed(4),
-      pm: +top.c.p.toFixed(4),
-      evModel: 0,
-      evAdj: 0,
-      edge: 0,
-      sc: top.c.sc,
-      modelVersion: MODEL_VERSION,
-    });
-  }
 
   const candidatesSummary = limitedCandidates.map((m) => {
     const ranked = rankCandidate(m);

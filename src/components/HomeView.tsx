@@ -300,10 +300,10 @@ export const HomeView: React.FC<HomeViewProps> = ({
             },
             {
               n: 3,
-              title: sl ? 'Spremljaj rezultate' : 'Track results',
+              title: sl ? 'Rezultati' : 'Results',
               desc: sl
-                ? 'Rezultati se obračunajo samodejno: igrano, spremljano in kalibracija modela po pasovih.'
-                : 'Results settle automatically: played, tracked and model calibration by band.',
+                ? 'Rezultati igranih stav se obračunajo samodejno, s kalibracijo modela po pasovih.'
+                : 'Played bets settle automatically, with model calibration by band.',
               cta: sl ? 'Na rezultate →' : 'To results →',
               tab: 'results' as const,
               done: false,

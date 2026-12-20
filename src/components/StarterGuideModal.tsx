@@ -51,9 +51,9 @@ export const StarterGuideModal: React.FC<StarterGuideModalProps> = ({
         },
         {
           title: 'Kako začneš testirati v živo?',
-          body: 'Na vsaki kartici imaš seznam do 10 različnih stavnic z najvišjimi kvotami (prve 3 vidne takoj, ostale pod »Pokaži vse«). Klikni »Odigraj« neposredno ob stavnici ali spodaj vpiši kvoto svoje stavnice; za opazovanje brez vložka klikni »Samo spremljaj«.',
+          body: 'Na vsaki kartici imaš seznam do 10 različnih stavnic z najvišjimi kvotami (prve 3 vidne takoj, ostale pod »Pokaži vse«). Klikni »Odigraj« neposredno ob stavnici ali spodaj vpiši kvoto svoje stavnice.',
           exampleLabel: 'Kalibracija',
-          exampleValue: 'Igrano in spremljano v zavihku Rezultati',
+          exampleValue: 'Igrane stave v zavihku Rezultati',
           note: 'Vsaka stava shrani stavnico, verjetnost modela, tržno verjetnost in Score, da čez nekaj mesecev preveriš natančnost modela.',
         },
       ]

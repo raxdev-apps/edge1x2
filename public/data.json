@@ -2190,36 +2190,6 @@
       "settledMonth": "2026-12"
     },
     {
-      "id": "f-562017-X2",
-      "mid": "f562017",
-      "fd": 562017,
-      "lc": "ELC",
-      "lg": "Championship",
-      "name": "Burnley : Stoke",
-      "k": "X2",
-      "odds": 1.39,
-      "R": 1,
-      "ur": 10,
-      "bk": "Poštena kvota",
-      "oddsType": "fair",
-      "trackedOnly": true,
-      "missReasons": [
-        "brez EU/UK kvot — spremljano po pošteni kvoti"
-      ],
-      "tags": [],
-      "res": "won",
-      "at": "2026-12-18T18:05:51.598Z",
-      "p": 0.72,
-      "pm": 0.72,
-      "evModel": 0,
-      "evAdj": 0,
-      "edge": 0,
-      "sc": 69,
-      "modelVersion": "2.9.0",
-      "score": "3–3",
-      "settledMonth": "2026-12"
-    },
-    {
       "id": "b-558479-1",
       "mid": "f558479",
       "fd": 558479,
@@ -2246,38 +2216,6 @@
       "sc": 74,
       "modelVersion": "2.9.0",
       "score": "1–1",
-      "settledMonth": "2026-12"
-    },
-    {
-      "id": "f-562024-2",
-      "mid": "f562024",
-      "fd": 562024,
-      "lc": "ELC",
-      "lg": "Championship",
-      "name": "Watford : Bolton",
-      "k": "2",
-      "odds": 1.94,
-      "R": 1,
-      "ur": 10,
-      "bk": "Poštena kvota",
-      "oddsType": "fair",
-      "trackedOnly": true,
-      "missReasons": [
-        "brez EU/UK kvot — spremljano po pošteni kvoti"
-      ],
-      "tags": [
-        "OPPONENT_SLUMP"
-      ],
-      "res": "lost",
-      "at": "2026-12-18T13:15:49.813Z",
-      "p": 0.5156,
-      "pm": 0.5156,
-      "evModel": 0,
-      "evAdj": 0,
-      "edge": 0,
-      "sc": 77,
-      "modelVersion": "2.9.0",
-      "score": "3–2",
       "settledMonth": "2026-12"
     }
   ],
@@ -3268,20 +3206,7 @@
       "wonCount": 4,
       "lostCount": 1,
       "voidCount": 0,
-      "results": [
-        {
-          "id": "f-562017-X2",
-          "fd": 562017,
-          "home": "Burnley",
-          "away": "Stoke",
-          "lg": "Championship",
-          "k": "X2",
-          "score": "3–3",
-          "result": "won",
-          "r": 0.39,
-          "trackedOnly": true
-        }
-      ]
+      "results": []
     }
   ],
   "updated": "2026-12-20T22:01:33.395Z"

@@ -302,7 +302,7 @@ export const ScannerView: React.FC<ScannerViewProps> = ({
         >
           <span className="text-[var(--mut)]">
             {sl
-              ? `Že odigrano ali spremljano: ${handledCount} — teh tekem ni več med kandidati.`
+              ? `Že odigrano: ${handledCount} — teh tekem ni več med kandidati.`
               : `${handledCount} match${handledCount === 1 ? ' is' : 'es are'} already played or tracked and hidden from candidates.`}
           </span>
           <span className="font-bold text-[var(--acc)] shrink-0">{sl ? 'Dnevnik →' : 'Journal →'}</span>
@@ -315,7 +315,7 @@ export const ScannerView: React.FC<ScannerViewProps> = ({
           <div className="text-base font-bold text-[var(--txt)]">
             {state.matches.length > 0 && handledCount === state.matches.length
               ? sl
-                ? 'Vse tekme si že odigral ali spremljal ✓'
+                ? 'Vse tekme si že odigral ✓'
                 : 'You have played or tracked every match ✓'
               : state.matches.length === 0
               ? sl
@@ -370,8 +370,8 @@ export const ScannerView: React.FC<ScannerViewProps> = ({
                           ? `Kvalificirano za igro (${list.length})`
                           : `Qualified to play (${list.length})`
                         : sl
-                          ? `Samo za spremljanje (${list.length})`
-                          : `Track only (${list.length})`}
+                          ? `Ne izpolnjujejo pogojev (${list.length})`
+                          : `Don’t meet the rules (${list.length})`}
                     </h3>
                     <p className="text-xs text-[var(--mut)]">
                       {isPlay
@@ -379,8 +379,8 @@ export const ScannerView: React.FC<ScannerViewProps> = ({
                           ? 'Te stave danes igraj (pri kvoti ≥ zahtevani). Klikni dogodek za nasvet in analizo.'
                           : 'Play these today (at odds ≥ required). Tap an event for the tip and analysis.'
                         : sl
-                          ? 'Ne igraj — samo spremljaj za statistiko. Klikni dogodek za podrobnosti.'
-                          : 'Don’t play — track for statistics only. Tap an event for details.'}
+                          ? 'Ne igraj – te tekme se ne beležijo. Klikni dogodek in izveš, kateri pogoj ni izpolnjen.'
+                          : 'Don’t play – these aren’t logged. Tap an event to see which rule fails.'}
                     </p>
                   </div>
                 </div>
@@ -427,7 +427,7 @@ export const ScannerView: React.FC<ScannerViewProps> = ({
                           border: isPlay ? 'none' : `1px solid ${catColor}`,
                         }}
                       >
-                        {isPlay ? (sl ? 'Igraj' : 'Play') : sl ? 'Spremljaj' : 'Track'}
+                        {isPlay ? (sl ? 'Igraj' : 'Play') : sl ? 'Ne igraj' : 'Skip'}
                       </span>
                       {started && (
                         <span className="mono text-[10px] font-bold uppercase text-[var(--dim)] shrink-0">
@@ -465,7 +465,7 @@ export const ScannerView: React.FC<ScannerViewProps> = ({
                     style={{ backgroundColor: `${catColor}14`, border: `1px solid ${catColor}55` }}
                   >
                     <div className="mono text-[11px] font-extrabold uppercase tracking-wider" style={{ color: catColor }}>
-                      {isPlay ? (sl ? 'Nasvet: igraj' : 'Tip: play') : sl ? 'Nasvet: samo spremljaj' : 'Tip: track only'}
+                      {isPlay ? (sl ? 'Nasvet: igraj' : 'Tip: play') : sl ? 'Nasvet: ne igraj' : 'Tip: skip'}
                     </div>
                     <div className="text-sm font-extrabold text-[var(--txt)]">
                       {c.k} · {MARKET_LABELS[lang][c.k]} @ {formatOdds(isPlay && bestRow ? bestRow.o : c.o, oddsFmt)}
@@ -474,16 +474,16 @@ export const ScannerView: React.FC<ScannerViewProps> = ({
                     <div className="text-[var(--soft)]">
                       {isPlay
                         ? sl
-                          ? `Vložek ${c.R.toFixed(2)} R (${formatEur(c.R * currentUnitEur, lang)}). Igraj samo pri kvoti ≥ ${formatOdds(requiredOdds(c.p), oddsFmt)}, sicer samo spremljaj. Prilag. EV +${((dp?.v || 0) * 100).toFixed(1)} %.`
-                          : `Stake ${c.R.toFixed(2)} R (${formatEur(c.R * currentUnitEur, lang)}). Play only at odds ≥ ${formatOdds(requiredOdds(c.p), oddsFmt)}, otherwise just track. Adj. EV +${((dp?.v || 0) * 100).toFixed(1)}%.`
+                          ? `Vložek ${c.R.toFixed(2)} R (${formatEur(c.R * currentUnitEur, lang)}). Igraj samo pri kvoti ≥ ${formatOdds(requiredOdds(c.p), oddsFmt)}, sicer ne igraj. Prilag. EV +${((dp?.v || 0) * 100).toFixed(1)} %.`
+                          : `Stake ${c.R.toFixed(2)} R (${formatEur(c.R * currentUnitEur, lang)}). Play only at odds ≥ ${formatOdds(requiredOdds(c.p), oddsFmt)}, otherwise skip. Adj. EV +${((dp?.v || 0) * 100).toFixed(1)}%.`
                         : started
                           ? sl
                             ? 'Tekma se je že začela — ni več za igro.'
                             : 'Match has already started — no longer playable.'
                           : c.ok
                             ? sl
-                              ? 'Prestane filtre, a prilagojeni EV (model + trg) je prenizek ali ni v dnevnem izboru. Spremljaj za statistiko.'
-                              : 'Passes filters, but adjusted EV (model + market) is too low or it’s outside the daily picks. Track for stats.'
+                              ? 'Prestane filtre, a prilagojeni EV (model + trg) je prenizek ali ni v dnevnem izboru. Ne igraj.'
+                              : 'Passes filters, but adjusted EV (model + market) is too low or it’s outside the daily picks. Skip.'
                             : sl
                               ? `Ne izpolnjuje pogojev za igro: ${c.why.join(', ')}.`
                               : `Doesn’t meet play criteria: ${c.why.join(', ')}.`}
@@ -776,15 +776,7 @@ export const ScannerView: React.FC<ScannerViewProps> = ({
                                         >
                                           {sl ? `Odigraj ${rowCalc.R.toFixed(2)}R` : `Play ${rowCalc.R.toFixed(2)}R`}
                                         </button>
-                                      ) : (
-                                        <button
-                                          type="button"
-                                          onClick={() => onPlaceBet(m, c.k, row.o, true, row.b)}
-                                          className="h-7 px-2.5 rounded-lg border border-[var(--line2)] bg-[var(--card)] hover:border-[var(--acc)] text-[11px] font-semibold text-[var(--txt)] cursor-pointer whitespace-nowrap"
-                                        >
-                                          {sl ? 'Spremljaj' : 'Track'}
-                                        </button>
-                                      )}
+                                      ) : null}
                                     </div>
                                   </div>
                                 );
@@ -898,25 +890,6 @@ export const ScannerView: React.FC<ScannerViewProps> = ({
                         {liveCalc.ev.toFixed(1)} %
                       </b>
                     </span>
-                    {!played && (
-                      <button
-                        type="button"
-                        disabled={tracked || !(Number.isFinite(parsedOdd) && parsedOdd > 1)}
-                        onClick={() => onPlaceBet(m, c.k, liveCalc.o, true)}
-                        className="px-3 py-1.5 rounded-lg border border-[var(--line2)] bg-[var(--card)] hover:border-[var(--acc)] text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
-                      >
-                        <Eye className="w-3.5 h-3.5 text-[var(--acc)]" />
-                        <span>
-                          {tracked
-                            ? sl
-                              ? 'Spremljano ✓'
-                              : 'Tracked ✓'
-                            : sl
-                              ? 'Samo spremljaj'
-                              : 'Track only'}
-                        </span>
-                      </button>
-                    )}
                   </div>
                 </div>
                 </>)}

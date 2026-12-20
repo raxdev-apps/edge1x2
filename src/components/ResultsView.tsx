@@ -47,7 +47,7 @@ const BLUE = '#6EA8FE';
 const TIPS: Record<Lang, Record<string, string>> = {
   sl: {
     odds: 'Kvota, po kateri je bila stava zabeležena (najvišja najdena EU/UK kvota ali poštena kvota 1/p, kadar stavnice ni).',
-    req: 'Najnižja kvota, pri kateri ima stava še vsaj +3 % prednosti pred modelom (in najmanj 2.00). Nižja kvota = samo spremljanje.',
+    req: 'Najnižja kvota, pri kateri ima stava še vsaj +3 % prednosti pred modelom (in najmanj 2.00). Nižja kvota = ne igraj.',
     pModel: 'Verjetnost izida po našem modelu: utežena forma zadnjih 6 tekem (40 % splošno, 60 % doma/gostje), PPG in gol razlika.',
     pMarket: 'Verjetnost, ki jo izid ima po kvotah stavnic, ko odstranimo njihovo maržo.',
     edge: 'Prednost = za koliko je verjetnost modela višja od verjetnosti, ki jo kaže kvota. Za igro mora biti vsaj +3 %.',
@@ -226,7 +226,7 @@ const LedgerRow: React.FC<{ b: BetRecord; lang: Lang; oddsFmt: OddsFormat }> = (
 export const ResultsView: React.FC<ResultsViewProps> = ({ state, lang, oddsFmt, signedIn = false, onOpenJournal }) => {
   const sl = lang === 'sl';
   const [period, setPeriod] = useState<PeriodKey>('all');
-  const [kind, setKind] = useState<KindKey>('all');
+  const kind = 'played' as KindKey; // od v2.16.0 samo igrane stave
 
   const modelBets = state.modelBets || [];
   const stats = computeModelStats(state, true);
@@ -258,8 +258,8 @@ export const ResultsView: React.FC<ResultsViewProps> = ({ state, lang, oddsFmt, 
         </h2>
         <p className="text-sm text-[var(--mut)] mt-0.5 max-w-3xl leading-relaxed">
           {sl
-            ? 'Samodejna evidenca sistema Edge 1X2: kvalificirane tekme odigra po najvišji najdeni evropski/britanski kvoti, tekme s Score 68+, ki ne izpolnijo ostalih pogojev, samo spremlja (po najvišji najdeni ali pošteni kvoti). Tekme pod Score 68 se ne beležijo.'
-            : 'Automatic Edge 1X2 ledger: qualified matches are played at the highest EU/UK bookmaker odds; matches with Score 68+ that miss other rules are only tracked (at best or fair odds). Matches below Score 68 are not logged.'}
+            ? 'Samodejna evidenca sistema Edge 1X2: beležijo se samo stave, ki jih sistem odigra – kvalificirane tekme po najvišji najdeni evropski/britanski kvoti, vložek 1R.'
+            : 'Automatic Edge 1X2 ledger: only bets the system plays are logged – qualified matches at the highest EU/UK bookmaker odds, 1R stake.'}
         </p>
       </div>
 
@@ -269,7 +269,6 @@ export const ResultsView: React.FC<ResultsViewProps> = ({ state, lang, oddsFmt, 
           const my = computeStats(state, true);
           const sorted = [...state.bets].sort((a, b) => Date.parse(b.at) - Date.parse(a.at));
           const myPlayed = sorted.filter((b) => !b.trackedOnly);
-          const myTracked = sorted.filter((b) => b.trackedOnly);
           const row = (b: (typeof state.bets)[number]) => (
             <div key={b.id} className="flex items-center justify-between gap-2 py-2 text-xs">
               <span className="truncate text-[var(--txt)]">
@@ -283,8 +282,7 @@ export const ResultsView: React.FC<ResultsViewProps> = ({ state, lang, oddsFmt, 
               </span>
             </div>
           );
-          const trkPct = my.trackedSettled ? ((my.trackedWins / my.trackedSettled) * 100).toFixed(0) : null;
-          return (
+                    return (
             <div className="edge-card p-5 space-y-4 border-[var(--acc)]/45">
               {/* Igrane = tvoje prave stave */}
               <div className="space-y-2">
@@ -313,29 +311,6 @@ export const ResultsView: React.FC<ResultsViewProps> = ({ state, lang, oddsFmt, 
                 )}
               </div>
 
-              {/* Spremljane = samo opazovanje, ne štejejo v tvoj rezultat */}
-              <div className="space-y-2 pt-3 border-t border-[var(--line2)]">
-                <div className="flex flex-wrap items-end justify-between gap-2">
-                  <div className="text-xs font-bold uppercase tracking-wider text-[#4F8CFF] inline-flex items-center gap-1.5">
-                    <span className="w-2 h-2 rounded-full bg-[#4F8CFF]" />
-                    {sl ? 'Tvoje spremljane (ne štejejo v tvoj rezultat)' : 'Your tracked (not counted in your result)'}
-                  </div>
-                  <span className="mono text-xs text-[var(--mut)]">
-                    {myTracked.length} {sl ? 'spremljanih' : 'tracked'} · W/L {my.trackedWins} / {my.trackedSettled - my.trackedWins}
-                    {trkPct ? ` · ${trkPct} %` : ''} ·{' '}
-                    <b className={my.trackedR >= 0 ? 'text-[#3CCB7F]' : 'text-[#F04B4B]'}>
-                      {my.trackedR >= 0 ? '+' : ''}
-                      {my.trackedR.toFixed(2)}R
-                    </b>
-                  </span>
-                </div>
-                {myTracked.length === 0 ? (
-                  <p className="text-xs text-[var(--mut)]">{sl ? 'Ni spremljanih stav.' : 'No tracked bets.'}</p>
-                ) : (
-                  <div className="divide-y divide-[var(--line)] opacity-80">{myTracked.slice(0, 6).map(row)}</div>
-                )}
-              </div>
-
               {onOpenJournal && state.bets.length > 0 && (
                 <button
                   type="button"
@@ -351,8 +326,8 @@ export const ResultsView: React.FC<ResultsViewProps> = ({ state, lang, oddsFmt, 
       ) : (
         <div className="edge-surface px-4 py-2.5 text-xs text-[var(--mut)]">
           {sl
-            ? 'Spodaj je skupna statistika Edge 1X2 (vse stave sistema). Prijavi se z Googlom, da se tukaj prikažejo tudi tvoje odigrane in spremljane stave.'
-            : 'Below are the overall Edge 1X2 stats (all system bets). Sign in with Google to also see your own played and tracked bets here.'}
+            ? 'Spodaj je skupna statistika Edge 1X2 (vse stave sistema). Prijavi se z Googlom, da se tukaj prikažejo tudi tvoje odigrane stave.'
+            : 'Below are the overall Edge 1X2 stats (all system bets). Sign in with Google to also see your own played bets here.'}
         </div>
       )}
 
@@ -496,7 +471,7 @@ export const ResultsView: React.FC<ResultsViewProps> = ({ state, lang, oddsFmt, 
       <div className="edge-card p-5 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h3 className="text-base font-extrabold text-[var(--txt)]">
-            {sl ? 'Samodejna zgodovina Edge 1X2 (igrano & spremljano)' : 'Automatic Edge 1X2 History (played & tracked)'}
+            {sl ? 'Samodejna zgodovina Edge 1X2 (igrane stave)' : 'Automatic Edge 1X2 History (played bets)'}
           </h3>
           <div className="flex flex-wrap gap-1.5">
             {(
@@ -524,27 +499,7 @@ export const ResultsView: React.FC<ResultsViewProps> = ({ state, lang, oddsFmt, 
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex rounded-xl border border-[var(--line2)] bg-[var(--panel2)] p-1 text-xs font-bold">
-            {(
-              [
-                ['all', sl ? `Vsi (${periodBets.length})` : `All (${periodBets.length})`],
-                ['played', sl ? `Igrano (${playedCount})` : `Played (${playedCount})`],
-                ['tracked', sl ? `Spremljano (${trackedCount})` : `Tracked (${trackedCount})`],
-              ] as [KindKey, string][]
-            ).map(([k, lbl]) => (
-              <button
-                key={k}
-                type="button"
-                onClick={() => setKind(k)}
-                className={`px-3 py-1 rounded-lg cursor-pointer transition-colors ${
-                  kind === k ? 'edge-btn-primary' : 'text-[var(--mut)] hover:text-[var(--txt)]'
-                }`}
-              >
-                {lbl}
-              </button>
-            ))}
-          </div>
+        <div className="flex flex-wrap items-center justify-end gap-2">
           <span className="text-[11px] text-[var(--mut)]">
             {sl
               ? 'Klikni vrstico za podrobnosti kalibracije in vir kvote'
@@ -591,12 +546,12 @@ export const ResultsView: React.FC<ResultsViewProps> = ({ state, lang, oddsFmt, 
         {visibleBets.length === 0 ? (
           <p className="text-sm text-[var(--mut)] py-6 text-center">
             {sl
-              ? 'V tem obdobju še ni samodejno zabeleženih primerov. Sistem zapiše vsako pregledano tekmo ob naslednjem skenu.'
-              : 'No automatically recorded examples in this period yet. The system logs every scanned fixture on the next run.'}
+              ? 'V tem obdobju sistem še ni odigral nobene stave.'
+              : 'The system hasn’t played any bet in this period yet.'}
           </p>
         ) : (
           <div className="space-y-6">
-            {(['played', 'tracked'] as const).map((grp) => {
+            {(['played'] as const).map((grp) => {
               const list = visibleBets.filter((b) => (grp === 'played' ? !b.trackedOnly : Boolean(b.trackedOnly)));
               if (list.length === 0) return null;
               const isPlayed = grp === 'played';
