@@ -3865,7 +3865,7 @@
         "score pod 68"
       ],
       "tags": [],
-      "res": "pending",
+      "res": "lost",
       "at": "2026-12-19T17:37:08.580Z",
       "p": 0.29,
       "pm": 0.2712,
@@ -3873,7 +3873,9 @@
       "evAdj": 0.0452,
       "edge": 2.33,
       "sc": 34,
-      "modelVersion": "2.9.0"
+      "modelVersion": "2.9.0",
+      "score": "2–1",
+      "settledMonth": "2026-12"
     },
     {
       "id": "t-558485-1",
@@ -3958,7 +3960,7 @@
       "tags": [
         "OPPONENT_SLUMP"
       ],
-      "res": "pending",
+      "res": "lost",
       "at": "2026-12-19T17:37:08.580Z",
       "p": 0.3211,
       "pm": 0.2338,
@@ -3966,7 +3968,9 @@
       "evAdj": 0.2091,
       "edge": 9.89,
       "sc": 44,
-      "modelVersion": "2.9.0"
+      "modelVersion": "2.9.0",
+      "score": "1–0",
+      "settledMonth": "2026-12"
     },
     {
       "id": "t-564790-2",
@@ -4113,7 +4117,7 @@
         "score pod 68"
       ],
       "tags": [],
-      "res": "pending",
+      "res": "lost",
       "at": "2026-12-19T17:37:08.580Z",
       "p": 0.4261,
       "pm": 0.3986,
@@ -4121,7 +4125,9 @@
       "evAdj": 0.0322,
       "edge": 2.93,
       "sc": 53,
-      "modelVersion": "2.9.0"
+      "modelVersion": "2.9.0",
+      "score": "2–2",
+      "settledMonth": "2026-12"
     },
     {
       "id": "t-560694-2",
@@ -4144,7 +4150,7 @@
         "score pod 68"
       ],
       "tags": [],
-      "res": "pending",
+      "res": "lost",
       "at": "2026-12-19T17:37:08.580Z",
       "p": 0.2822,
       "pm": 0.2695,
@@ -4152,7 +4158,9 @@
       "evAdj": 0.0434,
       "edge": 1.91,
       "sc": 18,
-      "modelVersion": "2.9.0"
+      "modelVersion": "2.9.0",
+      "score": "2–1",
+      "settledMonth": "2026-12"
     },
     {
       "id": "t-560693-2",
@@ -5495,10 +5503,73 @@
     "noMatch": 0,
     "noBooks": 0,
     "shortForm": 0,
-    "settledNow": 5,
-    "lastSettleAt": "2026-12-20T16:01:57.141Z"
+    "settledNow": 4,
+    "lastSettleAt": "2026-12-20T17:01:57.101Z"
   },
   "updateLog": [
+    {
+      "at": "2026-12-20T17:01:57.101Z",
+      "mode": "settle",
+      "leaguesScanned": 8,
+      "fixtures24h": 22,
+      "candidatesCount": 10,
+      "qualifiedCount": 1,
+      "openCount": 14,
+      "settledCount": 4,
+      "wonCount": 0,
+      "lostCount": 4,
+      "voidCount": 0,
+      "results": [
+        {
+          "id": "t-565897-2",
+          "fd": 565897,
+          "home": "Freiburg",
+          "away": "Stuttgart",
+          "lg": "Bundesliga",
+          "k": "2",
+          "score": "2–1",
+          "result": "lost",
+          "r": -1,
+          "trackedOnly": true
+        },
+        {
+          "id": "t-558487-2",
+          "fd": 558487,
+          "home": "Torino",
+          "away": "Cagliari",
+          "lg": "Serie A",
+          "k": "2",
+          "score": "1–0",
+          "result": "lost",
+          "r": -1,
+          "trackedOnly": true
+        },
+        {
+          "id": "t-560697-1",
+          "fd": 560697,
+          "home": "Sunderland",
+          "away": "Crystal Palace",
+          "lg": "Premier League",
+          "k": "1",
+          "score": "2–2",
+          "result": "lost",
+          "r": -1,
+          "trackedOnly": true
+        },
+        {
+          "id": "t-560694-2",
+          "fd": 560694,
+          "home": "Nottingham",
+          "away": "Everton",
+          "lg": "Premier League",
+          "k": "2",
+          "score": "2–1",
+          "result": "lost",
+          "r": -1,
+          "trackedOnly": true
+        }
+      ]
+    },
     {
       "at": "2026-12-20T16:01:57.141Z",
       "mode": "settle",
@@ -7246,34 +7317,7 @@
           "trackedOnly": true
         }
       ]
-    },
-    {
-      "at": "2026-12-18T21:02:09.282Z",
-      "mode": "settle",
-      "leaguesScanned": 8,
-      "fixtures24h": 33,
-      "candidatesCount": 10,
-      "qualifiedCount": 1,
-      "openCount": 32,
-      "settledCount": 1,
-      "wonCount": 0,
-      "lostCount": 1,
-      "voidCount": 0,
-      "results": [
-        {
-          "id": "t-558794-2",
-          "fd": 558794,
-          "home": "Telstar",
-          "away": "Willem II",
-          "lg": "Eredivisie",
-          "k": "2",
-          "score": "2–0",
-          "result": "lost",
-          "r": -1,
-          "trackedOnly": true
-        }
-      ]
     }
   ],
-  "updated": "2026-12-20T16:01:57.142Z"
+  "updated": "2026-12-20T17:01:57.103Z"
 }
