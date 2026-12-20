@@ -2154,7 +2154,7 @@
         "score pod 68"
       ],
       "tags": [],
-      "res": "pending",
+      "res": "lost",
       "at": "2026-12-20T07:09:47.218Z",
       "p": 0.2939,
       "pm": 0.2639,
@@ -2162,7 +2162,9 @@
       "evAdj": 0.0649,
       "edge": 3.48,
       "sc": 37,
-      "modelVersion": "2.9.0"
+      "modelVersion": "2.9.0",
+      "score": "1–1",
+      "settledMonth": "2026-12"
     },
     {
       "id": "t-558795-2",
@@ -2183,7 +2185,7 @@
         "score pod 68"
       ],
       "tags": [],
-      "res": "pending",
+      "res": "lost",
       "at": "2026-12-20T07:09:47.218Z",
       "p": 0.25,
       "pm": 0.0571,
@@ -2191,7 +2193,9 @@
       "evAdj": 1.6857,
       "edge": 20,
       "sc": 40,
-      "modelVersion": "2.9.0"
+      "modelVersion": "2.9.0",
+      "score": "1–0",
+      "settledMonth": "2026-12"
     },
     {
       "id": "t-565893-2",
@@ -2213,7 +2217,7 @@
         "score pod 68"
       ],
       "tags": [],
-      "res": "pending",
+      "res": "lost",
       "at": "2026-12-20T07:09:47.218Z",
       "p": 0.3639,
       "pm": 0.3191,
@@ -2221,7 +2225,9 @@
       "evAdj": 0.0447,
       "edge": 4.13,
       "sc": 40,
-      "modelVersion": "2.9.0"
+      "modelVersion": "2.9.0",
+      "score": "2–1",
+      "settledMonth": "2026-12"
     },
     {
       "id": "t-564796-1",
@@ -4105,10 +4111,61 @@
     "noMatch": 0,
     "noBooks": 0,
     "shortForm": 0,
-    "settledNow": 2,
-    "lastSettleAt": "2026-12-20T20:01:43.523Z"
+    "settledNow": 3,
+    "lastSettleAt": "2026-12-20T21:01:48.659Z"
   },
   "updateLog": [
+    {
+      "at": "2026-12-20T21:01:48.659Z",
+      "mode": "settle",
+      "leaguesScanned": 8,
+      "fixtures24h": 6,
+      "candidatesCount": 6,
+      "qualifiedCount": 1,
+      "openCount": 3,
+      "settledCount": 3,
+      "wonCount": 0,
+      "lostCount": 3,
+      "voidCount": 0,
+      "results": [
+        {
+          "id": "t-567386-2",
+          "fd": 567386,
+          "home": "Amadora",
+          "away": "Marítimo",
+          "lg": "Primeira Liga",
+          "k": "2",
+          "score": "1–1",
+          "result": "lost",
+          "r": -1,
+          "trackedOnly": true
+        },
+        {
+          "id": "t-558795-2",
+          "fd": 558795,
+          "home": "PSV",
+          "away": "Zwolle",
+          "lg": "Eredivisie",
+          "k": "2",
+          "score": "1–0",
+          "result": "lost",
+          "r": -1,
+          "trackedOnly": true
+        },
+        {
+          "id": "t-565893-2",
+          "fd": 565893,
+          "home": "Schalke",
+          "away": "M'gladbach",
+          "lg": "Bundesliga",
+          "k": "2",
+          "score": "2–1",
+          "result": "lost",
+          "r": -1,
+          "trackedOnly": true
+        }
+      ]
+    },
     {
       "at": "2026-12-20T20:01:43.523Z",
       "mode": "settle",
@@ -5559,106 +5616,7 @@
           "trackedOnly": true
         }
       ]
-    },
-    {
-      "at": "2026-12-19T15:02:09.424Z",
-      "mode": "settle",
-      "leaguesScanned": 8,
-      "fixtures24h": 29,
-      "candidatesCount": 10,
-      "qualifiedCount": 3,
-      "openCount": 29,
-      "settledCount": 7,
-      "wonCount": 4,
-      "lostCount": 3,
-      "voidCount": 0,
-      "results": [
-        {
-          "id": "f-562024-2",
-          "fd": 562024,
-          "home": "Watford",
-          "away": "Bolton",
-          "lg": "Championship",
-          "k": "2",
-          "score": "3–2",
-          "result": "lost",
-          "r": -1,
-          "trackedOnly": true
-        },
-        {
-          "id": "f-562023-1X",
-          "fd": 562023,
-          "home": "Swansea",
-          "away": "Preston NE",
-          "lg": "Championship",
-          "k": "1X",
-          "score": "1–1",
-          "result": "won",
-          "r": 0.51,
-          "trackedOnly": true
-        },
-        {
-          "id": "f-562022-1",
-          "fd": 562022,
-          "home": "Birmingham",
-          "away": "West Ham",
-          "lg": "Championship",
-          "k": "1",
-          "score": "0–2",
-          "result": "lost",
-          "r": -1,
-          "trackedOnly": true
-        },
-        {
-          "id": "f-562016-1X",
-          "fd": 562016,
-          "home": "Millwall",
-          "away": "Charlton",
-          "lg": "Championship",
-          "k": "1X",
-          "score": "1–1",
-          "result": "won",
-          "r": 0.6,
-          "trackedOnly": true
-        },
-        {
-          "id": "f-562014-X2",
-          "fd": 562014,
-          "home": "Bristol City",
-          "away": "Cardiff",
-          "lg": "Championship",
-          "k": "X2",
-          "score": "1–4",
-          "result": "won",
-          "r": 0.54,
-          "trackedOnly": true
-        },
-        {
-          "id": "t-564797-2",
-          "fd": 564797,
-          "home": "Sevilla FC",
-          "away": "Santander",
-          "lg": "Primera Division",
-          "k": "2",
-          "score": "4–0",
-          "result": "lost",
-          "r": -1,
-          "trackedOnly": true
-        },
-        {
-          "id": "t-560695-2",
-          "fd": 560695,
-          "home": "Brentford",
-          "away": "Newcastle",
-          "lg": "Premier League",
-          "k": "2",
-          "score": "1–4",
-          "result": "won",
-          "r": 2.86,
-          "trackedOnly": true
-        }
-      ]
     }
   ],
-  "updated": "2026-12-20T20:01:43.524Z"
+  "updated": "2026-12-20T21:01:48.661Z"
 }
