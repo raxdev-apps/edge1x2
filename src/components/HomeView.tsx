@@ -10,8 +10,7 @@ import {
   monthKey,
   OddsFormat,
   pick,
-  picksToPlay,
-} from '../lib/edgeEngine';
+  picksToPlay, probColor } from '../lib/edgeEngine';
 import { formatDateTime, formatEur, MARKET_LABELS } from '../lib/i18n';
 import { ClubCrest, ProbRing, Sparkline } from './Visuals';
 import { PWAInstallAndNotifCards } from './PWACards';
@@ -46,7 +45,8 @@ export const HomeView: React.FC<HomeViewProps> = ({
   const sl = lang === 'sl';
   const stats = computeStats(state, true);
   const modelStats = computeModelStats(state, true);
-  const topPicks = pick(state.matches, state.maxPicks || 5, lang);
+  // razvrščeno od najbolj do najmanj verjetnega izida (verjetnost modela)
+  const topPicks = pick(state.matches, state.maxPicks || 5, lang).sort((a, b) => b.c.p - a.c.p);
   const toPlayCount = picksToPlay(state, lang).length;
   const [countdown, setCountdown] = useState({ txt: '—', pct: 50 });
 
@@ -378,8 +378,9 @@ export const HomeView: React.FC<HomeViewProps> = ({
                       <div className="mono font-bold text-base text-[var(--amber)]">
                         {p.c.k} @ {formatOdds(p.c.o, oddsFmt)}
                       </div>
-                      <div className="mono text-[11px] text-[#3CCB7F]">
-                        {p.c.R.toFixed(2)}R · EV +{(p.v * 100).toFixed(1)}%
+                      <div className="mono text-[11px]">
+                        <b style={{ color: probColor(p.c.p) }}>{(p.c.p * 100).toFixed(0)} %</b>
+                        <span className="text-[var(--mut)]"> {sl ? 'verjetnost' : 'probability'} · EV +{(p.v * 100).toFixed(1)}%</span>
                       </div>
                     </div>
                   </button>

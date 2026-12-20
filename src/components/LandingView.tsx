@@ -344,8 +344,8 @@ export const LandingView: React.FC<LandingViewProps> = ({
 
           <p className="text-[clamp(16px,1.7vw,19px)] text-[var(--lead)] max-w-[34em] leading-relaxed">
             {sl
-              ? 'Edge 1X2 vsak dan s statističnim modelom izbere 0–5 vrednostnih stav za trge 1, 2, 1X in X2. Dinamični vložek v R, mesečni rebalans in popolna kalibracija vsakega predloga.'
-              : "Every day Edge 1X2's statistical model selects 0–5 value bets across 1, 2, 1X and X2 markets. Dynamic R sizing, a monthly rebalance and full calibration of every pick."}
+              ? 'Edge 1X2 vsak dan s statističnim modelom izbere 0–5 vrednostnih stav za trge 1, 2, 1X in X2. Fiksni vložek 1R, mesečni rebalans in popolna kalibracija vsakega predloga.'
+              : "Every day Edge 1X2's statistical model selects 0–5 value bets across 1, 2, 1X and X2 markets. A flat 1R stake, a monthly rebalance and full calibration of every pick."}
           </p>
 
           <div className="flex flex-wrap gap-3 pt-1">
@@ -530,7 +530,7 @@ export const LandingView: React.FC<LandingViewProps> = ({
                     </span>
                   </div>
                   <div className="text-[11px] text-[var(--mut)] mt-1 mono truncate">
-                    Score {p0.c.sc} · EV +{(p0.v * 100).toFixed(1)}% · {p0.c.R.toFixed(2)}R
+                    {(p0.c.p * 100).toFixed(0)} % · Score {p0.c.sc} · EV +{(p0.v * 100).toFixed(1)}%
                   </div>
                 </>
               ) : (

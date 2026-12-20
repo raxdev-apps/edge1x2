@@ -384,6 +384,11 @@ export function calc(m: MatchData, k: MarketKey, lang: Lang = 'sl'): CalcResult 
   };
 }
 
+/** Barva verjetnosti modela: ≥ 55 % zelena, 45–55 % jantarna, pod 45 % siva. */
+export function probColor(p: number): string {
+  return p >= 0.55 ? '#3CCB7F' : p >= 0.45 ? 'var(--amber)' : 'var(--soft)';
+}
+
 export function fair(m: MatchData, k: MarketKey): number {
   let p = m.pm;
   if (!p) {

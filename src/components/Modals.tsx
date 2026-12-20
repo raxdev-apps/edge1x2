@@ -446,7 +446,7 @@ export const NewsModal: React.FC<NewsModalProps> = ({
                     {p.m.home} – {p.m.away}
                   </span>
                   <span className="mono font-extrabold text-[var(--amber)] shrink-0">
-                    {p.c.k} @ {formatOdds(p.c.o, oddsFmt)} · {p.c.R.toFixed(2)}R
+                    {p.c.k} @ {formatOdds(p.c.o, oddsFmt)} · {(p.c.p * 100).toFixed(0)} %
                   </span>
                 </div>
               ))}

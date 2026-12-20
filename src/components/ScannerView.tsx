@@ -30,8 +30,7 @@ import {
   DailyPick,
   userBetFor,
   SignalTag,
-  TAGS,
-} from '../lib/edgeEngine';
+  TAGS, probColor } from '../lib/edgeEngine';
 import {
   formatDateTime,
   formatEur,
@@ -150,6 +149,7 @@ export const ScannerView: React.FC<ScannerViewProps> = ({
         (a, b) =>
           Number(b.cat === 'play') - Number(a.cat === 'play') ||
           Number(notStarted(b.m)) - Number(notStarted(a.m)) ||
+          b.chosen.p - a.chosen.p ||
           Date.parse(a.m.t) - Date.parse(b.m.t)
       );
   }, [state.matches, state.bets, state.maxPicks, filters, lang, selectedMarketMap]);
@@ -444,7 +444,7 @@ export const ScannerView: React.FC<ScannerViewProps> = ({
                       {c.k} @ {c.o ? formatOdds(isPlay && bestRow ? bestRow.o : c.o, oddsFmt) : '—'}
                     </div>
                     <div className="mono text-[11px] text-[var(--mut)]">
-                      {isPlay ? `${c.R.toFixed(2)} R` : `Score ${c.sc}`}
+                      <b style={{ color: probColor(c.p) }}>{(c.p * 100).toFixed(0)} %</b> · {isPlay ? '1R' : `Score ${c.sc}`}
                     </div>
                   </div>
                   <ChevronDown className={`w-4 h-4 text-[var(--mut)] shrink-0 transition-transform ${isOpen ? 'rotate-180' : ''}`} />
