@@ -3772,7 +3772,7 @@
       "tags": [
         "OPPONENT_SLUMP"
       ],
-      "res": "pending",
+      "res": "won",
       "at": "2026-12-19T17:37:08.581Z",
       "p": 0.4689,
       "pm": 0.3137,
@@ -3780,7 +3780,9 @@
       "evAdj": 0.24,
       "edge": 16.59,
       "sc": 62,
-      "modelVersion": "2.9.0"
+      "modelVersion": "2.9.0",
+      "score": "1–4",
+      "settledMonth": "2026-12"
     },
     {
       "id": "t-558792-1",
@@ -3802,7 +3804,7 @@
         "score pod 68"
       ],
       "tags": [],
-      "res": "pending",
+      "res": "lost",
       "at": "2026-12-19T17:37:08.581Z",
       "p": 0.3989,
       "pm": 0.3645,
@@ -3810,7 +3812,9 @@
       "evAdj": 0.0401,
       "edge": 3.53,
       "sc": 46,
-      "modelVersion": "2.9.0"
+      "modelVersion": "2.9.0",
+      "score": "1–2",
+      "settledMonth": "2026-12"
     },
     {
       "id": "t-565900-1",
@@ -3920,7 +3924,7 @@
         "score pod 68"
       ],
       "tags": [],
-      "res": "pending",
+      "res": "lost",
       "at": "2026-12-19T17:37:08.580Z",
       "p": 0.4339,
       "pm": 0.4107,
@@ -3928,7 +3932,9 @@
       "evAdj": 0.0164,
       "edge": 2.07,
       "sc": 53,
-      "modelVersion": "2.9.0"
+      "modelVersion": "2.9.0",
+      "score": "1–2",
+      "settledMonth": "2026-12"
     },
     {
       "id": "t-558487-2",
@@ -4168,7 +4174,7 @@
         "score pod 68"
       ],
       "tags": [],
-      "res": "pending",
+      "res": "lost",
       "at": "2026-12-19T17:37:08.580Z",
       "p": 0.25,
       "pm": 0.1053,
@@ -4176,7 +4182,9 @@
       "evAdj": 0.7132,
       "edge": 15.48,
       "sc": 18,
-      "modelVersion": "2.9.0"
+      "modelVersion": "2.9.0",
+      "score": "4–0",
+      "settledMonth": "2026-12"
     },
     {
       "id": "t-558798-2",
@@ -4230,7 +4238,7 @@
         "score pod 68"
       ],
       "tags": [],
-      "res": "pending",
+      "res": "lost",
       "at": "2026-12-19T13:06:46.743Z",
       "p": 0.25,
       "pm": 0.1767,
@@ -4238,7 +4246,9 @@
       "evAdj": 0.236,
       "edge": 8.33,
       "sc": 30,
-      "modelVersion": "2.9.0"
+      "modelVersion": "2.9.0",
+      "score": "3–2",
+      "settledMonth": "2026-12"
     },
     {
       "id": "b-558484-2",
@@ -5485,10 +5495,85 @@
     "noMatch": 0,
     "noBooks": 0,
     "shortForm": 0,
-    "settledNow": 1,
-    "lastSettleAt": "2026-12-20T15:01:59.655Z"
+    "settledNow": 5,
+    "lastSettleAt": "2026-12-20T16:01:57.141Z"
   },
   "updateLog": [
+    {
+      "at": "2026-12-20T16:01:57.141Z",
+      "mode": "settle",
+      "leaguesScanned": 8,
+      "fixtures24h": 22,
+      "candidatesCount": 10,
+      "qualifiedCount": 1,
+      "openCount": 18,
+      "settledCount": 5,
+      "wonCount": 1,
+      "lostCount": 4,
+      "voidCount": 0,
+      "results": [
+        {
+          "id": "t-558797-2",
+          "fd": 558797,
+          "home": "Feyenoord",
+          "away": "Twente",
+          "lg": "Eredivisie",
+          "k": "2",
+          "score": "1–4",
+          "result": "won",
+          "r": 2.3,
+          "trackedOnly": true
+        },
+        {
+          "id": "t-558792-1",
+          "fd": 558792,
+          "home": "Cambuur",
+          "away": "Groningen",
+          "lg": "Eredivisie",
+          "k": "1",
+          "score": "1–2",
+          "result": "lost",
+          "r": -1,
+          "trackedOnly": true
+        },
+        {
+          "id": "t-558488-1",
+          "fd": 558488,
+          "home": "Venezia FC",
+          "away": "Monza",
+          "lg": "Serie A",
+          "k": "1",
+          "score": "1–2",
+          "result": "lost",
+          "r": -1,
+          "trackedOnly": true
+        },
+        {
+          "id": "t-560693-2",
+          "fd": 560693,
+          "home": "Brighton Hove",
+          "away": "Ipswich Town",
+          "lg": "Premier League",
+          "k": "2",
+          "score": "4–0",
+          "result": "lost",
+          "r": -1,
+          "trackedOnly": true
+        },
+        {
+          "id": "t-564795-2",
+          "fd": 564795,
+          "home": "Rayo Vallecano",
+          "away": "Málaga",
+          "lg": "Primera Division",
+          "k": "2",
+          "score": "3–2",
+          "result": "lost",
+          "r": -1,
+          "trackedOnly": true
+        }
+      ]
+    },
     {
       "at": "2026-12-20T15:01:59.655Z",
       "mode": "settle",
@@ -7188,34 +7273,7 @@
           "trackedOnly": true
         }
       ]
-    },
-    {
-      "at": "2026-12-18T20:02:03.932Z",
-      "mode": "settle",
-      "leaguesScanned": 8,
-      "fixtures24h": 33,
-      "candidatesCount": 10,
-      "qualifiedCount": 1,
-      "openCount": 33,
-      "settledCount": 1,
-      "wonCount": 0,
-      "lostCount": 1,
-      "voidCount": 0,
-      "results": [
-        {
-          "id": "t-558482-1",
-          "fd": 558482,
-          "home": "Frosinone",
-          "away": "Lazio",
-          "lg": "Serie A",
-          "k": "1",
-          "score": "2–6",
-          "result": "lost",
-          "r": -1,
-          "trackedOnly": true
-        }
-      ]
     }
   ],
-  "updated": "2026-12-20T15:01:59.657Z"
+  "updated": "2026-12-20T16:01:57.142Z"
 }
