@@ -2249,7 +2249,7 @@
         "score pod 68"
       ],
       "tags": [],
-      "res": "pending",
+      "res": "lost",
       "at": "2026-12-20T07:09:47.218Z",
       "p": 0.25,
       "pm": 0.0774,
@@ -2257,7 +2257,9 @@
       "evAdj": 1.1969,
       "edge": 18.33,
       "sc": 32,
-      "modelVersion": "2.9.0"
+      "modelVersion": "2.9.0",
+      "score": "0–3",
+      "settledMonth": "2026-12"
     },
     {
       "id": "b-558483-1",
@@ -2274,7 +2276,7 @@
       "oddsType": "bookmaker",
       "trackedOnly": false,
       "tags": [],
-      "res": "pending",
+      "res": "lost",
       "at": "2026-12-20T07:09:47.218Z",
       "p": 0.4339,
       "pm": 0.3833,
@@ -2282,7 +2284,9 @@
       "evAdj": 0.0412,
       "edge": 4.63,
       "sc": 74,
-      "modelVersion": "2.9.0"
+      "modelVersion": "2.9.0",
+      "score": "2–2",
+      "settledMonth": "2026-12"
     },
     {
       "id": "t-567390-2",
@@ -4111,10 +4115,49 @@
     "noMatch": 0,
     "noBooks": 0,
     "shortForm": 0,
-    "settledNow": 3,
-    "lastSettleAt": "2026-12-20T21:01:48.659Z"
+    "settledNow": 2,
+    "lastSettleAt": "2026-12-20T22:01:33.394Z"
   },
   "updateLog": [
+    {
+      "at": "2026-12-20T22:01:33.394Z",
+      "mode": "settle",
+      "leaguesScanned": 8,
+      "fixtures24h": 6,
+      "candidatesCount": 6,
+      "qualifiedCount": 1,
+      "openCount": 1,
+      "settledCount": 2,
+      "wonCount": 0,
+      "lostCount": 2,
+      "voidCount": 0,
+      "results": [
+        {
+          "id": "t-564796-1",
+          "fd": 564796,
+          "home": "Deportivo",
+          "away": "Real Madrid",
+          "lg": "Primera Division",
+          "k": "1",
+          "score": "0–3",
+          "result": "lost",
+          "r": -1,
+          "trackedOnly": true
+        },
+        {
+          "id": "b-558483-1",
+          "fd": 558483,
+          "home": "Atalanta",
+          "away": "Napoli",
+          "lg": "Serie A",
+          "k": "1",
+          "score": "2–2",
+          "result": "lost",
+          "r": -1,
+          "trackedOnly": false
+        }
+      ]
+    },
     {
       "at": "2026-12-20T21:01:48.659Z",
       "mode": "settle",
@@ -5589,34 +5632,7 @@
           "trackedOnly": true
         }
       ]
-    },
-    {
-      "at": "2026-12-19T16:02:06.871Z",
-      "mode": "settle",
-      "leaguesScanned": 8,
-      "fixtures24h": 29,
-      "candidatesCount": 10,
-      "qualifiedCount": 3,
-      "openCount": 28,
-      "settledCount": 1,
-      "wonCount": 0,
-      "lostCount": 1,
-      "voidCount": 0,
-      "results": [
-        {
-          "id": "t-558480-2",
-          "fd": 558480,
-          "home": "Sassuolo",
-          "away": "Parma",
-          "lg": "Serie A",
-          "k": "2",
-          "score": "4–1",
-          "result": "lost",
-          "r": -1,
-          "trackedOnly": true
-        }
-      ]
     }
   ],
-  "updated": "2026-12-20T21:01:48.661Z"
+  "updated": "2026-12-20T22:01:33.395Z"
 }
