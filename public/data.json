@@ -5,1408 +5,350 @@
   "maxCandidates": 10,
   "matches": [
     {
-      "id": "f567383",
-      "fd": 567383,
+      "id": "f567384",
+      "fd": 567384,
       "lc": "PPL",
       "lg": "Primeira Liga",
-      "home": "Rio Ave",
-      "away": "SL Benfica",
-      "t": "2026-12-21T18:45:00Z",
-      "h": "WDDLLL",
-      "hs": "DLLWDL",
-      "a": "WWWWWW",
-      "as": "WWWLWW",
-      "gh": -5,
-      "ga": 12,
+      "home": "Braga",
+      "away": "Acad. Viseu",
+      "t": "2026-12-22T18:45:00Z",
+      "h": "LWDWWL",
+      "hs": "WWLLWW",
+      "a": "DLLLWW",
+      "as": "LLWWWD",
+      "gh": 3,
+      "ga": -2,
       "o": {
-        "1": 26,
-        "2": 1.12,
-        "X": 11.69,
-        "1X": 8.24,
-        "X2": 1.03
+        "1": 1.46,
+        "2": 8.6,
+        "X": 4.96,
+        "1X": 1.14,
+        "X2": 3.2
       },
       "pm": {
-        "1": 0.0429141691464347,
-        "2": 0.8715688861564808,
-        "X": 0.08551694469708487
+        "1": 0.6688444279074771,
+        "2": 0.12940686430022397,
+        "X": 0.2017487077922989
       },
       "books": {
         "1": [
           {
-            "b": "1xBet",
-            "o": 33,
-            "sus": true
+            "b": "efbet",
+            "o": 1.46
+          },
+          {
+            "b": "MaxBet",
+            "o": 1.45
           },
           {
             "b": "Betfair Exchange",
-            "o": 32,
-            "sus": true
+            "o": 1.44
           },
           {
-            "b": "Matchbook",
-            "o": 32,
-            "sus": true
-          },
-          {
-            "b": "efbet",
-            "o": 29,
-            "sus": true
+            "b": "Coral",
+            "o": 1.44
           },
           {
             "b": "Dafabet",
-            "o": 26
+            "o": 1.44
           },
           {
-            "b": "TonyBet",
-            "o": 26
+            "b": "Danske Spil",
+            "o": 1.44
           },
           {
-            "b": "Betclic PT",
-            "o": 25
+            "b": "Ladbrokes",
+            "o": 1.44
           },
           {
-            "b": "Sportium",
-            "o": 25
+            "b": "Matchbook",
+            "o": 1.44
+          },
+          {
+            "b": "1xBet",
+            "o": 1.44
           },
           {
             "b": "Stoiximan",
-            "o": 25
-          },
-          {
-            "b": "Pinnacle",
-            "o": 24.3
+            "o": 1.44
           }
         ],
         "2": [
           {
-            "b": "efbet",
-            "o": 1.12
-          },
-          {
             "b": "Betfair Exchange",
-            "o": 1.11
-          },
-          {
-            "b": "LV BET",
-            "o": 1.11
+            "o": 8.6
           },
           {
             "b": "Matchbook",
-            "o": 1.11
+            "o": 8.6
           },
           {
-            "b": "MaxBet",
-            "o": 1.11
+            "b": "Codere",
+            "o": 8.5
+          },
+          {
+            "b": "Codere MX",
+            "o": 8.5
+          },
+          {
+            "b": "efbet",
+            "o": 8.4
+          },
+          {
+            "b": "Sportium",
+            "o": 8.25
+          },
+          {
+            "b": "Pinnacle",
+            "o": 7.89
+          },
+          {
+            "b": "1xBet",
+            "o": 7.85
+          },
+          {
+            "b": "LV BET",
+            "o": 7.75
+          },
+          {
+            "b": "AdmiralBet DE",
+            "o": 7.5
+          }
+        ],
+        "1X": [
+          {
+            "b": "efbet",
+            "o": 1.14
+          },
+          {
+            "b": "Betfair Exchange",
+            "o": 1.12
+          },
+          {
+            "b": "Matchbook",
+            "o": 1.12
           },
           {
             "b": "Coral",
-            "o": 1.1
+            "o": 1.11
+          },
+          {
+            "b": "Dafabet",
+            "o": 1.11
           },
           {
             "b": "Danske Spil",
-            "o": 1.1
+            "o": 1.11
+          },
+          {
+            "b": "Ladbrokes",
+            "o": 1.11
           },
           {
             "b": "Interwetten",
             "o": 1.1
           },
           {
-            "b": "Ladbrokes",
-            "o": 1.1
-          },
-          {
-            "b": "Stoiximan",
-            "o": 1.1
-          }
-        ],
-        "1X": [
-          {
             "b": "1xBet",
-            "o": 10.31,
-            "sus": true
-          },
-          {
-            "b": "Betfair Exchange",
-            "o": 9.49,
-            "sus": true
-          },
-          {
-            "b": "Matchbook",
-            "o": 9.49,
-            "sus": true
-          },
-          {
-            "b": "efbet",
-            "o": 8.98,
-            "sus": true
-          },
-          {
-            "b": "Sky Bet",
-            "o": 8.24
-          },
-          {
-            "b": "Dafabet",
-            "o": 8.21
+            "o": 1.1
           },
           {
             "b": "TonyBet",
-            "o": 8.21
-          },
-          {
-            "b": "Fortuna CZ",
-            "o": 8.1
-          },
-          {
-            "b": "AdmiralBet DE",
-            "o": 7.89
-          },
-          {
-            "b": "Tipico",
-            "o": 7.89
+            "o": 1.1
           }
         ],
         "X2": [
           {
             "b": "Betfair Exchange",
-            "o": 1.03
-          },
-          {
-            "b": "efbet",
-            "o": 1.03
+            "o": 3.2
           },
           {
             "b": "Matchbook",
-            "o": 1.03
+            "o": 3.2
           },
           {
-            "b": "Coral",
-            "o": 1.01
+            "b": "efbet",
+            "o": 3.17
           },
           {
-            "b": "Danske Spil",
-            "o": 1.01
+            "b": "Mozzart Bet",
+            "o": 3.03
           },
           {
-            "b": "Dafabet",
-            "o": 1
+            "b": "Pinnacle",
+            "o": 2.99
           },
           {
-            "b": "Interwetten",
-            "o": 1
-          },
-          {
-            "b": "Ladbrokes",
-            "o": 1
-          },
-          {
-            "b": "MaxBet",
-            "o": 1
+            "b": "Codere",
+            "o": 2.98
           },
           {
             "b": "1xBet",
-            "o": 1
+            "o": 2.96
+          },
+          {
+            "b": "Betway ZA",
+            "o": 2.95
+          },
+          {
+            "b": "Codere MX",
+            "o": 2.94
+          },
+          {
+            "b": "AdmiralBet DE",
+            "o": 2.93
           }
         ]
       },
-      "oddsAt": "2026-12-21T16:48:46.855Z",
+      "oddsAt": "2026-12-21T21:40:17.702Z",
       "stats": {
         "matchday": 15,
-        "homeRank": 15,
-        "homePts": 12,
+        "homeRank": 7,
+        "homePts": 21,
         "homePlayed": 14,
-        "homeGd": -14,
-        "awayRank": 2,
-        "awayPts": 37,
+        "homeGd": 2,
+        "awayRank": 8,
+        "awayPts": 21,
         "awayPlayed": 14,
-        "awayGd": 29,
+        "awayGd": -1,
         "homeGoals": {
-          "gfAvg": 0.83,
-          "gaAvg": 1.67,
-          "venueGfAvg": 1.33,
-          "venueGaAvg": 2.67,
-          "csPct": 17,
+          "gfAvg": 1.67,
+          "gaAvg": 1.17,
+          "venueGfAvg": 1.67,
+          "venueGaAvg": 1.17,
+          "csPct": 33,
           "bttsPct": 50,
           "n": 6
         },
         "awayGoals": {
-          "gfAvg": 2.83,
-          "gaAvg": 0.83,
-          "venueGfAvg": 2.83,
-          "venueGaAvg": 1,
-          "csPct": 50,
-          "bttsPct": 50,
+          "gfAvg": 1.17,
+          "gaAvg": 1.5,
+          "venueGfAvg": 1.33,
+          "venueGaAvg": 1.17,
+          "csPct": 0,
+          "bttsPct": 83,
           "n": 6
         },
         "recentHome": [
           {
-            "date": "2026-12-12T18:00:00Z",
-            "opp": "Marítimo",
-            "score": "1–2",
-            "res": "W",
-            "home": false
-          },
-          {
-            "date": "2026-12-06T15:30:00Z",
-            "opp": "Casa Pia",
-            "score": "2–2",
-            "res": "D",
-            "home": true
-          },
-          {
-            "date": "2026-11-28T15:30:00Z",
-            "opp": "Arouca",
-            "score": "0–0",
-            "res": "D",
-            "home": false
-          },
-          {
-            "date": "2026-11-08T20:30:00Z",
-            "opp": "Braga",
-            "score": "0–1",
-            "res": "L",
-            "home": true
-          },
-          {
-            "date": "2026-11-01T18:00:00Z",
-            "opp": "Acad. Viseu",
-            "score": "2–1",
-            "res": "L",
-            "home": false
-          }
-        ],
-        "recentAway": [
-          {
             "date": "2026-12-14T20:15:00Z",
-            "opp": "Braga",
+            "opp": "SL Benfica",
+            "score": "3–2",
+            "res": "L",
+            "home": false
+          },
+          {
+            "date": "2026-12-05T20:30:00Z",
+            "opp": "Arouca",
             "score": "3–2",
             "res": "W",
             "home": true
           },
           {
-            "date": "2026-12-05T15:30:00Z",
-            "opp": "CD Nacional",
-            "score": "0–4",
-            "res": "W",
-            "home": false
-          },
-          {
             "date": "2026-11-30T20:15:00Z",
-            "opp": "Famalicão",
-            "score": "4–0",
-            "res": "W",
-            "home": true
+            "opp": "Casa Pia",
+            "score": "1–1",
+            "res": "D",
+            "home": false
           },
           {
             "date": "2026-11-08T20:30:00Z",
-            "opp": "Amadora",
-            "score": "2–3",
-            "res": "W",
-            "home": false
-          },
-          {
-            "date": "2026-11-02T20:15:00Z",
-            "opp": "Alverca",
-            "score": "1–0",
-            "res": "W",
-            "home": true
-          }
-        ],
-        "avgVigPct": 6.03,
-        "spread": {
-          "1": {
-            "high": 26,
-            "avg": 21.53,
-            "low": 16,
-            "count": 38
-          },
-          "2": {
-            "high": 1.12,
-            "avg": 1.08,
-            "low": 1.04,
-            "count": 42
-          },
-          "X": {
-            "high": 13.5,
-            "avg": 11,
-            "low": 9.25,
-            "count": 40
-          },
-          "1X": {
-            "high": 8.24,
-            "avg": 7.21,
-            "low": 5.96,
-            "count": 38
-          },
-          "X2": {
-            "high": 1.03,
-            "avg": 0.99,
-            "low": 0.94,
-            "count": 42
-          }
-        },
-        "espn": {
-          "home": {
-            "shots": 9,
-            "onTarget": 3.7,
-            "poss": 54,
-            "corners": 2,
-            "games": 3
-          },
-          "away": {
-            "shots": 22.3,
-            "onTarget": 8.7,
-            "poss": 62,
-            "corners": 7,
-            "games": 3
-          }
-        }
-      }
-    },
-    {
-      "id": "f564788",
-      "fd": 564788,
-      "lc": "PD",
-      "lg": "Primera Division",
-      "home": "Athletic",
-      "away": "Real Betis",
-      "t": "2026-12-21T20:00:00Z",
-      "h": "DWDWLD",
-      "hs": "DLWWDD",
-      "a": "DWLDWW",
-      "as": "WDWDDW",
-      "gh": 5,
-      "ga": 3,
-      "o": {
-        "1": 2,
-        "2": 3.95,
-        "X": 4.02,
-        "1X": 1.33,
-        "X2": 1.99
-      },
-      "pm": {
-        "1": 0.4939976986099755,
-        "2": 0.25746207765698614,
-        "X": 0.24854022373303822
-      },
-      "books": {
-        "1": [
-          {
-            "b": "Interwetten",
-            "o": 2
-          },
-          {
-            "b": "Betfair Exchange",
-            "o": 1.99
-          },
-          {
-            "b": "Matchbook",
-            "o": 1.99
-          },
-          {
-            "b": "Smarkets",
-            "o": 1.99
-          },
-          {
-            "b": "efbet",
-            "o": 1.98
-          },
-          {
-            "b": "1xBet",
-            "o": 1.98
-          },
-          {
-            "b": "Pinnacle",
-            "o": 1.96
-          },
-          {
-            "b": "Codere",
-            "o": 1.95
-          },
-          {
-            "b": "LV BET",
-            "o": 1.95
-          },
-          {
-            "b": "Marathon Bet",
-            "o": 1.95
-          }
-        ],
-        "2": [
-          {
-            "b": "Betfair Exchange",
-            "o": 3.95
-          },
-          {
-            "b": "Matchbook",
-            "o": 3.95
-          },
-          {
-            "b": "Smarkets",
-            "o": 3.95
-          },
-          {
-            "b": "1xBet",
-            "o": 3.84
-          },
-          {
-            "b": "efbet",
-            "o": 3.81
-          },
-          {
-            "b": "AdmiralBet DE",
-            "o": 3.8
-          },
-          {
-            "b": "Ladbrokes BE",
-            "o": 3.8
-          },
-          {
-            "b": "Pinnacle",
-            "o": 3.8
-          },
-          {
-            "b": "Tipico",
-            "o": 3.8
-          },
-          {
-            "b": "Unibet",
-            "o": 3.8
-          }
-        ],
-        "1X": [
-          {
-            "b": "Betfair Exchange",
-            "o": 1.33
-          },
-          {
-            "b": "Matchbook",
-            "o": 1.33
-          },
-          {
-            "b": "Smarkets",
-            "o": 1.33
-          },
-          {
-            "b": "efbet",
-            "o": 1.32
-          },
-          {
-            "b": "1xBet",
-            "o": 1.32
-          },
-          {
-            "b": "MaxBet",
-            "o": 1.31
-          },
-          {
-            "b": "Pinnacle",
-            "o": 1.31
-          },
-          {
-            "b": "Codere",
-            "o": 1.3
-          },
-          {
-            "b": "Dafabet",
-            "o": 1.3
-          },
-          {
-            "b": "Fortuna CZ",
-            "o": 1.3
-          }
-        ],
-        "X2": [
-          {
-            "b": "Betfair Exchange",
-            "o": 1.99
-          },
-          {
-            "b": "Matchbook",
-            "o": 1.99
-          },
-          {
-            "b": "Smarkets",
-            "o": 1.99
-          },
-          {
-            "b": "efbet",
-            "o": 1.95
-          },
-          {
-            "b": "1xBet",
-            "o": 1.95
-          },
-          {
-            "b": "Pinnacle",
-            "o": 1.93
-          },
-          {
-            "b": "Ladbrokes BE",
-            "o": 1.92
-          },
-          {
-            "b": "Marathon Bet",
-            "o": 1.92
-          },
-          {
-            "b": "Tipico",
-            "o": 1.92
-          },
-          {
-            "b": "Dafabet",
-            "o": 1.91
-          }
-        ]
-      },
-      "oddsAt": "2026-12-21T16:48:46.576Z",
-      "stats": {
-        "matchday": 17,
-        "homeRank": 8,
-        "homePts": 24,
-        "homePlayed": 16,
-        "homeGd": 9,
-        "awayRank": 4,
-        "awayPts": 31,
-        "awayPlayed": 16,
-        "awayGd": 5,
-        "homeGoals": {
-          "gfAvg": 2,
-          "gaAvg": 1.17,
-          "venueGfAvg": 1.33,
-          "venueGaAvg": 0.67,
-          "csPct": 17,
-          "bttsPct": 67,
-          "n": 6
-        },
-        "awayGoals": {
-          "gfAvg": 2,
-          "gaAvg": 1.5,
-          "venueGfAvg": 2,
-          "venueGaAvg": 1.33,
-          "csPct": 17,
-          "bttsPct": 67,
-          "n": 6
-        },
-        "recentHome": [
-          {
-            "date": "2026-12-13T15:15:00Z",
-            "opp": "Deportivo",
-            "score": "1–1",
-            "res": "D",
-            "home": false
-          },
-          {
-            "date": "2026-12-09T19:00:00Z",
-            "opp": "Rayo Vallecano",
-            "score": "0–5",
-            "res": "W",
-            "home": false
-          },
-          {
-            "date": "2026-12-06T15:15:00Z",
-            "opp": "Real Madrid",
-            "score": "1–1",
-            "res": "D",
-            "home": true
-          },
-          {
-            "date": "2026-11-28T15:15:00Z",
-            "opp": "Málaga",
-            "score": "3–4",
-            "res": "W",
-            "home": false
-          },
-          {
-            "date": "2026-11-20T20:00:00Z",
-            "opp": "Espanyol",
+            "opp": "Rio Ave",
             "score": "0–1",
-            "res": "L",
+            "res": "W",
+            "home": false
+          },
+          {
+            "date": "2026-11-01T20:30:00Z",
+            "opp": "Famalicão",
+            "score": "3–0",
+            "res": "W",
             "home": true
           }
         ],
         "recentAway": [
           {
-            "date": "2026-12-12T20:00:00Z",
-            "opp": "Santander",
+            "date": "2026-12-11T20:15:00Z",
+            "opp": "Arouca",
             "score": "1–1",
             "res": "D",
             "home": true
           },
           {
-            "date": "2026-12-06T20:00:00Z",
-            "opp": "Atleti",
-            "score": "5–6",
-            "res": "W",
+            "date": "2026-12-06T20:30:00Z",
+            "opp": "Famalicão",
+            "score": "3–1",
+            "res": "L",
             "home": false
           },
           {
-            "date": "2026-11-28T13:00:00Z",
-            "opp": "Rayo Vallecano",
-            "score": "0–1",
+            "date": "2026-11-28T18:00:00Z",
+            "opp": "Alverca",
+            "score": "1–2",
             "res": "L",
             "home": true
           },
           {
-            "date": "2026-11-21T17:30:00Z",
-            "opp": "Sevilla FC",
-            "score": "1–1",
-            "res": "D",
+            "date": "2026-11-08T15:30:00Z",
+            "opp": "CD Nacional",
+            "score": "1–0",
+            "res": "L",
             "home": false
           },
           {
-            "date": "2026-11-08T13:00:00Z",
-            "opp": "Elche",
-            "score": "0–2",
+            "date": "2026-11-01T18:00:00Z",
+            "opp": "Rio Ave",
+            "score": "2–1",
             "res": "W",
-            "home": false
+            "home": true
           }
         ],
-        "avgVigPct": 5.36,
+        "avgVigPct": 6.32,
         "spread": {
           "1": {
-            "high": 2,
-            "avg": 1.92,
-            "low": 1.77,
-            "count": 46
+            "high": 1.46,
+            "avg": 1.41,
+            "low": 1.34,
+            "count": 42
           },
           "2": {
-            "high": 3.95,
-            "avg": 3.69,
-            "low": 3.4,
-            "count": 46
+            "high": 8.6,
+            "avg": 7.31,
+            "low": 6.5,
+            "count": 42
           },
           "X": {
-            "high": 4,
-            "avg": 3.82,
-            "low": 3.55,
-            "count": 46
+            "high": 5.2,
+            "avg": 4.67,
+            "low": 4.2,
+            "count": 42
           },
           "1X": {
-            "high": 1.33,
-            "avg": 1.28,
-            "low": 1.18,
-            "count": 46
+            "high": 1.14,
+            "avg": 1.08,
+            "low": 1.02,
+            "count": 42
           },
           "X2": {
-            "high": 1.99,
-            "avg": 1.88,
-            "low": 1.76,
-            "count": 46
+            "high": 3.2,
+            "avg": 2.85,
+            "low": 2.55,
+            "count": 42
           }
         },
         "espn": {
           "home": {
-            "shots": 17.3,
+            "shots": 17,
             "onTarget": 5,
-            "poss": 60,
+            "poss": 51,
             "corners": 7.7,
             "games": 3
           },
           "away": {
-            "shots": 16.7,
-            "onTarget": 6.7,
-            "poss": 51,
-            "corners": 6.3,
-            "games": 3
-          }
-        }
-      }
-    },
-    {
-      "id": "f560701",
-      "fd": 560701,
-      "lc": "PL",
-      "lg": "Premier League",
-      "home": "Chelsea",
-      "away": "Aston Villa",
-      "t": "2026-12-21T20:00:00Z",
-      "h": "DWWLLL",
-      "hs": "WWLWLW",
-      "a": "WDWDDD",
-      "as": "WDDWWD",
-      "gh": -1,
-      "ga": 7,
-      "o": {
-        "1": 2.15,
-        "2": 3.66,
-        "X": 3.93,
-        "1X": 1.39,
-        "X2": 1.88
-      },
-      "pm": {
-        "1": 0.4631667331191251,
-        "2": 0.2822870634772876,
-        "X": 0.2545462034035873
-      },
-      "books": {
-        "1": [
-          {
-            "b": "LV BET",
-            "o": 2.15
-          },
-          {
-            "b": "Mozzart Bet",
-            "o": 2.15
-          },
-          {
-            "b": "Betfair Exchange",
-            "o": 2.14
-          },
-          {
-            "b": "Matchbook",
-            "o": 2.14
-          },
-          {
-            "b": "Smarkets",
-            "o": 2.14
-          },
-          {
-            "b": "efbet",
-            "o": 2.12
-          },
-          {
-            "b": "MaxBet",
-            "o": 2.12
-          },
-          {
-            "b": "Dafabet",
-            "o": 2.11
-          },
-          {
-            "b": "Pinnacle",
-            "o": 2.11
-          },
-          {
-            "b": "AdmiralBet",
-            "o": 2.1
-          }
-        ],
-        "2": [
-          {
-            "b": "1xBet",
-            "o": 3.66
-          },
-          {
-            "b": "Betfair Exchange",
-            "o": 3.6
-          },
-          {
-            "b": "LV BET",
-            "o": 3.6
-          },
-          {
-            "b": "Marathon Bet",
-            "o": 3.6
-          },
-          {
-            "b": "Matchbook",
-            "o": 3.6
-          },
-          {
-            "b": "Smarkets",
-            "o": 3.6
-          },
-          {
-            "b": "AdmiralBet DE",
-            "o": 3.5
-          },
-          {
-            "b": "efbet",
-            "o": 3.5
-          },
-          {
-            "b": "Pinnacle",
-            "o": 3.48
-          },
-          {
-            "b": "Codere",
-            "o": 3.45
-          }
-        ],
-        "1X": [
-          {
-            "b": "LV BET",
-            "o": 1.39
-          },
-          {
-            "b": "Betfair Exchange",
-            "o": 1.38
-          },
-          {
-            "b": "Matchbook",
-            "o": 1.38
-          },
-          {
-            "b": "Smarkets",
-            "o": 1.38
-          },
-          {
-            "b": "Mozzart Bet",
-            "o": 1.37
-          },
-          {
-            "b": "Dafabet",
-            "o": 1.36
-          },
-          {
-            "b": "efbet",
-            "o": 1.36
-          },
-          {
-            "b": "Pinnacle",
-            "o": 1.36
-          },
-          {
-            "b": "AdmiralBet",
-            "o": 1.35
-          },
-          {
-            "b": "Fortuna CZ",
-            "o": 1.35
-          }
-        ],
-        "X2": [
-          {
-            "b": "1xBet",
-            "o": 1.88
-          },
-          {
-            "b": "Betfair Exchange",
-            "o": 1.87
-          },
-          {
-            "b": "LV BET",
-            "o": 1.87
-          },
-          {
-            "b": "Matchbook",
-            "o": 1.87
-          },
-          {
-            "b": "Smarkets",
-            "o": 1.87
-          },
-          {
-            "b": "Marathon Bet",
-            "o": 1.85
-          },
-          {
-            "b": "AdmiralBet DE",
-            "o": 1.82
-          },
-          {
-            "b": "efbet",
-            "o": 1.82
-          },
-          {
-            "b": "Pinnacle",
-            "o": 1.82
-          },
-          {
-            "b": "Unibet",
-            "o": 1.82
-          }
-        ]
-      },
-      "oddsAt": "2026-12-21T16:48:46.276Z",
-      "stats": {
-        "matchday": 16,
-        "homeRank": 9,
-        "homePts": 23,
-        "homePlayed": 15,
-        "homeGd": 3,
-        "awayRank": 11,
-        "awayPts": 22,
-        "awayPlayed": 15,
-        "awayGd": 4,
-        "homeGoals": {
-          "gfAvg": 1.83,
-          "gaAvg": 2,
-          "venueGfAvg": 2.17,
-          "venueGaAvg": 1.33,
-          "csPct": 17,
-          "bttsPct": 67,
-          "n": 6
-        },
-        "awayGoals": {
-          "gfAvg": 2.83,
-          "gaAvg": 1.67,
-          "venueGfAvg": 2.67,
-          "venueGaAvg": 1.33,
-          "csPct": 33,
-          "bttsPct": 67,
-          "n": 6
-        },
-        "recentHome": [
-          {
-            "date": "2026-12-12T17:30:00Z",
-            "opp": "Man City",
-            "score": "3–3",
-            "res": "D",
-            "home": false
-          },
-          {
-            "date": "2026-12-05T12:30:00Z",
-            "opp": "Liverpool",
-            "score": "3–0",
-            "res": "W",
-            "home": true
-          },
-          {
-            "date": "2026-12-02T19:30:00Z",
-            "opp": "Crystal Palace",
-            "score": "2–1",
-            "res": "W",
-            "home": true
-          },
-          {
-            "date": "2026-11-27T20:00:00Z",
-            "opp": "Nottingham",
-            "score": "3–2",
-            "res": "L",
-            "home": false
-          },
-          {
-            "date": "2026-11-21T15:00:00Z",
-            "opp": "Leeds United",
-            "score": "1–4",
-            "res": "L",
-            "home": true
-          }
-        ],
-        "recentAway": [
-          {
-            "date": "2026-12-13T16:30:00Z",
-            "opp": "Coventry City",
-            "score": "0–6",
-            "res": "W",
-            "home": false
-          },
-          {
-            "date": "2026-12-05T15:00:00Z",
-            "opp": "Crystal Palace",
-            "score": "3–3",
-            "res": "D",
-            "home": true
-          },
-          {
-            "date": "2026-12-02T20:15:00Z",
-            "opp": "Everton",
-            "score": "2–1",
-            "res": "W",
-            "home": true
-          },
-          {
-            "date": "2026-11-28T17:30:00Z",
-            "opp": "Ipswich Town",
-            "score": "2–2",
-            "res": "D",
-            "home": false
-          },
-          {
-            "date": "2026-11-21T15:00:00Z",
-            "opp": "Sunderland",
-            "score": "0–0",
-            "res": "D",
-            "home": true
-          }
-        ],
-        "avgVigPct": 5.14,
-        "spread": {
-          "1": {
-            "high": 2.15,
-            "avg": 2.06,
-            "low": 1.9,
-            "count": 45
-          },
-          "2": {
-            "high": 3.66,
-            "avg": 3.37,
-            "low": 3.1,
-            "count": 45
-          },
-          "X": {
-            "high": 3.9,
-            "avg": 3.74,
-            "low": 3.4,
-            "count": 45
-          },
-          "1X": {
-            "high": 1.39,
-            "avg": 1.33,
-            "low": 1.22,
-            "count": 45
-          },
-          "X2": {
-            "high": 1.88,
-            "avg": 1.77,
-            "low": 1.66,
-            "count": 45
-          }
-        },
-        "espn": {
-          "home": {
-            "shots": 18,
-            "onTarget": 7.7,
+            "shots": 17.7,
+            "onTarget": 4,
             "poss": 53,
             "corners": 8,
-            "games": 3
-          },
-          "away": {
-            "shots": 17.7,
-            "onTarget": 6.3,
-            "poss": 57,
-            "corners": 9,
-            "games": 3
-          }
-        }
-      }
-    },
-    {
-      "id": "f567387",
-      "fd": 567387,
-      "lc": "PPL",
-      "lg": "Primeira Liga",
-      "home": "Famalicão",
-      "away": "Porto",
-      "t": "2026-12-21T20:45:00Z",
-      "h": "DWLWLW",
-      "hs": "WWLDDL",
-      "a": "WDWWWW",
-      "as": "DWWWWW",
-      "gh": 0,
-      "ga": 9,
-      "o": {
-        "1": 10,
-        "2": 1.4,
-        "X": 5.3,
-        "1X": 3.55,
-        "X2": 1.12
-      },
-      "pm": {
-        "1": 0.11047309371639515,
-        "2": 0.7009422438780228,
-        "X": 0.18858466240558197
-      },
-      "books": {
-        "1": [
-          {
-            "b": "Betfair Exchange",
-            "o": 10
-          },
-          {
-            "b": "Matchbook",
-            "o": 10
-          },
-          {
-            "b": "1xBet",
-            "o": 9.45
-          },
-          {
-            "b": "efbet",
-            "o": 9.4
-          },
-          {
-            "b": "AdmiralBet DE",
-            "o": 9
-          },
-          {
-            "b": "Betclic PT",
-            "o": 9
-          },
-          {
-            "b": "Dafabet",
-            "o": 9
-          },
-          {
-            "b": "Tipico",
-            "o": 9
-          },
-          {
-            "b": "TonyBet",
-            "o": 9
-          },
-          {
-            "b": "Betway ZA",
-            "o": 8.8
-          }
-        ],
-        "2": [
-          {
-            "b": "efbet",
-            "o": 1.4
-          },
-          {
-            "b": "Betfair Exchange",
-            "o": 1.39
-          },
-          {
-            "b": "Matchbook",
-            "o": 1.39
-          },
-          {
-            "b": "LV BET",
-            "o": 1.38
-          },
-          {
-            "b": "Stoiximan",
-            "o": 1.38
-          },
-          {
-            "b": "Bet99",
-            "o": 1.37
-          },
-          {
-            "b": "Interwetten",
-            "o": 1.37
-          },
-          {
-            "b": "MaxBet",
-            "o": 1.37
-          },
-          {
-            "b": "Pinnacle",
-            "o": 1.37
-          },
-          {
-            "b": "Veikkaus",
-            "o": 1.37
-          }
-        ],
-        "1X": [
-          {
-            "b": "Betfair Exchange",
-            "o": 3.55
-          },
-          {
-            "b": "Matchbook",
-            "o": 3.55
-          },
-          {
-            "b": "efbet",
-            "o": 3.51
-          },
-          {
-            "b": "1xBet",
-            "o": 3.36
-          },
-          {
-            "b": "Betclic PT",
-            "o": 3.32
-          },
-          {
-            "b": "AdmiralBet DE",
-            "o": 3.3
-          },
-          {
-            "b": "Dafabet",
-            "o": 3.3
-          },
-          {
-            "b": "Pinnacle",
-            "o": 3.3
-          },
-          {
-            "b": "TonyBet",
-            "o": 3.3
-          },
-          {
-            "b": "Betway ZA",
-            "o": 3.27
-          }
-        ],
-        "X2": [
-          {
-            "b": "efbet",
-            "o": 1.12
-          },
-          {
-            "b": "Betfair Exchange",
-            "o": 1.11
-          },
-          {
-            "b": "Matchbook",
-            "o": 1.11
-          },
-          {
-            "b": "Pinnacle",
-            "o": 1.09
-          },
-          {
-            "b": "Dafabet",
-            "o": 1.08
-          },
-          {
-            "b": "1xBet",
-            "o": 1.08
-          },
-          {
-            "b": "TonyBet",
-            "o": 1.08
-          },
-          {
-            "b": "Betclic PT",
-            "o": 1.07
-          },
-          {
-            "b": "Coral",
-            "o": 1.07
-          },
-          {
-            "b": "Danske Spil",
-            "o": 1.07
-          }
-        ]
-      },
-      "oddsAt": "2026-12-21T16:48:46.858Z",
-      "stats": {
-        "matchday": 15,
-        "homeRank": 10,
-        "homePts": 17,
-        "homePlayed": 14,
-        "homeGd": -1,
-        "awayRank": 1,
-        "awayPts": 40,
-        "awayPlayed": 14,
-        "awayGd": 25,
-        "homeGoals": {
-          "gfAvg": 1.67,
-          "gaAvg": 1.67,
-          "venueGfAvg": 1.17,
-          "venueGaAvg": 1.33,
-          "csPct": 33,
-          "bttsPct": 33,
-          "n": 6
-        },
-        "awayGoals": {
-          "gfAvg": 2.33,
-          "gaAvg": 0.83,
-          "venueGfAvg": 2.33,
-          "venueGaAvg": 0.83,
-          "csPct": 50,
-          "bttsPct": 50,
-          "n": 6
-        },
-        "recentHome": [
-          {
-            "date": "2026-12-13T15:30:00Z",
-            "opp": "Moreirense",
-            "score": "2–2",
-            "res": "D",
-            "home": false
-          },
-          {
-            "date": "2026-12-06T20:30:00Z",
-            "opp": "Acad. Viseu",
-            "score": "3–1",
-            "res": "W",
-            "home": true
-          },
-          {
-            "date": "2026-11-30T20:15:00Z",
-            "opp": "SL Benfica",
-            "score": "4–0",
-            "res": "L",
-            "home": false
-          },
-          {
-            "date": "2026-11-06T20:45:00Z",
-            "opp": "Arouca",
-            "score": "1–0",
-            "res": "W",
-            "home": true
-          },
-          {
-            "date": "2026-11-01T20:30:00Z",
-            "opp": "Braga",
-            "score": "3–0",
-            "res": "L",
-            "home": false
-          }
-        ],
-        "recentAway": [
-          {
-            "date": "2026-12-13T20:30:00Z",
-            "opp": "Amadora",
-            "score": "3–2",
-            "res": "W",
-            "home": true
-          },
-          {
-            "date": "2026-12-05T18:00:00Z",
-            "opp": "Santa Clara",
-            "score": "2–2",
-            "res": "D",
-            "home": false
-          },
-          {
-            "date": "2026-11-29T20:30:00Z",
-            "opp": "Sporting CP",
-            "score": "2–0",
-            "res": "W",
-            "home": true
-          },
-          {
-            "date": "2026-11-08T18:00:00Z",
-            "opp": "Vitória SC",
-            "score": "1–2",
-            "res": "W",
-            "home": false
-          },
-          {
-            "date": "2026-10-31T20:30:00Z",
-            "opp": "Estoril Praia",
-            "score": "4–0",
-            "res": "W",
-            "home": true
-          }
-        ],
-        "avgVigPct": 6.34,
-        "spread": {
-          "1": {
-            "high": 10,
-            "avg": 8.54,
-            "low": 7.5,
-            "count": 42
-          },
-          "2": {
-            "high": 1.4,
-            "avg": 1.34,
-            "low": 1.27,
-            "count": 42
-          },
-          "X": {
-            "high": 5.6,
-            "avg": 5,
-            "low": 4.6,
-            "count": 42
-          },
-          "1X": {
-            "high": 3.55,
-            "avg": 3.15,
-            "low": 2.91,
-            "count": 42
-          },
-          "X2": {
-            "high": 1.12,
-            "avg": 1.06,
-            "low": 1,
-            "count": 42
-          }
-        },
-        "espn": {
-          "home": {
-            "shots": 9.7,
-            "onTarget": 3.7,
-            "poss": 48,
-            "corners": 4.3,
-            "games": 3
-          },
-          "away": {
-            "shots": 17.3,
-            "onTarget": 6,
-            "poss": 49,
-            "corners": 7,
             "games": 3
           }
         }
@@ -1532,7 +474,7 @@
   "oddsSource": "PropLine (EU)",
   "scanSummary": {
     "mode": "morning",
-    "scannedAt": "2026-12-21T16:48:49.040Z",
+    "scannedAt": "2026-12-21T21:40:18.210Z",
     "windowHours": 24,
     "leaguesScanned": 8,
     "leagueCodes": [
@@ -1545,18 +487,51 @@
       "DED",
       "PPL"
     ],
-    "leaguesWithFixtures": 3,
-    "fixtures24h": 4,
-    "oddsEvents": 63,
-    "matchedRaw": 4,
-    "transferred": 4,
+    "leaguesWithFixtures": 1,
+    "fixtures24h": 2,
+    "oddsEvents": 15,
+    "matchedRaw": 1,
+    "transferred": 1,
     "qualified": 0,
-    "noMatch": 0,
+    "noMatch": 1,
     "noBooks": 0,
     "shortForm": 0,
     "settledNow": 0
   },
   "updateLog": [
+    {
+      "at": "2026-12-21T21:40:18.210Z",
+      "mode": "morning",
+      "leaguesScanned": 8,
+      "fixtures24h": 2,
+      "oddsEvents": 15,
+      "candidatesCount": 1,
+      "qualifiedCount": 0,
+      "openCount": 0,
+      "settledCount": 0,
+      "wonCount": 0,
+      "lostCount": 0,
+      "voidCount": 0,
+      "noMatch": 1,
+      "noBooks": 0,
+      "shortForm": 0,
+      "candidates": [
+        {
+          "id": "f567384",
+          "fd": 567384,
+          "lg": "Primeira Liga",
+          "home": "Braga",
+          "away": "Acad. Viseu",
+          "t": "2026-12-22T18:45:00Z",
+          "k": "2",
+          "odds": 8.6,
+          "sc": 37,
+          "ok": false,
+          "evAdj": 74.6
+        }
+      ],
+      "results": []
+    },
     {
       "at": "2026-12-21T16:48:49.040Z",
       "mode": "morning",
@@ -2527,34 +1502,7 @@
       "lostCount": 0,
       "voidCount": 0,
       "results": []
-    },
-    {
-      "at": "2026-12-19T20:01:50.705Z",
-      "mode": "settle",
-      "leaguesScanned": 8,
-      "fixtures24h": 25,
-      "candidatesCount": 10,
-      "qualifiedCount": 2,
-      "openCount": 24,
-      "settledCount": 5,
-      "wonCount": 0,
-      "lostCount": 5,
-      "voidCount": 0,
-      "results": [
-        {
-          "id": "b-558479-1",
-          "fd": 558479,
-          "home": "Milan",
-          "away": "Como 1907",
-          "lg": "Serie A",
-          "k": "1",
-          "score": "1–1",
-          "result": "lost",
-          "r": -1,
-          "trackedOnly": false
-        }
-      ]
     }
   ],
-  "updated": "2026-12-21T16:48:49.040Z"
+  "updated": "2026-12-21T21:40:18.210Z"
 }
