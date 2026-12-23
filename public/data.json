@@ -123,7 +123,7 @@
   "oddsSource": "PropLine (EU)",
   "scanSummary": {
     "mode": "morning",
-    "scannedAt": "2026-12-23T14:48:05.506Z",
+    "scannedAt": "2026-12-23T19:35:26.551Z",
     "windowHours": 24,
     "leaguesScanned": 8,
     "leagueCodes": [
@@ -148,6 +148,25 @@
     "settledNow": 0
   },
   "updateLog": [
+    {
+      "at": "2026-12-23T19:35:26.552Z",
+      "mode": "morning",
+      "leaguesScanned": 8,
+      "fixtures24h": 0,
+      "oddsEvents": 0,
+      "candidatesCount": 0,
+      "qualifiedCount": 0,
+      "openCount": 0,
+      "settledCount": 0,
+      "wonCount": 0,
+      "lostCount": 0,
+      "voidCount": 0,
+      "noMatch": 0,
+      "noBooks": 0,
+      "shortForm": 0,
+      "candidates": [],
+      "results": []
+    },
     {
       "at": "2026-12-23T14:48:05.506Z",
       "mode": "morning",
@@ -780,34 +799,7 @@
       "lostCount": 4,
       "voidCount": 0,
       "results": []
-    },
-    {
-      "at": "2026-12-20T15:01:59.655Z",
-      "mode": "settle",
-      "leaguesScanned": 8,
-      "fixtures24h": 22,
-      "candidatesCount": 10,
-      "qualifiedCount": 1,
-      "openCount": 23,
-      "settledCount": 1,
-      "wonCount": 1,
-      "lostCount": 0,
-      "voidCount": 0,
-      "results": [
-        {
-          "id": "b-558484-2",
-          "fd": 558484,
-          "home": "Fiorentina",
-          "away": "Bologna",
-          "lg": "Serie A",
-          "k": "2",
-          "score": "1–3",
-          "result": "won",
-          "r": 2.65,
-          "trackedOnly": false
-        }
-      ]
     }
   ],
-  "updated": "2026-12-23T14:48:05.506Z"
+  "updated": "2026-12-23T19:35:26.552Z"
 }
