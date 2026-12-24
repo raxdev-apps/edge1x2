@@ -123,7 +123,7 @@
   "oddsSource": "PropLine (EU)",
   "scanSummary": {
     "mode": "morning",
-    "scannedAt": "2026-12-24T07:09:41.414Z",
+    "scannedAt": "2026-12-24T13:15:49.809Z",
     "windowHours": 24,
     "leaguesScanned": 8,
     "leagueCodes": [
@@ -148,6 +148,25 @@
     "settledNow": 0
   },
   "updateLog": [
+    {
+      "at": "2026-12-24T13:15:49.809Z",
+      "mode": "morning",
+      "leaguesScanned": 8,
+      "fixtures24h": 0,
+      "oddsEvents": 0,
+      "candidatesCount": 0,
+      "qualifiedCount": 0,
+      "openCount": 0,
+      "settledCount": 0,
+      "wonCount": 0,
+      "lostCount": 0,
+      "voidCount": 0,
+      "noMatch": 0,
+      "noBooks": 0,
+      "shortForm": 0,
+      "candidates": [],
+      "results": []
+    },
     {
       "at": "2026-12-24T07:09:41.414Z",
       "mode": "morning",
@@ -790,21 +809,7 @@
         }
       ],
       "results": []
-    },
-    {
-      "at": "2026-12-20T17:01:57.101Z",
-      "mode": "settle",
-      "leaguesScanned": 8,
-      "fixtures24h": 22,
-      "candidatesCount": 10,
-      "qualifiedCount": 1,
-      "openCount": 14,
-      "settledCount": 4,
-      "wonCount": 0,
-      "lostCount": 4,
-      "voidCount": 0,
-      "results": []
     }
   ],
-  "updated": "2026-12-24T07:09:41.414Z"
+  "updated": "2026-12-24T13:15:49.809Z"
 }
