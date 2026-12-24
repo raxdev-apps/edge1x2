@@ -123,7 +123,7 @@
   "oddsSource": "PropLine (EU)",
   "scanSummary": {
     "mode": "morning",
-    "scannedAt": "2026-12-24T13:15:49.809Z",
+    "scannedAt": "2026-12-24T14:47:33.214Z",
     "windowHours": 24,
     "leaguesScanned": 8,
     "leagueCodes": [
@@ -148,6 +148,25 @@
     "settledNow": 0
   },
   "updateLog": [
+    {
+      "at": "2026-12-24T14:47:33.215Z",
+      "mode": "morning",
+      "leaguesScanned": 8,
+      "fixtures24h": 0,
+      "oddsEvents": 0,
+      "candidatesCount": 0,
+      "qualifiedCount": 0,
+      "openCount": 0,
+      "settledCount": 0,
+      "wonCount": 0,
+      "lostCount": 0,
+      "voidCount": 0,
+      "noMatch": 0,
+      "noBooks": 0,
+      "shortForm": 0,
+      "candidates": [],
+      "results": []
+    },
     {
       "at": "2026-12-24T13:15:49.809Z",
       "mode": "morning",
@@ -711,105 +730,7 @@
       "lostCount": 1,
       "voidCount": 0,
       "results": []
-    },
-    {
-      "at": "2026-12-20T17:44:55.729Z",
-      "mode": "morning",
-      "leaguesScanned": 8,
-      "fixtures24h": 6,
-      "oddsEvents": 74,
-      "candidatesCount": 6,
-      "qualifiedCount": 1,
-      "openCount": 12,
-      "settledCount": 2,
-      "wonCount": 0,
-      "lostCount": 2,
-      "voidCount": 0,
-      "noMatch": 0,
-      "noBooks": 0,
-      "shortForm": 0,
-      "candidates": [
-        {
-          "id": "f567386",
-          "fd": 567386,
-          "lg": "Primeira Liga",
-          "home": "Amadora",
-          "away": "Marítimo",
-          "t": "2026-12-20T18:00:00Z",
-          "k": "2",
-          "odds": 3.65,
-          "sc": 33,
-          "ok": false,
-          "evAdj": 3.4
-        },
-        {
-          "id": "f565893",
-          "fd": 565893,
-          "lg": "Bundesliga",
-          "home": "Schalke",
-          "away": "M'gladbach",
-          "t": "2026-12-20T18:30:00Z",
-          "k": "2",
-          "odds": 2.99,
-          "sc": 36,
-          "ok": false,
-          "evAdj": 3.2
-        },
-        {
-          "id": "f558795",
-          "fd": 558795,
-          "lg": "Eredivisie",
-          "home": "PSV",
-          "away": "Zwolle",
-          "t": "2026-12-20T19:00:00Z",
-          "k": "2",
-          "odds": 24,
-          "sc": 40,
-          "ok": false,
-          "evAdj": 209.6
-        },
-        {
-          "id": "f558483",
-          "fd": 558483,
-          "lg": "Serie A",
-          "home": "Atalanta",
-          "away": "Napoli",
-          "t": "2026-12-20T19:45:00Z",
-          "k": "1",
-          "odds": 2.56,
-          "sc": 74,
-          "ok": true,
-          "evAdj": 4.3
-        },
-        {
-          "id": "f564796",
-          "fd": 564796,
-          "lg": "Primera Division",
-          "home": "Deportivo",
-          "away": "Real Madrid",
-          "t": "2026-12-20T20:00:00Z",
-          "k": "1",
-          "odds": 15,
-          "sc": 32,
-          "ok": false,
-          "evAdj": 120.9
-        },
-        {
-          "id": "f567389",
-          "fd": 567389,
-          "lg": "Primeira Liga",
-          "home": "Santa Clara",
-          "away": "Vitória SC",
-          "t": "2026-12-20T20:30:00Z",
-          "k": "1",
-          "odds": 2.76,
-          "sc": 48,
-          "ok": false,
-          "evAdj": 6.2
-        }
-      ],
-      "results": []
     }
   ],
-  "updated": "2026-12-24T13:15:49.809Z"
+  "updated": "2026-12-24T14:47:33.215Z"
 }
