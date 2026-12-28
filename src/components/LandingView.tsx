@@ -763,12 +763,12 @@ export const LandingView: React.FC<LandingViewProps> = ({
             <b className="block text-lg font-extrabold tracking-tight my-0.5 edge-rax-word">RAXDEV</b>
             <span className="text-[12.5px] text-[#B8ACA2]">
               {sl
-                ? 'Še več brezplačnih orodij in iger brez reklam · raxdev-apps.github.io'
-                : 'More free, ad-free tools & games · raxdev-apps.github.io'}
+                ? 'Še več brezplačnih orodij in iger brez reklam · raxdevlab.com'
+                : 'More free, ad-free tools & games · raxdevlab.com'}
             </span>
           </div>
           <a
-            href="https://raxdev-apps.github.io/"
+            href="https://raxdevlab.com/"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1.5 rounded-full px-4 py-2.5 bg-[#FF7A1A] text-[#170A00] font-black text-sm whitespace-nowrap hover:brightness-105 transition"
