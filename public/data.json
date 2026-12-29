@@ -19,188 +19,188 @@
       "gh": -3,
       "ga": -5,
       "o": {
-        "1": 3.05,
-        "2": 2.67,
-        "X": 3.41,
-        "1X": 1.6,
-        "X2": 1.49
+        "1": 3.15,
+        "2": 2.62,
+        "X": 3.39,
+        "1X": 1.62,
+        "X2": 1.47
       },
       "pm": {
-        "1": 0.33096803852571816,
-        "2": 0.3759044523852465,
-        "X": 0.2931275090890352
+        "1": 0.3217511356275819,
+        "2": 0.38320950848063867,
+        "X": 0.29503935589177943
       },
       "books": {
         "1": [
           {
             "b": "Betfair Exchange",
-            "o": 3.05
+            "o": 3.15
           },
           {
             "b": "Matchbook",
-            "o": 3.05
+            "o": 3.15
           },
           {
             "b": "efbet",
-            "o": 3.03
-          },
-          {
-            "b": "Pinnacle",
-            "o": 2.96
+            "o": 3.13
           },
           {
             "b": "Tipico",
-            "o": 2.95
+            "o": 3.1
           },
           {
-            "b": "Betway ZA",
-            "o": 2.9
-          },
-          {
-            "b": "LV BET",
-            "o": 2.9
+            "b": "Pinnacle",
+            "o": 3.06
           },
           {
             "b": "1xBet",
-            "o": 2.9
+            "o": 3.04
           },
           {
-            "b": "Snai",
-            "o": 2.9
+            "b": "Bet99",
+            "o": 3
+          },
+          {
+            "b": "Betway ZA",
+            "o": 3
           },
           {
             "b": "Stoiximan",
-            "o": 2.9
+            "o": 3
+          },
+          {
+            "b": "Betclic PT",
+            "o": 2.95
           }
         ],
         "2": [
           {
-            "b": "efbet",
-            "o": 2.67
+            "b": "Betfair Exchange",
+            "o": 2.62
           },
           {
             "b": "Matchbook",
-            "o": 2.66
+            "o": 2.62
           },
           {
-            "b": "Betfair Exchange",
-            "o": 2.64
-          },
-          {
-            "b": "1xBet",
-            "o": 2.63
-          },
-          {
-            "b": "Pinnacle",
+            "b": "efbet",
             "o": 2.61
-          },
-          {
-            "b": "LV BET",
-            "o": 2.55
           },
           {
             "b": "MaxBet",
             "o": 2.55
           },
           {
-            "b": "Stoiximan",
+            "b": "Pinnacle",
             "o": 2.55
+          },
+          {
+            "b": "1xBet",
+            "o": 2.52
+          },
+          {
+            "b": "Danske Spil",
+            "o": 2.5
+          },
+          {
+            "b": "LV BET",
+            "o": 2.5
           },
           {
             "b": "TonyBet",
-            "o": 2.55
+            "o": 2.5
           },
           {
-            "b": "Marathon Bet",
-            "o": 2.52
+            "b": "Fortuna CZ",
+            "o": 2.48
           }
         ],
         "1X": [
           {
-            "b": "Betfair Exchange",
-            "o": 1.6
+            "b": "efbet",
+            "o": 1.62
           },
           {
-            "b": "efbet",
-            "o": 1.59
+            "b": "Betfair Exchange",
+            "o": 1.61
           },
           {
             "b": "Matchbook",
-            "o": 1.59
-          },
-          {
-            "b": "Pinnacle",
-            "o": 1.55
-          },
-          {
-            "b": "TonyBet",
-            "o": 1.55
-          },
-          {
-            "b": "Betclic PT",
-            "o": 1.54
-          },
-          {
-            "b": "Mozzart Bet",
-            "o": 1.54
+            "o": 1.61
           },
           {
             "b": "1xBet",
-            "o": 1.54
+            "o": 1.58
+          },
+          {
+            "b": "Pinnacle",
+            "o": 1.57
           },
           {
             "b": "Betway ZA",
-            "o": 1.53
+            "o": 1.56
           },
           {
-            "b": "Interwetten",
-            "o": 1.53
+            "b": "TonyBet",
+            "o": 1.56
+          },
+          {
+            "b": "Betclic PT",
+            "o": 1.55
+          },
+          {
+            "b": "Stoiximan",
+            "o": 1.55
+          },
+          {
+            "b": "Fortuna CZ",
+            "o": 1.54
           }
         ],
         "X2": [
           {
             "b": "efbet",
-            "o": 1.49
-          },
-          {
-            "b": "Betfair Exchange",
-            "o": 1.48
-          },
-          {
-            "b": "Matchbook",
             "o": 1.47
           },
           {
-            "b": "1xBet",
+            "b": "Betfair Exchange",
             "o": 1.46
           },
           {
+            "b": "Matchbook",
+            "o": 1.46
+          },
+          {
+            "b": "1xBet",
+            "o": 1.43
+          },
+          {
+            "b": "Mozzart Bet",
+            "o": 1.42
+          },
+          {
             "b": "Pinnacle",
-            "o": 1.45
+            "o": 1.42
           },
           {
             "b": "TonyBet",
-            "o": 1.45
+            "o": 1.42
           },
           {
             "b": "Betclic PT",
-            "o": 1.43
+            "o": 1.41
+          },
+          {
+            "b": "Danske Spil",
+            "o": 1.41
           },
           {
             "b": "Fortuna CZ",
-            "o": 1.43
-          },
-          {
-            "b": "Interwetten",
-            "o": 1.42
-          },
-          {
-            "b": "LV BET",
-            "o": 1.42
+            "o": 1.41
           }
         ]
       },
-      "oddsAt": "2026-12-29T13:15:33.417Z",
+      "oddsAt": "2026-12-29T15:44:09.578Z",
       "stats": {
         "matchday": 16,
         "homeRank": 16,
@@ -303,35 +303,35 @@
             "home": true
           }
         ],
-        "avgVigPct": 6.45,
+        "avgVigPct": 6.48,
         "spread": {
           "1": {
-            "high": 3.05,
-            "avg": 2.84,
-            "low": 2.65,
+            "high": 3.15,
+            "avg": 2.92,
+            "low": 2.7,
             "count": 44
           },
           "2": {
-            "high": 2.67,
-            "avg": 2.5,
+            "high": 2.62,
+            "avg": 2.45,
             "low": 2.25,
             "count": 44
           },
           "X": {
             "high": 3.4,
-            "avg": 3.21,
+            "avg": 3.19,
             "low": 3,
             "count": 44
           },
           "1X": {
-            "high": 1.6,
-            "avg": 1.51,
-            "low": 1.42,
+            "high": 1.62,
+            "avg": 1.52,
+            "low": 1.43,
             "count": 44
           },
           "X2": {
-            "high": 1.49,
-            "avg": 1.4,
+            "high": 1.47,
+            "avg": 1.39,
             "low": 1.3,
             "count": 44
           }
@@ -370,62 +370,70 @@
       "ga": 3,
       "o": {
         "1": 5,
-        "2": 1.9,
-        "X": 3.71,
-        "1X": 2.13,
+        "2": 1.95,
+        "X": 3.68,
+        "1X": 2.11,
         "X2": 1.25
       },
       "pm": {
-        "1": 0.21121040626315013,
-        "2": 0.5192689108043363,
-        "X": 0.2695206829325137
+        "1": 0.21396688319356097,
+        "2": 0.5143529489465847,
+        "X": 0.2716801678598542
       },
       "books": {
         "1": [
+          {
+            "b": "Betfair Exchange",
+            "o": 5
+          },
           {
             "b": "efbet",
             "o": 5
           },
           {
-            "b": "Betfair Exchange",
-            "o": 4.9
-          },
-          {
             "b": "Matchbook",
-            "o": 4.9
+            "o": 5
           },
           {
             "b": "Smarkets",
-            "o": 4.9
+            "o": 5
           },
           {
             "b": "1xBet",
             "o": 4.88
           },
           {
-            "b": "Codere",
-            "o": 4.8
-          },
-          {
-            "b": "Lottomatica",
-            "o": 4.8
-          },
-          {
             "b": "Pinnacle",
-            "o": 4.79
-          },
-          {
-            "b": "LV BET",
-            "o": 4.75
+            "o": 4.85
           },
           {
             "b": "Marathon Bet",
             "o": 4.75
+          },
+          {
+            "b": "Snai",
+            "o": 4.75
+          },
+          {
+            "b": "Veikkaus",
+            "o": 4.75
+          },
+          {
+            "b": "Eurobet",
+            "o": 4.7
           }
         ],
         "2": [
           {
-            "b": "AdmiralBet DE",
+            "b": "Mozzart Bet",
+            "o": 1.95
+          },
+          {
+            "b": "efbet",
+            "o": 1.9
+          },
+          {
+            "b": "Interwetten",
             "o": 1.9
           },
           {
@@ -433,10 +441,6 @@
             "o": 1.9
           },
           {
-            "b": "Mozzart Bet",
-            "o": 1.9
-          },
-          {
             "b": "Betfair Exchange",
             "o": 1.89
           },
@@ -449,29 +453,25 @@
             "o": 1.89
           },
           {
-            "b": "efbet",
-            "o": 1.88
-          },
-          {
-            "b": "MaxBet",
-            "o": 1.88
-          },
-          {
             "b": "Bet99",
-            "o": 1.87
+            "o": 1.88
           },
           {
-            "b": "Stoiximan",
-            "o": 1.87
+            "b": "Dafabet",
+            "o": 1.88
+          },
+          {
+            "b": "Fortuna CZ",
+            "o": 1.88
           }
         ],
         "1X": [
           {
-            "b": "efbet",
-            "o": 2.13
+            "b": "Betfair Exchange",
+            "o": 2.11
           },
           {
-            "b": "Betfair Exchange",
+            "b": "efbet",
             "o": 2.11
           },
           {
@@ -487,24 +487,24 @@
             "o": 2.11
           },
           {
-            "b": "Codere",
-            "o": 2.09
-          },
-          {
-            "b": "Pinnacle",
-            "o": 2.06
-          },
-          {
             "b": "Marathon Bet",
             "o": 2.05
           },
           {
-            "b": "LV BET",
-            "o": 2.03
+            "b": "Pinnacle",
+            "o": 2.05
           },
           {
             "b": "Veikkaus",
             "o": 2.03
+          },
+          {
+            "b": "Codere",
+            "o": 2.02
+          },
+          {
+            "b": "Snai",
+            "o": 2.02
           }
         ],
         "X2": [
@@ -521,15 +521,23 @@
             "o": 1.25
           },
           {
+            "b": "Mozzart Bet",
+            "o": 1.25
+          },
+          {
             "b": "Smarkets",
             "o": 1.25
+          },
+          {
+            "b": "Dafabet",
+            "o": 1.24
           },
           {
             "b": "1xBet",
             "o": 1.24
           },
           {
-            "b": "AdmiralBet DE",
+            "b": "Interwetten",
             "o": 1.23
           },
           {
@@ -537,20 +545,12 @@
             "o": 1.23
           },
           {
-            "b": "Mozzart Bet",
-            "o": 1.23
-          },
-          {
-            "b": "Dafabet",
-            "o": 1.22
-          },
-          {
-            "b": "Pinnacle",
+            "b": "AdmiralBet",
             "o": 1.22
           }
         ]
       },
-      "oddsAt": "2026-12-29T13:15:32.899Z",
+      "oddsAt": "2026-12-29T15:44:08.346Z",
       "stats": {
         "matchday": 18,
         "homeRank": 9,
@@ -653,36 +653,36 @@
             "home": false
           }
         ],
-        "avgVigPct": 5.34,
+        "avgVigPct": 5.24,
         "spread": {
           "1": {
             "high": 5,
-            "avg": 4.51,
+            "avg": 4.45,
             "low": 4,
             "count": 48
           },
           "2": {
-            "high": 1.9,
-            "avg": 1.83,
-            "low": 1.75,
+            "high": 1.95,
+            "avg": 1.85,
+            "low": 1.78,
             "count": 48
           },
           "X": {
             "high": 3.72,
-            "avg": 3.52,
-            "low": 3.3,
+            "avg": 3.5,
+            "low": 3.25,
             "count": 48
           },
           "1X": {
-            "high": 2.13,
-            "avg": 1.98,
+            "high": 2.11,
+            "avg": 1.96,
             "low": 1.83,
             "count": 48
           },
           "X2": {
             "high": 1.25,
-            "avg": 1.2,
-            "low": 1.15,
+            "avg": 1.21,
+            "low": 1.17,
             "count": 48
           }
         },
@@ -720,15 +720,15 @@
       "ga": 8,
       "o": {
         "1": 3.35,
-        "2": 2.37,
-        "X": 3.58,
+        "2": 2.4,
+        "X": 3.57,
         "1X": 1.72,
-        "X2": 1.42
+        "X2": 1.43
       },
       "pm": {
-        "1": 0.302930972244433,
-        "2": 0.4180628647636724,
-        "X": 0.27900616299189496
+        "1": 0.30643806042363514,
+        "2": 0.4133943502101362,
+        "X": 0.28016758936622876
       },
       "books": {
         "1": [
@@ -737,6 +737,10 @@
             "o": 3.35
           },
           {
+            "b": "AdmiralBet DE",
+            "o": 3.3
+          },
+          {
             "b": "Betfair Exchange",
             "o": 3.3
           },
@@ -750,7 +754,7 @@
           },
           {
             "b": "efbet",
-            "o": 3.29
+            "o": 3.27
           },
           {
             "b": "1xBet",
@@ -758,61 +762,57 @@
           },
           {
             "b": "Pinnacle",
-            "o": 3.27
+            "o": 3.25
           },
           {
-            "b": "MaxBet",
+            "b": "Unibet",
             "o": 3.25
           },
           {
             "b": "Marathon Bet",
             "o": 3.22
-          },
-          {
-            "b": "AdmiralBet DE",
-            "o": 3.2
           }
         ],
         "2": [
           {
+            "b": "Betfair Exchange",
+            "o": 2.4
+          },
+          {
             "b": "LV BET",
-            "o": 2.37
+            "o": 2.4
+          },
+          {
+            "b": "Matchbook",
+            "o": 2.4
+          },
+          {
+            "b": "Mozzart Bet",
+            "o": 2.4
+          },
+          {
+            "b": "Smarkets",
+            "o": 2.4
           },
           {
             "b": "1xBet",
             "o": 2.37
           },
           {
-            "b": "Betfair Exchange",
-            "o": 2.36
-          },
-          {
-            "b": "Matchbook",
-            "o": 2.36
-          },
-          {
-            "b": "Smarkets",
-            "o": 2.36
+            "b": "efbet",
+            "o": 2.35
           },
           {
             "b": "Meridianbet",
             "o": 2.35
           },
           {
-            "b": "Mozzart Bet",
-            "o": 2.35
+            "b": "Dafabet",
+            "o": 2.34
           },
           {
-            "b": "efbet",
-            "o": 2.33
-          },
-          {
-            "b": "Marathon Bet",
-            "o": 2.33
-          },
-          {
-            "b": "Pinnacle",
-            "o": 2.32
+            "b": "Fortuna CZ",
+            "o": 2.34
           }
         ],
         "1X": [
@@ -833,50 +833,50 @@
             "o": 1.71
           },
           {
-            "b": "efbet",
-            "o": 1.7
-          },
-          {
             "b": "1xBet",
             "o": 1.69
           },
           {
+            "b": "efbet",
+            "o": 1.68
+          },
+          {
             "b": "Pinnacle",
-            "o": 1.69
-          },
-          {
-            "b": "Dafabet",
-            "o": 1.66
-          },
-          {
-            "b": "Ladbrokes BE",
-            "o": 1.66
+            "o": 1.67
           },
           {
             "b": "Marathon Bet",
             "o": 1.66
+          },
+          {
+            "b": "Unibet",
+            "o": 1.66
+          },
+          {
+            "b": "Codere",
+            "o": 1.65
           }
         ],
         "X2": [
           {
             "b": "Betfair Exchange",
-            "o": 1.42
+            "o": 1.43
           },
           {
             "b": "LV BET",
-            "o": 1.42
+            "o": 1.43
           },
           {
             "b": "Matchbook",
-            "o": 1.42
+            "o": 1.43
           },
           {
             "b": "Smarkets",
-            "o": 1.42
+            "o": 1.43
           },
           {
             "b": "Mozzart Bet",
-            "o": 1.41
+            "o": 1.42
           },
           {
             "b": "1xBet",
@@ -891,16 +891,16 @@
             "o": 1.39
           },
           {
-            "b": "Marathon Bet",
+            "b": "Fortuna CZ",
             "o": 1.39
           },
           {
-            "b": "Pinnacle",
+            "b": "Fortuna PL",
             "o": 1.39
           }
         ]
       },
-      "oddsAt": "2026-12-29T13:15:32.902Z",
+      "oddsAt": "2026-12-29T15:44:08.350Z",
       "stats": {
         "matchday": 18,
         "homeRank": 11,
@@ -1003,36 +1003,36 @@
             "home": false
           }
         ],
-        "avgVigPct": 5.2,
+        "avgVigPct": 5.13,
         "spread": {
           "1": {
             "high": 3.35,
-            "avg": 3.14,
-            "low": 2.95,
+            "avg": 3.11,
+            "low": 2.88,
             "count": 48
           },
           "2": {
-            "high": 2.37,
-            "avg": 2.27,
-            "low": 2.15,
+            "high": 2.4,
+            "avg": 2.3,
+            "low": 2.2,
             "count": 48
           },
           "X": {
             "high": 3.55,
-            "avg": 3.41,
+            "avg": 3.4,
             "low": 3.2,
             "count": 48
           },
           "1X": {
             "high": 1.72,
-            "avg": 1.64,
-            "low": 1.55,
+            "avg": 1.62,
+            "low": 1.54,
             "count": 48
           },
           "X2": {
-            "high": 1.42,
-            "avg": 1.36,
-            "low": 1.29,
+            "high": 1.43,
+            "avg": 1.37,
+            "low": 1.3,
             "count": 48
           }
         },
@@ -1069,21 +1069,33 @@
       "gh": -5,
       "ga": 4,
       "o": {
-        "1": 5.5,
-        "2": 1.71,
-        "X": 4.42,
-        "1X": 2.43,
-        "X2": 1.23
+        "1": 5.7,
+        "2": 1.68,
+        "X": 4.45,
+        "1X": 2.51,
+        "X2": 1.22
       },
       "pm": {
-        "1": 0.19021147114041714,
-        "2": 0.5834917985512721,
-        "X": 0.22629673030831074
+        "1": 0.1849517695781925,
+        "2": 0.5901252182656777,
+        "X": 0.22492301215612973
       },
       "books": {
         "1": [
           {
             "b": "Betfair Exchange",
+            "o": 5.7
+          },
+          {
+            "b": "Matchbook",
+            "o": 5.7
+          },
+          {
+            "b": "Smarkets",
+            "o": 5.7
+          },
+          {
+            "b": "AdmiralBet DE",
             "o": 5.5
           },
           {
@@ -1091,153 +1103,125 @@
             "o": 5.5
           },
           {
-            "b": "Matchbook",
+            "b": "efbet",
             "o": 5.5
           },
           {
-            "b": "Smarkets",
-            "o": 5.5
+            "b": "TonyBet",
+            "o": 5.4
+          },
+          {
+            "b": "Bet99",
+            "o": 5.33
           },
           {
             "b": "1xBet",
             "o": 5.33
           },
           {
-            "b": "Unibet",
-            "o": 5.3
-          },
-          {
-            "b": "Codere Colombia",
-            "o": 5.25
-          },
-          {
-            "b": "Codere MX",
-            "o": 5.25
-          },
-          {
-            "b": "Lottomatica",
-            "o": 5.25
-          },
-          {
-            "b": "Marathon Bet",
-            "o": 5.25
+            "b": "Pinnacle",
+            "o": 5.33
           }
         ],
         "2": [
           {
             "b": "efbet",
-            "o": 1.71
-          },
-          {
-            "b": "Betfair Exchange",
-            "o": 1.69
-          },
-          {
-            "b": "Matchbook",
             "o": 1.68
+          },
+          {
+            "b": "MaxBet",
+            "o": 1.66
+          },
+          {
+            "b": "1xBet",
+            "o": 1.66
+          },
+          {
+            "b": "LV BET",
+            "o": 1.65
+          },
+          {
+            "b": "Meridianbet",
+            "o": 1.65
           },
           {
             "b": "Pinnacle",
-            "o": 1.68
+            "o": 1.65
           },
           {
-            "b": "Bet99",
-            "o": 1.67
+            "b": "Veikkaus",
+            "o": 1.65
           },
           {
-            "b": "Smarkets",
-            "o": 1.67
+            "b": "Betfair Exchange",
+            "o": 1.64
           },
           {
-            "b": "10bet (South Africa)",
-            "o": 1.67
+            "b": "Matchbook",
+            "o": 1.64
           },
           {
-            "b": "Dafabet",
-            "o": 1.66
-          },
-          {
-            "b": "Fortuna CZ",
-            "o": 1.66
-          },
-          {
-            "b": "Fortuna PL",
-            "o": 1.66
+            "b": "Superbet PL",
+            "o": 1.64
           }
         ],
         "1X": [
+          {
+            "b": "Betfair Exchange",
+            "o": 2.51
+          },
+          {
+            "b": "Matchbook",
+            "o": 2.51
+          },
+          {
+            "b": "Smarkets",
+            "o": 2.51
+          },
+          {
+            "b": "Codere",
+            "o": 2.44
+          },
+          {
+            "b": "efbet",
+            "o": 2.44
+          },
           {
             "b": "1xBet",
             "o": 2.43
           },
           {
-            "b": "Betfair Exchange",
-            "o": 2.41
+            "b": "TonyBet",
+            "o": 2.42
           },
           {
-            "b": "Matchbook",
+            "b": "AdmiralBet DE",
             "o": 2.41
-          },
-          {
-            "b": "Smarkets",
-            "o": 2.41
-          },
-          {
-            "b": "Codere",
-            "o": 2.4
           },
           {
             "b": "Marathon Bet",
             "o": 2.39
           },
           {
-            "b": "Unibet",
-            "o": 2.39
-          },
-          {
-            "b": "efbet",
-            "o": 2.38
-          },
-          {
-            "b": "Lottomatica",
-            "o": 2.35
-          },
-          {
-            "b": "TonyBet",
-            "o": 2.34
+            "b": "Pinnacle",
+            "o": 2.36
           }
         ],
         "X2": [
           {
             "b": "efbet",
-            "o": 1.23
-          },
-          {
-            "b": "Betfair Exchange",
-            "o": 1.21
-          },
-          {
-            "b": "Matchbook",
-            "o": 1.21
+            "o": 1.22
           },
           {
             "b": "1xBet",
             "o": 1.21
           },
           {
-            "b": "Dafabet",
+            "b": "Betfair Exchange",
             "o": 1.2
           },
           {
-            "b": "Fortuna CZ",
-            "o": 1.2
-          },
-          {
-            "b": "Fortuna PL",
-            "o": 1.2
-          },
-          {
-            "b": "Pinnacle",
+            "b": "Matchbook",
             "o": 1.2
           },
           {
@@ -1245,12 +1229,28 @@
             "o": 1.2
           },
           {
-            "b": "10bet (South Africa)",
-            "o": 1.2
+            "b": "Marathon Bet",
+            "o": 1.19
+          },
+          {
+            "b": "MaxBet",
+            "o": 1.19
+          },
+          {
+            "b": "Pinnacle",
+            "o": 1.19
+          },
+          {
+            "b": "Dafabet",
+            "o": 1.18
+          },
+          {
+            "b": "Fortuna CZ",
+            "o": 1.18
           }
         ]
       },
-      "oddsAt": "2026-12-29T13:15:32.905Z",
+      "oddsAt": "2026-12-29T15:44:08.354Z",
       "stats": {
         "matchday": 18,
         "homeRank": 14,
@@ -1353,36 +1353,36 @@
             "home": true
           }
         ],
-        "avgVigPct": 5.32,
+        "avgVigPct": 5.4,
         "spread": {
           "1": {
-            "high": 5.5,
-            "avg": 5,
-            "low": 4.4,
+            "high": 5.7,
+            "avg": 5.14,
+            "low": 4.5,
             "count": 48
           },
           "2": {
-            "high": 1.71,
-            "avg": 1.63,
-            "low": 1.55,
+            "high": 1.68,
+            "avg": 1.61,
+            "low": 1.56,
             "count": 48
           },
           "X": {
-            "high": 4.46,
-            "avg": 4.2,
-            "low": 4,
+            "high": 4.5,
+            "avg": 4.22,
+            "low": 3.95,
             "count": 48
           },
           "1X": {
-            "high": 2.43,
-            "avg": 2.28,
-            "low": 2.1,
+            "high": 2.51,
+            "avg": 2.32,
+            "low": 2.12,
             "count": 48
           },
           "X2": {
-            "high": 1.23,
-            "avg": 1.17,
-            "low": 1.12,
+            "high": 1.22,
+            "avg": 1.16,
+            "low": 1.13,
             "count": 48
           }
         },
@@ -1524,7 +1524,7 @@
   "oddsSource": "PropLine (EU)",
   "scanSummary": {
     "mode": "morning",
-    "scannedAt": "2026-12-29T13:15:35.640Z",
+    "scannedAt": "2026-12-29T15:44:11.135Z",
     "windowHours": 24,
     "leaguesScanned": 8,
     "leagueCodes": [
@@ -1549,6 +1549,78 @@
     "settledNow": 0
   },
   "updateLog": [
+    {
+      "at": "2026-12-29T15:44:11.135Z",
+      "mode": "morning",
+      "leaguesScanned": 8,
+      "fixtures24h": 17,
+      "oddsEvents": 38,
+      "candidatesCount": 4,
+      "qualifiedCount": 0,
+      "openCount": 0,
+      "settledCount": 0,
+      "wonCount": 0,
+      "lostCount": 0,
+      "voidCount": 0,
+      "noMatch": 13,
+      "noBooks": 0,
+      "shortForm": 0,
+      "candidates": [
+        {
+          "id": "f567393",
+          "fd": 567393,
+          "lg": "Primeira Liga",
+          "home": "Casa Pia",
+          "away": "Famalicão",
+          "t": "2026-12-29T18:45:00Z",
+          "k": "2",
+          "odds": 2.62,
+          "sc": 64,
+          "ok": false,
+          "evAdj": 9
+        },
+        {
+          "id": "f560716",
+          "fd": 560716,
+          "lg": "Premier League",
+          "home": "Hull City",
+          "away": "Leeds United",
+          "t": "2026-12-29T19:30:00Z",
+          "k": "1",
+          "odds": 5,
+          "sc": 64,
+          "ok": false,
+          "evAdj": 49.4
+        },
+        {
+          "id": "f560719",
+          "fd": 560719,
+          "lg": "Premier League",
+          "home": "Tottenham",
+          "away": "Brighton Hove",
+          "t": "2026-12-29T19:30:00Z",
+          "k": "1",
+          "odds": 3.35,
+          "sc": 53,
+          "ok": false,
+          "evAdj": 16.1
+        },
+        {
+          "id": "f560720",
+          "fd": 560720,
+          "lg": "Premier League",
+          "home": "Everton",
+          "away": "Man City",
+          "t": "2026-12-29T20:15:00Z",
+          "k": "1",
+          "odds": 5.7,
+          "sc": 28,
+          "ok": false,
+          "evAdj": 27.6
+        }
+      ],
+      "results": []
+    },
     {
       "at": "2026-12-29T13:15:35.640Z",
       "mode": "morning",
@@ -2784,26 +2856,7 @@
       "shortForm": 0,
       "candidates": [],
       "results": []
-    },
-    {
-      "at": "2026-12-24T14:47:33.215Z",
-      "mode": "morning",
-      "leaguesScanned": 8,
-      "fixtures24h": 0,
-      "oddsEvents": 0,
-      "candidatesCount": 0,
-      "qualifiedCount": 0,
-      "openCount": 0,
-      "settledCount": 0,
-      "wonCount": 0,
-      "lostCount": 0,
-      "voidCount": 0,
-      "noMatch": 0,
-      "noBooks": 0,
-      "shortForm": 0,
-      "candidates": [],
-      "results": []
     }
   ],
-  "updated": "2026-12-29T13:15:35.640Z"
+  "updated": "2026-12-29T15:44:11.135Z"
 }
