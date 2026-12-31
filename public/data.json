@@ -123,7 +123,7 @@
   "oddsSource": "PropLine (EU)",
   "scanSummary": {
     "mode": "morning",
-    "scannedAt": "2026-12-31T07:09:33.388Z",
+    "scannedAt": "2026-12-31T13:15:33.032Z",
     "windowHours": 24,
     "leaguesScanned": 8,
     "leagueCodes": [
@@ -136,18 +136,37 @@
       "DED",
       "PPL"
     ],
-    "leaguesWithFixtures": 0,
-    "fixtures24h": 0,
+    "leaguesWithFixtures": 1,
+    "fixtures24h": 1,
     "oddsEvents": 0,
     "matchedRaw": 0,
     "transferred": 0,
     "qualified": 0,
-    "noMatch": 0,
+    "noMatch": 1,
     "noBooks": 0,
     "shortForm": 0,
     "settledNow": 0
   },
   "updateLog": [
+    {
+      "at": "2026-12-31T13:15:33.032Z",
+      "mode": "morning",
+      "leaguesScanned": 8,
+      "fixtures24h": 1,
+      "oddsEvents": 0,
+      "candidatesCount": 0,
+      "qualifiedCount": 0,
+      "openCount": 0,
+      "settledCount": 0,
+      "wonCount": 0,
+      "lostCount": 0,
+      "voidCount": 0,
+      "noMatch": 1,
+      "noBooks": 0,
+      "shortForm": 0,
+      "candidates": [],
+      "results": []
+    },
     {
       "at": "2026-12-31T07:09:33.389Z",
       "mode": "morning",
@@ -1618,105 +1637,7 @@
         }
       ],
       "results": []
-    },
-    {
-      "at": "2026-12-26T13:15:36.217Z",
-      "mode": "morning",
-      "leaguesScanned": 8,
-      "fixtures24h": 16,
-      "oddsEvents": 41,
-      "candidatesCount": 6,
-      "qualifiedCount": 0,
-      "openCount": 0,
-      "settledCount": 0,
-      "wonCount": 0,
-      "lostCount": 0,
-      "voidCount": 0,
-      "noMatch": 10,
-      "noBooks": 0,
-      "shortForm": 0,
-      "candidates": [
-        {
-          "id": "f560705",
-          "fd": 560705,
-          "lg": "Premier League",
-          "home": "Everton",
-          "away": "Sunderland",
-          "t": "2026-12-26T15:00:00Z",
-          "k": "2",
-          "odds": 4.7,
-          "sc": 44,
-          "ok": false,
-          "evAdj": 25.2
-        },
-        {
-          "id": "f560708",
-          "fd": 560708,
-          "lg": "Premier League",
-          "home": "Fulham",
-          "away": "Brighton Hove",
-          "t": "2026-12-26T15:00:00Z",
-          "k": "1",
-          "odds": 4.7,
-          "sc": 25,
-          "ok": false,
-          "evAdj": 15.8
-        },
-        {
-          "id": "f560709",
-          "fd": 560709,
-          "lg": "Premier League",
-          "home": "Tottenham",
-          "away": "Bournemouth",
-          "t": "2026-12-26T15:00:00Z",
-          "k": "2",
-          "odds": 3.45,
-          "sc": 38,
-          "ok": false,
-          "evAdj": 9.8
-        },
-        {
-          "id": "f560711",
-          "fd": 560711,
-          "lg": "Premier League",
-          "home": "Ipswich Town",
-          "away": "Brentford",
-          "t": "2026-12-26T15:00:00Z",
-          "k": "1",
-          "odds": 4.82,
-          "sc": 23,
-          "ok": false,
-          "evAdj": 9.8
-        },
-        {
-          "id": "f560710",
-          "fd": 560710,
-          "lg": "Premier League",
-          "home": "Hull City",
-          "away": "Liverpool",
-          "t": "2026-12-26T17:30:00Z",
-          "k": "1",
-          "odds": 6.8,
-          "sc": 48,
-          "ok": false,
-          "evAdj": 58
-        },
-        {
-          "id": "f560707",
-          "fd": 560707,
-          "lg": "Premier League",
-          "home": "Newcastle",
-          "away": "Man City",
-          "t": "2026-12-26T20:00:00Z",
-          "k": "1",
-          "odds": 3.78,
-          "sc": 44,
-          "ok": false,
-          "evAdj": 18.4
-        }
-      ],
-      "results": []
     }
   ],
-  "updated": "2026-12-31T07:09:33.389Z"
+  "updated": "2026-12-31T13:15:33.032Z"
 }
