@@ -3609,7 +3609,7 @@
         "AWAY_DOMINANCE",
         "OPPONENT_SLUMP"
       ],
-      "res": "pending",
+      "res": "lost",
       "at": "2027-01-01T15:45:39.854Z",
       "p": 0.4922,
       "pm": 0.3505,
@@ -3617,7 +3617,9 @@
       "evAdj": 0.1646,
       "edge": 14.26,
       "sc": 73,
-      "modelVersion": "2.9.0"
+      "modelVersion": "2.9.0",
+      "score": "0–0",
+      "settledMonth": "2027-01"
     },
     {
       "id": "b-558483-1",
@@ -3760,9 +3762,36 @@
     "noBooks": 0,
     "shortForm": 0,
     "settledNow": 1,
-    "lastSettleAt": "2027-01-02T17:01:35.391Z"
+    "lastSettleAt": "2027-01-02T18:01:39.296Z"
   },
   "updateLog": [
+    {
+      "at": "2027-01-02T18:01:39.296Z",
+      "mode": "settle",
+      "leaguesScanned": 8,
+      "fixtures24h": 23,
+      "candidatesCount": 10,
+      "qualifiedCount": 3,
+      "openCount": 2,
+      "settledCount": 1,
+      "wonCount": 0,
+      "lostCount": 1,
+      "voidCount": 0,
+      "results": [
+        {
+          "id": "b-564800-2",
+          "fd": 564800,
+          "home": "Levante",
+          "away": "Valencia",
+          "lg": "Primera Division",
+          "k": "2",
+          "score": "0–0",
+          "result": "lost",
+          "r": -1,
+          "trackedOnly": false
+        }
+      ]
+    },
     {
       "at": "2027-01-02T17:01:35.391Z",
       "mode": "settle",
@@ -5433,79 +5462,7 @@
         }
       ],
       "results": []
-    },
-    {
-      "at": "2026-12-29T07:09:32.779Z",
-      "mode": "morning",
-      "leaguesScanned": 8,
-      "fixtures24h": 17,
-      "oddsEvents": 38,
-      "candidatesCount": 4,
-      "qualifiedCount": 0,
-      "openCount": 0,
-      "settledCount": 0,
-      "wonCount": 0,
-      "lostCount": 0,
-      "voidCount": 0,
-      "noMatch": 13,
-      "noBooks": 0,
-      "shortForm": 0,
-      "candidates": [
-        {
-          "id": "f567393",
-          "fd": 567393,
-          "lg": "Primeira Liga",
-          "home": "Casa Pia",
-          "away": "Famalicão",
-          "t": "2026-12-29T18:45:00Z",
-          "k": "2",
-          "odds": 2.7,
-          "sc": 64,
-          "ok": false,
-          "evAdj": 11.3
-        },
-        {
-          "id": "f560716",
-          "fd": 560716,
-          "lg": "Premier League",
-          "home": "Hull City",
-          "away": "Leeds United",
-          "t": "2026-12-29T19:30:00Z",
-          "k": "1",
-          "odds": 4.8,
-          "sc": 64,
-          "ok": false,
-          "evAdj": 44.1
-        },
-        {
-          "id": "f560719",
-          "fd": 560719,
-          "lg": "Premier League",
-          "home": "Tottenham",
-          "away": "Brighton Hove",
-          "t": "2026-12-29T19:30:00Z",
-          "k": "1",
-          "odds": 3.4,
-          "sc": 53,
-          "ok": false,
-          "evAdj": 16.3
-        },
-        {
-          "id": "f560720",
-          "fd": 560720,
-          "lg": "Premier League",
-          "home": "Everton",
-          "away": "Man City",
-          "t": "2026-12-29T20:15:00Z",
-          "k": "1",
-          "odds": 5.7,
-          "sc": 28,
-          "ok": false,
-          "evAdj": 27.6
-        }
-      ],
-      "results": []
     }
   ],
-  "updated": "2027-01-02T17:01:35.392Z"
+  "updated": "2027-01-02T18:01:39.297Z"
 }
